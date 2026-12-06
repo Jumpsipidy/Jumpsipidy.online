@@ -17,6 +17,29 @@ export interface SiteCopy {
     themeToggle: string;
     switchLangLabel: string;
     switchLangShort: string;
+    commandPaletteLabel: string;
+  };
+  commandPalette: {
+    dialogLabel: string;
+    placeholder: string;
+    empty: string;
+    close: string;
+    groupPages: string;
+    groupProjects: string;
+    groupJournal: string;
+    groupActions: string;
+    groupLinks: string;
+    actionTheme: string;
+    actionThemeDetail: string;
+    actionLang: string;
+    actionLangDetail: string;
+    actionCopyEmail: string;
+    actionCopyEmailCopied: string;
+    rssLabel: string;
+    rssDetail: string;
+    hintNavigate: string;
+    hintSelect: string;
+    hintClose: string;
   };
   footer: {
     statement: string;
@@ -210,6 +233,29 @@ export const COPY: Record<Lang, SiteCopy> = {
       themeToggle: 'Perjungti šviesią arba tamsią temą',
       switchLangLabel: 'Switch to English',
       switchLangShort: 'EN',
+      commandPaletteLabel: 'Greitoji paieška (Ctrl+K)',
+    },
+    commandPalette: {
+      dialogLabel: 'Greitoji komandų paletė',
+      placeholder: 'Ieškoti puslapių, projektų, veiksmų…',
+      empty: 'Nieko nerasta pagal šią užklausą.',
+      close: 'Uždaryti',
+      groupPages: 'Puslapiai',
+      groupProjects: 'Projektai ir eksperimentai',
+      groupJournal: 'Žurnalas',
+      groupActions: 'Greiti veiksmai',
+      groupLinks: 'Nuorodos',
+      actionTheme: 'Perjungti šviesią / tamsią temą',
+      actionThemeDetail: 'Pakeisti sąsajos spalvų temą',
+      actionLang: 'Perjungti į anglų kalbą (EN)',
+      actionLangDetail: 'Atidaryti atitinkamą anglišką puslapį',
+      actionCopyEmail: 'Kopijuoti el. paštą',
+      actionCopyEmailCopied: 'El. paštas nukopijuotas!',
+      rssLabel: 'Žurnalo RSS srautas',
+      rssDetail: '/rss.xml',
+      hintNavigate: 'Naršyti',
+      hintSelect: 'Pasirinkti',
+      hintClose: 'Uždaryti',
     },
     footer: {
       statement:
@@ -222,9 +268,9 @@ export const COPY: Record<Lang, SiteCopy> = {
       copyright: 'Elijas Damarodas (Jumpsipidy)',
     },
     home: {
-      metaTitle: 'Elijas Damarodas (Jumpsipidy) — Oficiali svetainė, projektai ir eksperimentai',
+      metaTitle: 'Elijas Damarodas (Jumpsipidy) — Oficiali svetainė',
       metaDescription:
-        'Elijas Damarodas (Jumpsipidy) — nepriklausomas kūrėjas iš Lietuvos. Socialinės Valandos (socialinesvalandos.dev), jumpsipidy tools, AI Decision Mirror ir atviras darbas su DI įrankiais.',
+        'Elijas Damarodas (Jumpsipidy) — kūrėjas iš Lietuvos. Socialinės Valandos (socialinesvalandos.dev), jumpsipidy tools ir DI padedami projektai.',
       heroHeadline: 'Elijas Damarodas',
       heroSubline: 'Internete žinomas kaip Jumpsipidy — kuriu praktines žiniatinklio platformas ir įrankius iš Lietuvos.',
       heroIntro:
@@ -271,12 +317,12 @@ export const COPY: Record<Lang, SiteCopy> = {
         {
           question: 'Kas yra Elijas Damarodas (Jumpsipidy)?',
           answer:
-            'Elijas Damarodas, internete žinomas kaip Jumpsipidy, yra nepriklausomas skaitmeninių produktų kūrėjas iš Lietuvos. Jis kuria žiniatinklio aplikacijas, terminalo įrankius ir techninius eksperimentus, o oficiali jo svetainė yra jumpsipidy.online.',
+            'Elijas Damarodas, internete žinomas kaip Jumpsipidy, yra nepriklausomas skaitmeninių produktų ir programinės įrangos kūrėjas iš Lietuvos. Oficialioje jo svetainėje jumpsipidy.online vienoje vietoje pateikiami realūs žiniatinklio projektai, atvirojo kodo Go terminalo įrankiai, techniniai eksperimentai, dabartinės darbo kryptys bei atviras požiūris į programavimą naudojant šiuolaikinius dirbtinio intelekto įrankius.',
         },
         {
           question: 'Kas yra projektas „Socialinės Valandos“?',
           answer:
-            '„Socialinės Valandos“ (socialinesvalandos.dev) yra Elijo Damarodo sukurta platforma Lietuvos mokykloms, moksleiviams ir organizacijoms. Ji leidžia rasti savanorystės veiklas žemėlapyje, patvirtinti dalyvavimą kas 30 sekundžių besikeičiančiu QR kodu ir tikrinti HMAC-SHA256 pasirašytus PDF pažymėjimus.',
+            '„Socialinės Valandos“ (socialinesvalandos.dev) yra Elijo Damarodo sukurta žiniatinklio platforma Lietuvos mokykloms, moksleiviams ir savanorystės organizacijoms. Sistema sujungia visas tris šalis realiu laiku: ji siūlo interaktyvų Lietuvos veiklų žemėlapį, kas trisdešimt sekundžių besikeičiančius QR atvykimo kodus, organizacijų valdymo skydelį, griežtas duomenų bazės RLS prieigos taisykles ir HMAC-SHA256 pasirašytus PDF pažymėjimus.',
         },
         {
           question: 'Ar Elijas Damarodas projektuose naudoja DI įrankius?',
@@ -298,9 +344,9 @@ export const COPY: Record<Lang, SiteCopy> = {
       contactCta: 'Kontaktų puslapis',
     },
     about: {
-      metaTitle: 'Apie Eliją Damarodą (Jumpsipidy) — Biografija ir požiūris',
+      metaTitle: 'Apie Eliją Damarodą (Jumpsipidy) — Biografija',
       metaDescription:
-        'Elijas Damarodas (Jumpsipidy) — nepriklausomas skaitmeninių produktų kūrėjas iš Lietuvos. Sužinokite apie jo projektus, požiūrį į DI padedamą programavimą ir kryptį.',
+        'Elijas Damarodas (Jumpsipidy) — skaitmeninių produktų kūrėjas iš Lietuvos. Projektai, atviras darbas su DI ir dabartinė kryptis.',
       heading: 'Apie Eliją Damarodą',
       lead:
         'Elijas Damarodas (internete — Jumpsipidy) yra nepriklausomas skaitmeninių produktų kūrėjas iš Lietuvos. Ši svetainė sujungia mano tikrąjį vardą, internetinę tapatybę ir realius projektus į vieną aiškią vietą.',
@@ -536,6 +582,29 @@ export const COPY: Record<Lang, SiteCopy> = {
       themeToggle: 'Toggle light or dark theme',
       switchLangLabel: 'Perjungti į lietuvių kalbą',
       switchLangShort: 'LT',
+      commandPaletteLabel: 'Quick search (Ctrl+K)',
+    },
+    commandPalette: {
+      dialogLabel: 'Quick command palette',
+      placeholder: 'Search pages, projects, actions…',
+      empty: 'No matching commands found.',
+      close: 'Close',
+      groupPages: 'Pages',
+      groupProjects: 'Projects & experiments',
+      groupJournal: 'Journal',
+      groupActions: 'Quick actions',
+      groupLinks: 'Links',
+      actionTheme: 'Toggle light / dark theme',
+      actionThemeDetail: 'Switch interface color theme',
+      actionLang: 'Switch to Lithuanian (LT)',
+      actionLangDetail: 'Open the matching Lithuanian page',
+      actionCopyEmail: 'Copy business email',
+      actionCopyEmailCopied: 'Email copied!',
+      rssLabel: 'Journal RSS feed',
+      rssDetail: '/rss.xml',
+      hintNavigate: 'Navigate',
+      hintSelect: 'Select',
+      hintClose: 'Close',
     },
     footer: {
       statement:
@@ -548,9 +617,9 @@ export const COPY: Record<Lang, SiteCopy> = {
       copyright: 'Elijas Damarodas (Jumpsipidy)',
     },
     home: {
-      metaTitle: 'Elijas Damarodas (Jumpsipidy) — Official Website, Projects & Experiments',
+      metaTitle: 'Elijas Damarodas (Jumpsipidy) — Developer & Creator',
       metaDescription:
-        'Elijas Damarodas (Jumpsipidy) is an independent digital creator from Lithuania building Socialinės Valandos (socialinesvalandos.dev), jumpsipidy tools, and AI-assisted software.',
+        'Elijas Damarodas (Jumpsipidy), independent developer from Lithuania building Socialinės Valandos, jumpsipidy tools, and AI-assisted software.',
       heroHeadline: 'Elijas Damarodas',
       heroSubline: 'Known online as Jumpsipidy — building practical web platforms and developer tools from Lithuania.',
       heroIntro:
@@ -624,9 +693,9 @@ export const COPY: Record<Lang, SiteCopy> = {
       contactCta: 'Contact page',
     },
     about: {
-      metaTitle: 'About Elijas Damarodas (Jumpsipidy) — Biography & Approach',
+      metaTitle: 'About Elijas Damarodas (Jumpsipidy) — Biography',
       metaDescription:
-        'Elijas Damarodas (Jumpsipidy) is an independent digital creator from Lithuania. Learn about his projects, transparent AI-assisted workflow, and current direction.',
+        'Elijas Damarodas (Jumpsipidy), independent developer from Lithuania. Learn about his projects, transparent AI workflow, and current focus.',
       heading: 'About Elijas Damarodas',
       lead:
         'Elijas Damarodas (known online as Jumpsipidy) is an independent digital creator from Lithuania. This site brings my real name, online handle, and verified software work together in one place.',
@@ -711,7 +780,7 @@ export const COPY: Record<Lang, SiteCopy> = {
     experiments: {
       metaTitle: 'Experiments & Prototypes — Elijas Damarodas (Jumpsipidy)',
       metaDescription:
-        'Working prototypes and explorations by Elijas Damarodas (Jumpsipidy): Claude-assisted AI Decision Mirror, Oversight: The Watch Tower (Unity 6), and Animation Thingy.',
+        'Prototypes by Elijas Damarodas (Jumpsipidy): Claude-assisted AI Decision Mirror, Oversight: The Watch Tower (Unity 6), and Animation Thingy.',
       heading: 'Experiments',
       lead:
         'A dedicated space for prototypes, works in progress, and technical explorations — stating both the real current state and the AI tools used along the way.',
@@ -724,7 +793,7 @@ export const COPY: Record<Lang, SiteCopy> = {
     now: {
       metaTitle: 'Now — Elijas Damarodas (Jumpsipidy)',
       metaDescription:
-        'What Elijas Damarodas (Jumpsipidy) is currently building and learning: socialinesvalandos.dev v2.9.0, jumpsipidy tools, Oversight: The Watch Tower, and jumpsipidy.online.',
+        'What Elijas Damarodas (Jumpsipidy) is currently building: socialinesvalandos.dev v2.9.0, jumpsipidy tools, Oversight: The Watch Tower, and jumpsipidy.online.',
       heading: 'What I am doing now',
       lead:
         'A living snapshot of my current projects, technical focus, and active builds.',

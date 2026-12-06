@@ -8,6 +8,8 @@ export interface ProjectScreenshot {
   src: string;
   width: number;
   height: number;
+  kind?: 'image' | 'video';
+  poster?: string;
   label?: Record<Lang, string>;
   alt: Record<Lang, string>;
 }
@@ -71,8 +73,8 @@ export const PROJECTS: ProjectItem[] = [
       en: 'School volunteer hours platform with 30-second rotating QR check-ins, interactive map, and HMAC-SHA256 PDF certificates (v2.9.0)',
     },
     summary: {
-      lt: 'Veikianti platforma adresu socialinesvalandos.dev, jungianti moksleivius, organizacijas ir mokyklas — nuo pradinio tamsaus prototipo išaugusi iki šviesios, greitos v2.9.0 sistemos.',
-      en: 'Live platform at socialinesvalandos.dev uniting students, organizations, and schools — evolved from an early dark prototype into the clean v2.9.0 production system.',
+      lt: 'Veikianti platforma socialinesvalandos.dev, jungianti moksleivius, organizacijas ir mokyklas — šviesi v2.9.0 sistema su QR ir HMAC patikra.',
+      en: 'Live platform at socialinesvalandos.dev uniting students, organizations, and schools — evolved from an early dark prototype into v2.9.0.',
     },
     role: {
       lt: 'Kūrėjas, produkto architektūra ir DI padedamas vystymas',
@@ -84,12 +86,12 @@ export const PROJECTS: ProjectItem[] = [
       en: 'Production v2.9.0 codebase kept private (student privacy & security)',
     },
     cover: {
-      src: '/images/projects/socialines-valandos-v3-home.png',
+      src: '/images/projects/socialines-valandos-v3-home.webp',
       width: 1440,
       height: 900,
       alt: {
-        lt: 'Socialinės Valandos v2.9.0 pagrindinis puslapis adresu socialinesvalandos.dev su antrašte „Daugiau valandų, mažiau popieriaus.“',
-        en: 'Socialinės Valandos v2.9.0 homepage at socialinesvalandos.dev featuring the redesigned light interface',
+        lt: 'Socialinės Valandos v2.9.0 pagrindinis puslapis adresu socialinesvalandos.dev',
+        en: 'Socialinės Valandos v2.9.0 homepage at socialinesvalandos.dev',
       },
     },
     evolution: [
@@ -122,7 +124,7 @@ export const PROJECTS: ProjectItem[] = [
           ],
         },
         image: {
-          src: '/images/projects/socialines-valandos-v1.png',
+          src: '/images/projects/socialines-valandos-v1.webp',
           width: 1440,
           height: 900,
           alt: {
@@ -160,7 +162,7 @@ export const PROJECTS: ProjectItem[] = [
           ],
         },
         image: {
-          src: '/images/projects/socialines-valandos-v2-tasks.png',
+          src: '/images/projects/socialines-valandos-v2-tasks.webp',
           width: 1440,
           height: 900,
           alt: {
@@ -198,7 +200,7 @@ export const PROJECTS: ProjectItem[] = [
           ],
         },
         image: {
-          src: '/images/projects/socialines-valandos-v3-home.png',
+          src: '/images/projects/socialines-valandos-v3-home.webp',
           width: 1440,
           height: 900,
           alt: {
@@ -210,7 +212,7 @@ export const PROJECTS: ProjectItem[] = [
     ],
     screenshots: [
       {
-        src: '/images/projects/socialines-valandos-v3-home.png',
+        src: '/images/projects/socialines-valandos-v3-home.webp',
         width: 1440,
         height: 900,
         label: { lt: 'Pagrindinis puslapis (v2.9.0)', en: 'Production homepage (v2.9.0)' },
@@ -225,7 +227,7 @@ export const PROJECTS: ProjectItem[] = [
         height: 1000,
         label: { lt: 'Veiklų sąrašas ir interaktyvus žemėlapis', en: 'Activities & interactive map' },
         alt: {
-          lt: 'Socialinės Valandos v2.9.0 veiklų paieška su interaktyviu Lietuvos žemėlapiu ir filtrais',
+          lt: 'Socialinės Valandos v2.9.0 veiklų paieška su interaktyviu Lietuvos žemėlapiu',
           en: 'Socialinės Valandos v2.9.0 activity discovery view with interactive map and filters',
         },
       },
@@ -235,17 +237,17 @@ export const PROJECTS: ProjectItem[] = [
         height: 1000,
         label: { lt: 'Organizacijos valdymo skydelis ir QR patvirtinimas', en: 'Organization dashboard & QR check-in' },
         alt: {
-          lt: 'Socialinės Valandos v2.9.0 organizacijos valdymo skydelis su rezervacijomis, QR skenavimu ir 30 dienų grafiku',
-          en: 'Socialinės Valandos v2.9.0 organization dashboard showing reservations, QR check-in, and 30-day hours chart',
+          lt: 'Socialinės Valandos v2.9.0 organizacijos skydelis su rezervacijomis ir QR patvirtinimu',
+          en: 'Socialinės Valandos v2.9.0 organization dashboard with reservations and QR check-in',
         },
       },
       {
-        src: '/images/projects/socialines-valandos-v3-verify.png',
+        src: '/images/projects/socialines-valandos-v3-verify.webp',
         width: 1440,
         height: 900,
         label: { lt: 'HMAC-SHA256 pažymėjimo patikros terminalas', en: 'HMAC-SHA256 certificate verification terminal' },
         alt: {
-          lt: 'Socialinės Valandos v2.9.0 pažymėjimo autentiškumo patikros terminalas adresu socialinesvalandos.dev/verify',
+          lt: 'Socialinės Valandos v2.9.0 pažymėjimo patikros terminalas adresu socialinesvalandos.dev/verify',
           en: 'Socialinės Valandos v2.9.0 certificate verification terminal at socialinesvalandos.dev/verify',
         },
       },
@@ -356,8 +358,8 @@ export const PROJECTS: ProjectItem[] = [
       en: 'One-command animated terminal UI for installing apps and applying tweaks on Windows and Linux',
     },
     summary: {
-      lt: '„Go“ ir „Bubbletea“ pagrindu sukurtas kryžminis terminalo įrankis (su DI pagalba), leidžiantis įdiegti iki 240 naujausių programų su automatiniais atsarginiais diegimo būdais.',
-      en: 'A cross-platform Go and Bubbletea TUI (built with AI assistance) that installs up to 240 curated apps with automatic package-manager fallbacks, tweaks, and dry-run previews.',
+      lt: '„Go“ ir „Bubbletea“ terminalo įrankis (su DI pagalba), diegiantis iki 240 programų su automatiniais atsarginiais diegimo būdais.',
+      en: 'Cross-platform Go and Bubbletea TUI installing up to 240 curated apps with automatic package-manager fallbacks, tweaks, and dry-run previews.',
     },
     role: {
       lt: 'Kūrėjas ir prižiūrėtojas (atviras kodas, su DI pagalba)',
@@ -365,19 +367,21 @@ export const PROJECTS: ProjectItem[] = [
     },
     repoUrl: 'https://github.com/Jumpsipidy/jumpsipidy-tools',
     cover: {
-      src: '/images/projects/jumpsipidy-tools-preview.png',
-      width: 1200,
-      height: 840,
+      src: '/images/projects/jumpsipidy-tools-preview.webp',
+      width: 799,
+      height: 562,
       alt: {
-        lt: 'jumpsipidy tools terminalo sąsajos ekranas su dry-run režimu ir pasirinktų diegimų sąrašu',
-        en: 'jumpsipidy tools terminal UI showing a dry-run confirmation dialog for selected installations',
+        lt: 'jumpsipidy tools terminalo sąsaja su dry-run režimu ir diegimų sąrašu',
+        en: 'jumpsipidy tools terminal UI showing dry-run confirmation dialog',
       },
     },
     screenshots: [
       {
-        src: '/images/projects/jumpsipidy-tools-apps.gif',
-        width: 1200,
-        height: 840,
+        src: '/images/projects/jumpsipidy-tools-apps.mp4',
+        kind: 'video',
+        poster: '/images/projects/jumpsipidy-tools-preview.webp',
+        width: 798,
+        height: 562,
         label: { lt: 'Programų pasirinkimas ir diegimo eiga', en: 'App catalog & live install flow' },
         alt: {
           lt: 'jumpsipidy tools animuota programų pasirinkimo, paieškos ir diegimo eiga',
@@ -385,12 +389,14 @@ export const PROJECTS: ProjectItem[] = [
         },
       },
       {
-        src: '/images/projects/jumpsipidy-tools-boot.gif',
-        width: 1200,
-        height: 840,
+        src: '/images/projects/jumpsipidy-tools-boot.mp4',
+        kind: 'video',
+        poster: '/images/projects/jumpsipidy-tools-preview.webp',
+        width: 798,
+        height: 562,
         label: { lt: 'Paleidimo ir sistemos atpažinimo animacija', en: 'Boot sequence & hardware detection' },
         alt: {
-          lt: 'jumpsipidy tools paleidimo animacija su operacinės sistemos ir aparatinės įrangos atpažinimu',
+          lt: 'jumpsipidy tools paleidimo animacija su sistemos ir įrangos atpažinimu',
           en: 'jumpsipidy tools boot sequence with logo animation and automatic OS/hardware detection',
         },
       },

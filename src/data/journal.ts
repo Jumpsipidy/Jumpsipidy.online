@@ -6,6 +6,7 @@ export interface JournalArticle {
   publishedIso: string;
   publishedDisplay: Record<Lang, string>;
   readingMinutes: number;
+  metaTitle: Record<Lang, string>;
   title: Record<Lang, string>;
   excerpt: Record<Lang, string>;
   tags: Record<Lang, string[]>;
@@ -27,12 +28,16 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
       en: 'December 6, 2026',
     },
     readingMinutes: 3,
+    metaTitle: {
+      lt: 'Nauja pradžia: jumpsipidy.online | Elijas Damarodas',
+      en: 'Starting fresh with jumpsipidy.online | Jumpsipidy',
+    },
     title: {
       lt: 'Nauja pradžia: kodėl išvaliau seną repozitoriją ir sukūriau naują jumpsipidy.online',
       en: 'Starting fresh: why I cleared the old repo and rebuilt jumpsipidy.online',
     },
     excerpt: {
-      lt: 'Kodėl nusprendžiau pradėti nuo tuščio lapo, atsisakyti atsitiktinių eksperimentų krūvos ir sukurti dvikalbę asmeninę svetainę, kuri galėtų augti kartu su manimi.',
+      lt: 'Kodėl pradėjau nuo tuščio lapo, atskyriau eksperimentus ir sukūriau dvikalbę asmeninę svetainę, kuri augs kartu su manimi.',
       en: 'Why I wiped a legacy repository, separated real projects from rough prototypes, and built a bilingual personal site designed to grow over time.',
     },
     tags: {
@@ -92,6 +97,10 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
       en: 'December 6, 2026',
     },
     readingMinutes: 3,
+    metaTitle: {
+      lt: 'Atviras požiūris į DI kūrimą | Elijas Damarodas',
+      en: 'Working openly with AI tools | Elijas Damarodas',
+    },
     title: {
       lt: 'Atviras požiūris į kūrimą su DI įrankiais',
       en: 'Working openly with AI-assisted engineering',

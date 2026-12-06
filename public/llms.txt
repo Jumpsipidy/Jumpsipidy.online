@@ -31,5 +31,6 @@
 - [Now (EN)](https://jumpsipidy.online/en/now/): Current focus and active builds
 - [Uses & AI Workflow (EN)](https://jumpsipidy.online/en/uses/): Verified stack and transparent AI-assisted workflow
 - [Journal (EN)](https://jumpsipidy.online/en/journal/): Development notes and reflections
+- [Journal RSS Feed](https://jumpsipidy.online/rss.xml): RSS 2.0 syndication feed for Journal entries
 - [Contact (EN)](https://jumpsipidy.online/en/contact/): Business email and GitHub profile
 - [Extended Machine-Readable Dossier](https://jumpsipidy.online/llms-full.txt): Complete factual summary of all projects and history

@@ -405,7 +405,8 @@ pre {
   box-shadow: var(--shadow-frame);
 }
 
-.media-frame img {
+.media-frame img,
+.media-frame video {
   width: 100%;
   height: auto;
   display: block;

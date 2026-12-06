@@ -2,6 +2,7 @@
 /* Critique: Daylight gallery paper + inverted obsidian showcase band + electric cobalt signal; 0 AI-slop defaults. */
 
 :root {
+  color-scheme: light;
   /* Light theme — architectural gallery paper */
   --bg: #f5f6f3;
   --surface: #ffffff;
@@ -72,6 +73,7 @@
 }
 
 [data-theme='dark'] {
+  color-scheme: dark;
   --bg: #0b0f15;
   --surface: #121923;
   --surface-subtle: #18212f;

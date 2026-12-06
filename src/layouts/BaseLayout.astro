@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import CommandPalette from '../components/CommandPalette.astro';
 import type { Lang } from '../i18n/routes';
 import { getRoutePair } from '../i18n/routes';
 import { COPY } from '../i18n/translations';
@@ -21,6 +22,7 @@ interface Props {
   ogType?: 'website' | 'article' | 'profile';
   ogImage?: string;
   ogImageAlt?: string;
+  preloadImage?: string;
   pageSchemaType?: 'WebPage' | 'ProfilePage' | 'CollectionPage' | 'ContactPage';
   breadcrumbs?: BreadcrumbItem[];
   extraSchemas?: Record<string, unknown>[];
@@ -34,6 +36,7 @@ const {
   ogType = 'website',
   ogImage = SITE.defaultOgImage,
   ogImageAlt = `${SITE.name} (${SITE.handle})`,
+  preloadImage,
   pageSchemaType = 'WebPage',
   breadcrumbs,
   extraSchemas = [],
@@ -94,6 +97,15 @@ const jsonLd = JSON.stringify({
     <link rel="alternate" hreflang="en" href={enUrl} />
     <link rel="alternate" hreflang="lt" href={ltUrl} />
     <link rel="alternate" hreflang="x-default" href={enUrl} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${SITE.name} (${SITE.handle}) — Journal RSS`}
+      href="/rss.xml"
+    />
+    {preloadImage && (
+      <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />
+    )}
 
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={`${SITE.name} (${SITE.handle})`} />
@@ -118,7 +130,15 @@ const jsonLd = JSON.stringify({
     <link
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
 
     <script is:inline define:vars={{ lang }}>
       (function () {
@@ -144,6 +164,7 @@ const jsonLd = JSON.stringify({
       <slot />
     </main>
     <Footer lang={lang} currentPath={currentPath} />
+    <CommandPalette lang={lang} currentPath={currentPath} />
 
     <script is:inline>
       (function () {

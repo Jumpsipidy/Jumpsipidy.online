@@ -131,13 +131,30 @@ const cs = project.caseStudy[lang];
             {
               project.screenshots.map((shot) => (
                 <div class="media-frame">
-                  <img
-                    src={shot.src}
-                    alt={shot.alt[lang]}
-                    width={shot.width}
-                    height={shot.height}
-                    loading="lazy"
-                  />
+                  {shot.kind === 'video' ? (
+                    <video
+                      src={shot.src}
+                      poster={shot.poster}
+                      width={shot.width}
+                      height={shot.height}
+                      autoplay
+                      loop
+                      muted
+                      playsinline
+                      preload="metadata"
+                      aria-label={shot.alt[lang]}
+                      data-demo-video
+                    />
+                  ) : (
+                    <img
+                      src={shot.src}
+                      alt={shot.alt[lang]}
+                      width={shot.width}
+                      height={shot.height}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
                 </div>
               ))
             }
@@ -167,6 +184,18 @@ const cs = project.caseStudy[lang];
     </div>
   </section>
 </article>
+
+<script is:inline>
+  (function () {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('[data-demo-video]').forEach(function (video) {
+        video.removeAttribute('autoplay');
+        video.setAttribute('controls', '');
+        if (typeof video.pause === 'function') video.pause();
+      });
+    }
+  })();
+</script>
 
 <style>
   .case-head {

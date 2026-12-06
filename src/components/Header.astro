@@ -65,6 +65,22 @@ function isCurrent(href: string): boolean {
     </nav>
 
     <div class="header-controls">
+      <button
+        type="button"
+        class="cmdk-trigger"
+        aria-label={copy.nav.commandPaletteLabel}
+        aria-keyshortcuts="Meta+K Control+K"
+        aria-haspopup="dialog"
+        aria-controls="cmdk-dialog"
+        data-cmdk-trigger
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <kbd class="cmdk-trigger__kbd" data-cmdk-kbd>⌘K</kbd>
+      </button>
+
       <a
         href={alternatePath}
         class="lang-switch"
@@ -194,6 +210,11 @@ function isCurrent(href: string): boolean {
         drawer.hidden = !next;
       });
     }
+
+    var kbdEl = document.querySelector('[data-cmdk-kbd]');
+    if (kbdEl && navigator.userAgent && !/Mac|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+      kbdEl.textContent = 'Ctrl K';
+    }
   })();
 </script>
 
@@ -295,6 +316,45 @@ function isCurrent(href: string): boolean {
     display: flex;
     align-items: center;
     gap: 0.45rem;
+  }
+
+  .cmdk-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface);
+    color: var(--ink-secondary);
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+  }
+
+  .cmdk-trigger:hover {
+    background-color: var(--surface-subtle);
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  .cmdk-trigger__kbd {
+    display: none;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+
+  @media (min-width: 640px) {
+    .cmdk-trigger__kbd {
+      display: inline;
+    }
   }
 
   .lang-switch {

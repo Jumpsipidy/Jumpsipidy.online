@@ -49,11 +49,11 @@ export const EXPERIMENTS: ExperimentItem[] = [
     liveUrl: 'https://aidecisionmirrortool.vercel.app',
     repoUrl: 'https://github.com/Jumpsipidy/future-echoes',
     image: {
-      src: '/images/projects/ai-decision-mirror.png',
+      src: '/images/projects/ai-decision-mirror.webp',
       width: 1440,
       height: 900,
       alt: {
-        lt: 'AI Decision Mirror prototipo sąsaja su klausimo įvesties laukeliu ir mygtuku Reflect',
+        lt: 'AI Decision Mirror prototipo sąsaja su klausimo įvestimi ir mygtuku Reflect',
         en: 'AI Decision Mirror prototype interface with decision prompt input and Reflect action',
       },
     },

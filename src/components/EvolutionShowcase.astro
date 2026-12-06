@@ -37,6 +37,7 @@ const lastStage = stages[stages.length - 1];
         width={lastStage.image.width}
         height={lastStage.image.height}
         loading="lazy"
+        decoding="async"
       />
       <div class="compare-stage__before-clip">
         <img
@@ -46,6 +47,7 @@ const lastStage = stages[stages.length - 1];
           width={firstStage.image.width}
           height={firstStage.image.height}
           loading="lazy"
+          decoding="async"
         />
       </div>
       <div class="compare-stage__divider" aria-hidden="true">
@@ -110,6 +112,7 @@ const lastStage = stages[stages.length - 1];
                 width={stage.image.width}
                 height={stage.image.height}
                 loading="lazy"
+                decoding="async"
               />
             </div>
             <div class="evo-panel__body">

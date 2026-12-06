@@ -23,7 +23,7 @@ const articleSchema = {
 
 <BaseLayout
   lang="en"
-  title={`${article.title.en} | ${SITE.name} (${SITE.handle})`}
+  title={article.metaTitle.en}
   description={article.excerpt.en}
   currentPath={path}
   ogType="article"
