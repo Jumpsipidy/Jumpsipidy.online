@@ -184,12 +184,14 @@ const groups: CommandGroup[] = [
                 type="button"
                 id={`cmdk-opt-${item.id}`}
                 role="option"
+                tabindex="-1"
                 aria-selected="false"
                 class="cmdk-item"
                 data-cmdk-item
                 data-action={item.action}
                 data-href={item.href ?? ''}
                 data-target-lang={item.targetLang ?? ''}
+                data-original-label={item.label}
                 data-search={`${item.label} ${item.detail} ${item.keywords}`}
               >
                 <span class="cmdk-item__text">
@@ -229,6 +231,8 @@ const groups: CommandGroup[] = [
     var visibleItems = allItems.slice();
     var lastFocused = null;
     var copyTimer = null;
+    var copyLabelEl = null;
+    var copyOriginalText = '';
 
     function norm(str) {
       return (str || '')
@@ -240,6 +244,18 @@ const groups: CommandGroup[] = [
     var searchIndex = allItems.map(function (el) {
       return norm(el.getAttribute('data-search'));
     });
+
+    function resetCopyFeedback() {
+      if (copyTimer) {
+        clearTimeout(copyTimer);
+        copyTimer = null;
+      }
+      if (copyLabelEl && copyOriginalText) {
+        copyLabelEl.textContent = copyOriginalText;
+      }
+      copyLabelEl = null;
+      copyOriginalText = '';
+    }
 
     function setActive(index, shouldScroll) {
       if (visibleItems.length === 0) {
@@ -284,11 +300,13 @@ const groups: CommandGroup[] = [
       });
 
       emptyMsg.hidden = visibleItems.length > 0;
+      input.setAttribute('aria-expanded', String(visibleItems.length > 0));
       setActive(0, false);
     }
 
     function openPalette() {
       if (dialog.open) return;
+      resetCopyFeedback();
       lastFocused = document.activeElement;
       input.value = '';
       filterItems('');
@@ -297,6 +315,7 @@ const groups: CommandGroup[] = [
     }
 
     function closePalette() {
+      resetCopyFeedback();
       if (!dialog.open) return;
       dialog.close();
       if (lastFocused && typeof lastFocused.focus === 'function') {
@@ -304,23 +323,38 @@ const groups: CommandGroup[] = [
       }
     }
 
+    function fallbackCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      ta.style.pointerEvents = 'none';
+      dialog.appendChild(ta);
+      ta.select();
+      var copied = false;
+      try {
+        var legacyCopy = document['execCommand'];
+        if (typeof legacyCopy === 'function') {
+          copied = Boolean(legacyCopy.call(document, 'copy'));
+        }
+      } catch (_) {}
+      dialog.removeChild(ta);
+      return copied;
+    }
+
     function copyText(text) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        return navigator.clipboard.writeText(text);
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        return navigator.clipboard.writeText(text).then(
+          function () {
+            return true;
+          },
+          function () {
+            return fallbackCopy(text);
+          }
+        );
       }
-      return new Promise(function (resolve) {
-        var ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand('copy');
-        } catch (_) {}
-        document.body.removeChild(ta);
-        resolve();
-      });
+      return Promise.resolve(fallbackCopy(text));
     }
 
     function runItem(item) {
@@ -367,13 +401,15 @@ const groups: CommandGroup[] = [
         var email = dialog.getAttribute('data-email');
         var copiedText = dialog.getAttribute('data-copied-text') || 'Copied!';
         var labelEl = item.querySelector('[data-cmdk-label]');
-        var originalLabel = labelEl ? labelEl.textContent : '';
+        var originalLabel = item.getAttribute('data-original-label') || (labelEl ? labelEl.textContent : '');
         if (!email) return;
-        copyText(email).then(function () {
+        copyText(email).then(function (ok) {
+          if (!dialog.open || !ok) return;
+          resetCopyFeedback();
+          copyLabelEl = labelEl;
+          copyOriginalText = originalLabel || '';
           if (labelEl) labelEl.textContent = copiedText;
-          clearTimeout(copyTimer);
           copyTimer = setTimeout(function () {
-            if (labelEl) labelEl.textContent = originalLabel;
             closePalette();
           }, 750);
         });
@@ -410,10 +446,10 @@ const groups: CommandGroup[] = [
       } else if (e.key === 'ArrowUp') {
         e.preventDefault();
         setActive(activeIndex - 1, true);
-      } else if (e.key === 'Home') {
+      } else if (e.key === 'Home' && input.value.length === 0) {
         e.preventDefault();
         setActive(0, true);
-      } else if (e.key === 'End') {
+      } else if (e.key === 'End' && input.value.length === 0) {
         e.preventDefault();
         setActive(visibleItems.length - 1, true);
       } else if (e.key === 'Enter') {
@@ -437,7 +473,7 @@ const groups: CommandGroup[] = [
     });
 
     document.addEventListener('keydown', function (e) {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         if (dialog.open) {
           closePalette();

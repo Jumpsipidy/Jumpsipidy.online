@@ -22,7 +22,10 @@ interface Props {
   ogType?: 'website' | 'article' | 'profile';
   ogImage?: string;
   ogImageAlt?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
   preloadImage?: string;
+  noindex?: boolean;
   pageSchemaType?: 'WebPage' | 'ProfilePage' | 'CollectionPage' | 'ContactPage';
   breadcrumbs?: BreadcrumbItem[];
   extraSchemas?: Record<string, unknown>[];
@@ -36,7 +39,10 @@ const {
   ogType = 'website',
   ogImage = SITE.defaultOgImage,
   ogImageAlt = `${SITE.name} (${SITE.handle})`,
+  ogImageWidth = 1200,
+  ogImageHeight = 630,
   preloadImage,
+  noindex = false,
   pageSchemaType = 'WebPage',
   breadcrumbs,
   extraSchemas = [],
@@ -48,6 +54,9 @@ const canonicalUrl = `${SITE.domain}${pair[lang]}`;
 const ltUrl = `${SITE.domain}${pair.lt}`;
 const enUrl = `${SITE.domain}${pair.en}`;
 const fullOgImage = ogImage.startsWith('http') ? ogImage : `${SITE.domain}${ogImage}`;
+const robotsContent = noindex
+  ? 'noindex, follow'
+  : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
 const graph: Record<string, unknown>[] = [
   buildPersonSchema(lang),
@@ -87,7 +96,7 @@ const jsonLd = JSON.stringify({
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={`${SITE.name} (${SITE.handle})`} />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="robots" content={robotsContent} />
     <meta name="theme-color" content="#f5f6f3" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0b0f15" media="(prefers-color-scheme: dark)" />
 
@@ -101,7 +110,7 @@ const jsonLd = JSON.stringify({
       rel="alternate"
       type="application/rss+xml"
       title={`${SITE.name} (${SITE.handle}) — Journal RSS`}
-      href="/rss.xml"
+      href={`${SITE.domain}/rss.xml`}
     />
     {preloadImage && (
       <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />
@@ -115,8 +124,8 @@ const jsonLd = JSON.stringify({
     <meta property="og:locale" content={lang === 'lt' ? 'lt_LT' : 'en_US'} />
     <meta property="og:locale:alternate" content={lang === 'lt' ? 'en_US' : 'lt_LT'} />
     <meta property="og:image" content={fullOgImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:width" content={String(ogImageWidth)} />
+    <meta property="og:image:height" content={String(ogImageHeight)} />
     <meta property="og:image:alt" content={ogImageAlt} />
 
     <meta name="twitter:card" content="summary_large_image" />
@@ -131,7 +140,7 @@ const jsonLd = JSON.stringify({
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
       media="print"
-      onload="this.media='all'"
+      onload="this.setAttribute('media', 'all')"
     />
     <noscript>
       <link
@@ -181,19 +190,52 @@ const jsonLd = JSON.stringify({
           update();
         }
 
+        function fallbackCopyText(text) {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          ta.style.pointerEvents = 'none';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try {
+            var legacyCopy = document['execCommand'];
+            if (typeof legacyCopy === 'function') {
+              ok = Boolean(legacyCopy.call(document, 'copy'));
+            }
+          } catch (_) {}
+          document.body.removeChild(ta);
+          return ok;
+        }
+
         document.querySelectorAll('[data-copy-email]').forEach(function (btn) {
+          var resetTimer = null;
+          var defaultText = btn.getAttribute('data-default-label') || btn.textContent || '';
           btn.addEventListener('click', function () {
             var email = btn.getAttribute('data-copy-email');
             var copiedText = btn.getAttribute('data-copied-label') || 'Copied';
-            var defaultText = btn.getAttribute('data-default-label') || btn.textContent;
             if (!email) return;
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(email).then(function () {
-                btn.textContent = copiedText;
-                setTimeout(function () {
-                  btn.textContent = defaultText;
-                }, 1800);
-              });
+            var done = function (ok) {
+              if (!ok) return;
+              btn.textContent = copiedText;
+              clearTimeout(resetTimer);
+              resetTimer = setTimeout(function () {
+                btn.textContent = defaultText;
+              }, 1800);
+            };
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+              navigator.clipboard.writeText(email).then(
+                function () {
+                  done(true);
+                },
+                function () {
+                  done(fallbackCopyText(email));
+                }
+              );
+            } else {
+              done(fallbackCopyText(email));
             }
           });
         });

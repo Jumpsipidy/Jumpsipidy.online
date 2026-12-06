@@ -2,7 +2,7 @@
 
 ## Summary
 
-Elijas Damarodas, widely known online as Jumpsipidy, is an independent digital creator and software builder from Lithuania. His official website is https://jumpsipidy.online, available in Lithuanian (default) and English. He builds practical web applications, cross-platform terminal tools, and interactive prototypes, openly combining hands-on architecture and debugging with AI-assisted engineering (including Claude).
+Elijas Damarodas, widely known online as Jumpsipidy, is an independent digital creator and software builder from Lithuania. His official website is https://jumpsipidy.online, available in English (default) and Lithuanian. He builds practical web applications, cross-platform terminal tools, and interactive prototypes, openly combining hands-on architecture and debugging with AI-assisted engineering (including Claude).
 
 ## Verified Identity & Public Links
 
@@ -10,6 +10,7 @@ Elijas Damarodas, widely known online as Jumpsipidy, is an independent digital c
 - Handle / Alias: Jumpsipidy
 - Country: Lithuania
 - Website: https://jumpsipidy.online
+- Journal RSS Feed: https://jumpsipidy.online/rss.xml
 - Business Email: Jumpsipidy.business@gmail.com
 - GitHub Profile: https://github.com/Jumpsipidy
 - TikTok: https://tiktok.com/@jumpsipidy

@@ -18,6 +18,10 @@ function toRfc822(isoDate: string): string {
   return date.toUTCString();
 }
 
+function escapeCdata(value: string): string {
+  return value.replace(/]]>/g, ']]]]><![CDATA[>');
+}
+
 export const GET: APIRoute = () => {
   const sorted = [...JOURNAL_ARTICLES].sort((a, b) =>
     b.publishedIso.localeCompare(a.publishedIso)
@@ -30,13 +34,18 @@ export const GET: APIRoute = () => {
   const items = sorted
     .map((article) => {
       const url = `${SITE.domain}${getJournalUrl(article.id, 'en')}`;
-      const bodyText = article.sections.en
-        .flatMap((section) =>
-          section.heading
-            ? [section.heading, ...section.paragraphs]
-            : section.paragraphs
-        )
-        .join('\n\n');
+      const bodyHtml = article.sections.en
+        .flatMap((section) => {
+          const blocks: string[] = [];
+          if (section.heading) {
+            blocks.push(`<h2>${escapeXml(section.heading)}</h2>`);
+          }
+          for (const paragraph of section.paragraphs) {
+            blocks.push(`<p>${escapeXml(paragraph)}</p>`);
+          }
+          return blocks;
+        })
+        .join('\n');
 
       const categories = article.tags.en
         .map((tag) => `      <category>${escapeXml(tag)}</category>`)
@@ -49,7 +58,7 @@ export const GET: APIRoute = () => {
       <pubDate>${toRfc822(article.publishedIso)}</pubDate>
       <author>${escapeXml(SITE.publicEmail)} (${escapeXml(SITE.name)})</author>
       <description>${escapeXml(article.excerpt.en)}</description>
-      <content:encoded><![CDATA[${bodyText}]]></content:encoded>
+      <content:encoded><![CDATA[${escapeCdata(bodyHtml)}]]></content:encoded>
 ${categories}
     </item>`;
     })

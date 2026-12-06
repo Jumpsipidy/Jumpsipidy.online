@@ -242,7 +242,8 @@ function isCurrent(href: string): boolean {
     text-decoration: none;
     color: var(--ink);
     min-height: 44px;
-    flex-shrink: 0;
+    min-width: 0;
+    flex: 0 1 auto;
   }
 
   .brand:hover {
@@ -259,6 +260,7 @@ function isCurrent(href: string): boolean {
     display: flex;
     flex-direction: column;
     line-height: 1.15;
+    min-width: 0;
   }
 
   .brand__name {
@@ -266,11 +268,17 @@ function isCurrent(href: string): boolean {
     font-weight: 600;
     font-size: 0.98rem;
     letter-spacing: -0.015em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .brand__handle {
     font-size: 0.8rem;
     color: var(--ink-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .desktop-nav {
@@ -316,6 +324,7 @@ function isCurrent(href: string): boolean {
     display: flex;
     align-items: center;
     gap: 0.45rem;
+    flex-shrink: 0;
   }
 
   .cmdk-trigger {
@@ -403,6 +412,61 @@ function isCurrent(href: string): boolean {
   .icon-btn:hover {
     background-color: var(--surface-subtle);
     border-color: var(--ink);
+  }
+
+  @media (max-width: 460px) {
+    .site-header__inner {
+      gap: 0.5rem;
+    }
+
+    .brand {
+      gap: 0.5rem;
+    }
+
+    .brand__name {
+      font-size: 0.86rem;
+    }
+
+    .brand__handle {
+      font-size: 0.72rem;
+    }
+
+    .header-controls {
+      gap: 0.3rem;
+    }
+
+    .cmdk-trigger,
+    .lang-switch {
+      width: 40px;
+      min-width: 40px;
+      min-height: 40px;
+      height: 40px;
+      padding: 0;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+    }
+  }
+
+  @media (max-width: 350px) {
+    .brand__name {
+      font-size: 0.8rem;
+    }
+
+    .header-controls {
+      gap: 0.25rem;
+    }
+
+    .cmdk-trigger,
+    .lang-switch,
+    .icon-btn {
+      width: 36px;
+      min-width: 36px;
+      height: 36px;
+      min-height: 36px;
+    }
   }
 
   .icon-sun {
