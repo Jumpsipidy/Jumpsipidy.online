@@ -79,9 +79,11 @@ const copy = COPY[lang];
                   {copy.projects.liveDemo}
                 </a>
               )}
-              <a class="btn btn--ghost" href={project.repoUrl} target="_blank" rel="noopener noreferrer">
-                {copy.projects.sourceCode}
-              </a>
+              {project.repoUrl && (
+                <a class="btn btn--ghost" href={project.repoUrl} target="_blank" rel="noopener noreferrer">
+                  {copy.projects.sourceCode}
+                </a>
+              )}
             </div>
           </div>
         </article>

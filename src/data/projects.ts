@@ -34,7 +34,8 @@ export interface ProjectItem {
   summary: Record<Lang, string>;
   role: Record<Lang, string>;
   liveUrl?: string;
-  repoUrl: string;
+  repoUrl?: string;
+  privateRepoNote?: Record<Lang, string>;
   cover: ProjectScreenshot;
   screenshots: ProjectScreenshot[];
   evolution?: EvolutionStage[];
@@ -78,7 +79,10 @@ export const PROJECTS: ProjectItem[] = [
       en: 'Creator, product architecture, and AI-assisted development',
     },
     liveUrl: 'https://socialinesvalandos.dev',
-    repoUrl: 'https://github.com/Jumpsipidy/remix-of-social-hours-hub-c71baef8',
+    privateRepoNote: {
+      lt: 'Gamybinis v2.9.0 kodas privatus (mokinių duomenų ir saugumo apsauga)',
+      en: 'Production v2.9.0 codebase kept private (student privacy & security)',
+    },
     cover: {
       src: '/images/projects/socialines-valandos-v3-home.png',
       width: 1440,

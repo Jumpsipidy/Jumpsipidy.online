@@ -308,7 +308,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         whoHeading: 'Kas esu',
         whoBody: [
           'Kuriu skaitmeninius projektus iš smalsumo ir noro spręsti realias problemas — nuo mokyklinių socialinių valandų platformos „Socialinės Valandos“ (socialinesvalandos.dev) iki kryžminio „Go“ terminalo įrankio „jumpsipidy tools“.',
-          'Ši svetainė yra ilgalaikiai skaitmeniniai namai, skirti augti kartu su mano žiniomis, naujais projektais ir eksperimentais.',
+          'Laisvalaikiu mėgstu žaisti kompiuterinius žaidimus („Steam“) ir žiūrėti romantinį anime — ši svetainė sukurta taip, kad augtų natūraliai kartu su mano kūryba ir asmenybe.',
         ],
         identityHeading: 'Elijas Damarodas ir Jumpsipidy',
         identityBody: [
@@ -634,7 +634,7 @@ export const COPY: Record<Lang, SiteCopy> = {
         whoHeading: 'Who I am',
         whoBody: [
           'I build digital software out of curiosity and a focus on real problems — from Socialinės Valandos (socialinesvalandos.dev), a volunteer-hours verification platform for Lithuanian schools, to jumpsipidy tools, a cross-platform Go terminal setup utility.',
-          'This website is a long-term digital home designed to grow naturally as my skills and projects mature.',
+          'Outside of coding, I enjoy PC gaming on Steam and watching romance anime. This website is a long-term digital home built to grow naturally alongside both my engineering work and personality.',
         ],
         identityHeading: 'Elijas Damarodas and Jumpsipidy',
         identityBody: [

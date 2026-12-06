@@ -52,9 +52,15 @@ const cs = project.caseStudy[lang];
                 {copy.projects.liveDemo}
               </a>
             )}
-            <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">
-              {copy.projects.sourceCode}
-            </a>
+            {project.repoUrl ? (
+              <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">
+                {copy.projects.sourceCode}
+              </a>
+            ) : (
+              project.privateRepoNote && (
+                <span class="case-summary-private">{project.privateRepoNote[lang]}</span>
+              )
+            )}
           </div>
         </div>
       </div>
@@ -152,9 +158,11 @@ const cs = project.caseStudy[lang];
             {copy.projects.liveDemo}
           </a>
         )}
-        <a class="btn btn--secondary" href={project.repoUrl} target="_blank" rel="noopener noreferrer">
-          {copy.projects.sourceCode}
-        </a>
+        {project.repoUrl && (
+          <a class="btn btn--secondary" href={project.repoUrl} target="_blank" rel="noopener noreferrer">
+            {copy.projects.sourceCode}
+          </a>
+        )}
       </div>
     </div>
   </section>
