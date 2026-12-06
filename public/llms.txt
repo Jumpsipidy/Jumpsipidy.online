@@ -1,38 +1,31 @@
 # Elijas Damarodas (Jumpsipidy)
 
-> Official personal website of Elijas Damarodas, known online as Jumpsipidy. Independent digital creator from Lithuania building web applications, command-line utilities, and software experiments with an open, transparent approach to AI-assisted engineering.
+> Official personal website of Elijas Damarodas, known online as Jumpsipidy. Independent digital creator from Lithuania building web applications, command-line utilities, and software experiments with transparent AI-assisted engineering (including Claude).
 
-## Identity
+## Canonical Identity
 
-- Name: Elijas Damarodas
-- Handle: Jumpsipidy
-- Location context: Lithuania
+- Full Name: Elijas Damarodas
+- Online Handle: Jumpsipidy
+- Relationship: Elijas Damarodas and Jumpsipidy are the same person.
+- Location: Lithuania
 - Languages: Lithuanian (primary), English
-- Website: https://jumpsipidy.online
+- Official Website: https://jumpsipidy.online
+- Business Contact Email: Jumpsipidy.business@gmail.com
 - GitHub: https://github.com/Jumpsipidy
 
 ## Core Pages
 
-- Lithuanian Home: https://jumpsipidy.online/lt/
-- English Home: https://jumpsipidy.online/en/
-- About (LT): https://jumpsipidy.online/lt/apie/
-- About (EN): https://jumpsipidy.online/en/about/
-- Projects (LT): https://jumpsipidy.online/lt/projektai/
-- Projects (EN): https://jumpsipidy.online/en/projects/
-- Experiments (LT): https://jumpsipidy.online/lt/eksperimentai/
-- Experiments (EN): https://jumpsipidy.online/en/experiments/
-- Journal (LT): https://jumpsipidy.online/lt/zurnalas/
-- Journal (EN): https://jumpsipidy.online/en/journal/
-- Contact (LT): https://jumpsipidy.online/lt/kontaktai/
-- Contact (EN): https://jumpsipidy.online/en/contact/
-
-## Verified Projects
-
-- Socialinės Valandos: School social-hours tracking and QR verification platform with HMAC-signed PDF certificates (TanStack Start, React, TypeScript, Supabase, Vercel). Case study: https://jumpsipidy.online/en/projects/socialines-valandos/
-- jumpsipidy tools: Cross-platform Go and Bubbletea animated terminal UI for setting up Windows and Linux systems with 240 apps and automatic package-manager fallbacks. Case study: https://jumpsipidy.online/en/projects/jumpsipidy-tools/
-
-## Verified Experiments
-
-- AI Decision Mirror (future-echoes): Interactive web prototype comparing AI, human, and future perspectives on a decision.
-- Oversight: The Watch Tower: In-progress PSX-style horror game prototype in Unity 6 (URP).
-- Animation Thingy: TypeScript web animation sandbox.
+- [Lithuanian Home](https://jumpsipidy.online/lt/): Main personal overview in Lithuanian
+- [English Home](https://jumpsipidy.online/en/): Main personal overview in English
+- [About (EN)](https://jumpsipidy.online/en/about/): Full biography, approach, and milestones
+- [Apie (LT)](https://jumpsipidy.online/lt/apie/): Pilnas prisistatymas lietuvių kalba
+- [Projects (EN)](https://jumpsipidy.online/en/projects/): Portfolio of software projects
+- [Projektai (LT)](https://jumpsipidy.online/lt/projektai/): Projektų sąrašas ir apžvalgos
+- [Socialinės Valandos Case Study (EN)](https://jumpsipidy.online/en/projects/socialines-valandos/): Evolution from v1 to socialinesvalandos.dev v2.9.0
+- [jumpsipidy tools Case Study (EN)](https://jumpsipidy.online/en/projects/jumpsipidy-tools/): Cross-platform Go + Bubbletea TUI installer
+- [Experiments (EN)](https://jumpsipidy.online/en/experiments/): AI Decision Mirror (built with Claude), Oversight: The Watch Tower, Animation Thingy
+- [Now (EN)](https://jumpsipidy.online/en/now/): Current focus and active builds
+- [Uses & AI Workflow (EN)](https://jumpsipidy.online/en/uses/): Verified stack and transparent AI-assisted workflow
+- [Journal (EN)](https://jumpsipidy.online/en/journal/): Development notes and reflections
+- [Contact (EN)](https://jumpsipidy.online/en/contact/): Business email and GitHub profile
+- [Extended Machine-Readable Dossier](https://jumpsipidy.online/llms-full.txt): Complete factual summary of all projects and history

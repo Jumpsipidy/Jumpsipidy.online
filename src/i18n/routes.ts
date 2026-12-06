@@ -10,6 +10,8 @@ export const STATIC_ROUTES: Record<string, RoutePair> = {
   about: { lt: '/lt/apie/', en: '/en/about/' },
   projects: { lt: '/lt/projektai/', en: '/en/projects/' },
   experiments: { lt: '/lt/eksperimentai/', en: '/en/experiments/' },
+  now: { lt: '/lt/dabar/', en: '/en/now/' },
+  uses: { lt: '/lt/irankiai/', en: '/en/uses/' },
   journal: { lt: '/lt/zurnalas/', en: '/en/journal/' },
   contact: { lt: '/lt/kontaktai/', en: '/en/contact/' },
 };

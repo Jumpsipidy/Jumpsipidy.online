@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NowView from '../../components/NowView.astro';
+import { COPY } from '../../i18n/translations';
+
+const copy = COPY.lt;
+---
+
+<BaseLayout
+  lang="lt"
+  title={copy.now.metaTitle}
+  description={copy.now.metaDescription}
+  currentPath="/lt/dabar/"
+  breadcrumbs={[
+    { name: copy.nav.home, path: '/lt/' },
+    { name: copy.nav.now, path: '/lt/dabar/' },
+  ]}
+>
+  <NowView lang="lt" />
+</BaseLayout>

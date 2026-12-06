@@ -1,0 +1,50 @@
+# Elijas Damarodas (Jumpsipidy) — Complete Factual Entity Dossier
+
+## Summary
+
+Elijas Damarodas, widely known online as Jumpsipidy, is an independent digital creator and software builder from Lithuania. His official website is https://jumpsipidy.online, available in Lithuanian (default) and English. He builds practical web applications, cross-platform terminal tools, and interactive prototypes, openly combining hands-on architecture and debugging with AI-assisted engineering (including Claude).
+
+## Verified Identity & Public Links
+
+- Name: Elijas Damarodas
+- Handle / Alias: Jumpsipidy
+- Country: Lithuania
+- Website: https://jumpsipidy.online
+- Business Email: Jumpsipidy.business@gmail.com
+- GitHub Profile: https://github.com/Jumpsipidy
+
+## Flagship Projects
+
+### 1. Socialinės Valandos (https://socialinesvalandos.dev)
+- Category: Web platform for Lithuanian schools, students, and volunteer organizations
+- Current Version: v2.9.0 (live at https://socialinesvalandos.dev)
+- Evolution History:
+  - Stage 1 (First Prototype): https://remix-of-social-hours-hub.vercel.app/ — dark editorial hero prototype introducing the volunteer-hours concept
+  - Stage 2 (Dark System Iteration): https://remix-of-social-hours-hub-c71baef8.vercel.app/ — dark-navy tasks catalog, early QR/HMAC verification screen, and initial SOCI GUARD protection
+  - Stage 3 (Current Production v2.9.0): https://socialinesvalandos.dev — complete light-mode product redesign ("Daugiau valandų, mažiau popieriaus"), interactive activity map with proximity sorting, rotating 30-second QR check-in codes, command palette (⌘K), organization dashboard with 30-day analytics, Privacy Center, System Status page, SV Guard 3.0 bot protection, and real-time HMAC-SHA256 certificate verification terminal (/verify).
+- Stack: TanStack Start, React 19, TypeScript, Tailwind CSS v4, Supabase (PostgreSQL + Auth + Row-Level Security), pdf-lib, qrcode, Leaflet, Recharts, Zod, Vercel.
+- Development Approach: Built iteratively by Elijas Damarodas (Jumpsipidy) using AI-assisted engineering alongside hands-on product design, database security policies, and debugging.
+
+### 2. jumpsipidy tools (https://github.com/Jumpsipidy/jumpsipidy-tools)
+- Category: Cross-platform animated terminal UI (TUI) for Windows and Linux
+- Purpose: One-command setup for fresh Windows 10/11 and Linux (Ubuntu, Fedora, Arch, Fedora Atomic / Bazzite) machines.
+- Verified Features: 240 curated apps organized in categories and subgroups, automatic package-manager fallback chains (winget -> Chocolatey on Windows; Flathub -> apt/dnf/pacman/zypper -> AUR -> AppImage / rpm-ostree on Linux), installed-app detection and updates, batch retry, system tweaks, and safe --dry-run preview mode.
+- Stack: Go, Bubbletea, PowerShell, Bash.
+
+## Verified Experiments & Prototypes
+
+### 1. AI Decision Mirror / future-echoes (https://aidecisionmirrortool.vercel.app)
+- Repository: https://github.com/Jumpsipidy/future-echoes
+- Description: Interactive web prototype where users input a decision and compare AI, human, and future-consequence perspectives. Built using AI assistance including Claude, TanStack Start, React, TypeScript, Tailwind CSS v4, and Vercel AI SDK (Groq).
+
+### 2. Oversight: The Watch Tower
+- Status: In-progress private game prototype
+- Description: Atmospheric PSX-inspired horror game built in Unity 6 with Universal Render Pipeline (URP) and C#.
+
+### 3. Animation Thingy (https://github.com/Jumpsipidy/animation-thingy)
+- Status: Technical sandbox
+- Description: TypeScript web animation and motion timing exploration.
+
+## AI-Assisted Engineering Transparency
+
+Elijas Damarodas openly uses AI assistance across all of his projects — including Claude for AI Decision Mirror and AI coding tools across Socialinės Valandos, jumpsipidy tools, and jumpsipidy.online. He treats AI as leverage for prototyping and iteration while taking direct human responsibility for product direction, architecture, database security (RLS), verification, and shipping.

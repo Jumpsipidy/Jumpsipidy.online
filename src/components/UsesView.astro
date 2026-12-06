@@ -1,0 +1,111 @@
+---
+import type { Lang } from '../i18n/routes';
+import { STATIC_ROUTES } from '../i18n/routes';
+import { COPY } from '../i18n/translations';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = COPY[lang];
+---
+
+<section class="page-head">
+  <div class="wrap">
+    <ol class="breadcrumbs">
+      <li><a href={STATIC_ROUTES.home[lang]}>{copy.nav.home}</a></li>
+      <li aria-current="page">{copy.nav.uses}</li>
+    </ol>
+    <h1>{copy.uses.heading}</h1>
+    <p class="lead page-head__lead">{copy.uses.lead}</p>
+  </div>
+</section>
+
+<section class="section section--tinted">
+  <div class="wrap ai-panel">
+    <h2>{copy.uses.aiHeading}</h2>
+    <div class="prose">
+      {copy.uses.aiParagraphs.map((p) => <p>{p}</p>)}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap uses-groups">
+    {
+      copy.uses.groups.map((group) => (
+        <div class="uses-group">
+          <h2>{group.title}</h2>
+          <dl class="uses-list">
+            {group.items.map((item) => (
+              <div class="uses-row">
+                <dt>{item.name}</dt>
+                <dd>{item.note}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .page-head {
+    padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(2rem, 4vw, 3rem);
+  }
+
+  .page-head__lead {
+    margin-top: 1.15rem;
+  }
+
+  .ai-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 1.5rem 3.5rem;
+    align-items: start;
+  }
+
+  .uses-groups {
+    display: grid;
+    gap: 3.25rem;
+  }
+
+  .uses-group {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .uses-list {
+    margin: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .uses-row {
+    display: grid;
+    grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+    gap: 0.65rem 2.5rem;
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--border);
+    align-items: baseline;
+  }
+
+  .uses-row dt {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .uses-row dd {
+    margin: 0;
+    color: var(--ink-secondary);
+  }
+
+  @media (max-width: 820px) {
+    .ai-panel,
+    .uses-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

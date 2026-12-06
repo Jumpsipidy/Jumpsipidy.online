@@ -3,6 +3,7 @@ import type { Lang } from '../i18n/routes';
 import { STATIC_ROUTES } from '../i18n/routes';
 import { COPY } from '../i18n/translations';
 import type { ProjectItem } from '../data/projects';
+import EvolutionShowcase from './EvolutionShowcase.astro';
 
 interface Props {
   lang: Lang;
@@ -59,6 +60,22 @@ const cs = project.caseStudy[lang];
       </div>
     </div>
   </header>
+
+  {
+    project.evolution && (
+      <section class="section section--band" aria-labelledby="case-evolution-heading">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="section-head__copy">
+              <h2 id="case-evolution-heading">{labels.evolution}</h2>
+              <p>{copy.home.evolutionLead}</p>
+            </div>
+          </div>
+          <EvolutionShowcase lang={lang} stages={project.evolution} variant="band" instanceId={`case-${project.id}-evo`} />
+        </div>
+      </section>
+    )
+  }
 
   <section class="section">
     <div class="wrap case-body">
@@ -201,7 +218,7 @@ const cs = project.caseStudy[lang];
 
   .case-body {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
     gap: 2.5rem 4rem;
     align-items: start;
   }

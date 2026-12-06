@@ -2,8 +2,10 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HomeView from '../../components/HomeView.astro';
 import { COPY } from '../../i18n/translations';
+import { buildFaqSchema } from '../../data/site';
 
 const copy = COPY.lt;
+const faqSchema = buildFaqSchema(copy.home.faqItems);
 ---
 
 <BaseLayout
@@ -13,6 +15,7 @@ const copy = COPY.lt;
   currentPath="/lt/"
   ogType="profile"
   pageSchemaType="ProfilePage"
+  extraSchemas={[faqSchema]}
 >
   <HomeView lang="lt" />
 </BaseLayout>

@@ -8,7 +8,19 @@ export interface ProjectScreenshot {
   src: string;
   width: number;
   height: number;
+  label?: Record<Lang, string>;
   alt: Record<Lang, string>;
+}
+
+export interface EvolutionStage {
+  id: string;
+  step: string;
+  url: string;
+  title: Record<Lang, string>;
+  era: Record<Lang, string>;
+  summary: Record<Lang, string>;
+  changes: Record<Lang, string[]>;
+  image: ProjectScreenshot;
 }
 
 export interface ProjectItem {
@@ -25,6 +37,7 @@ export interface ProjectItem {
   repoUrl: string;
   cover: ProjectScreenshot;
   screenshots: ProjectScreenshot[];
+  evolution?: EvolutionStage[];
   technologies: string[];
   caseStudy: Record<
     Lang,
@@ -46,52 +59,190 @@ export const PROJECTS: ProjectItem[] = [
     id: 'socialines-valandos',
     slug: 'socialines-valandos',
     category: 'web',
-    status: 'wip',
+    status: 'active',
     year: '2026',
     title: {
       lt: 'Socialinės Valandos',
       en: 'Socialinės Valandos',
     },
     subtitle: {
-      lt: 'QR kodu ir HMAC parašu paremta moksleivių socialinių valandų patikros platforma',
-      en: 'QR-based school volunteer hours tracking and HMAC-signed certificate verification platform',
+      lt: 'Mokyklų socialinių valandų platforma su 30 sek. QR patvirtinimu, žemėlapiu ir HMAC-SHA256 PDF pažymėjimais (v2.9.0)',
+      en: 'School volunteer hours platform with 30-second rotating QR check-ins, interactive map, and HMAC-SHA256 PDF certificates (v2.9.0)',
     },
     summary: {
-      lt: 'Žiniatinklio platforma Lietuvos mokykloms, jungianti moksleivius, organizacijas ir auklėtojus su realiu laiku tikrinamais PDF sertifikatais.',
-      en: 'A web platform for Lithuanian schools connecting students, organizations, and school administrators with tamper-resistant PDF certificates.',
+      lt: 'Veikianti platforma adresu socialinesvalandos.dev, jungianti moksleivius, organizacijas ir mokyklas — nuo pradinio tamsaus prototipo išaugusi iki šviesios, greitos v2.9.0 sistemos.',
+      en: 'Live platform at socialinesvalandos.dev uniting students, organizations, and schools — evolved from an early dark prototype into the clean v2.9.0 production system.',
     },
     role: {
-      lt: 'Idėjos autorius, architektūra ir kūrimas (su DI įrankiais)',
-      en: 'Creator, product architecture, and AI-assisted implementation',
+      lt: 'Kūrėjas, produkto architektūra ir DI padedamas vystymas',
+      en: 'Creator, product architecture, and AI-assisted development',
     },
-    liveUrl: 'https://socialinesvalandos.vercel.app',
+    liveUrl: 'https://socialinesvalandos.dev',
     repoUrl: 'https://github.com/Jumpsipidy/remix-of-social-hours-hub-c71baef8',
     cover: {
-      src: '/images/projects/socialines-valandos-verify.png',
+      src: '/images/projects/socialines-valandos-v3-home.png',
       width: 1440,
       height: 900,
       alt: {
-        lt: 'Socialinės Valandos sertifikato patikros puslapis su SV-XXXX-XXXX-XXXX kodo įvestimi ir HMAC-SHA256 paaiškinimu',
-        en: 'Socialinės Valandos public certificate verification page showing code input and HMAC-SHA256 verification steps',
+        lt: 'Socialinės Valandos v2.9.0 pagrindinis puslapis adresu socialinesvalandos.dev su antrašte „Daugiau valandų, mažiau popieriaus.“',
+        en: 'Socialinės Valandos v2.9.0 homepage at socialinesvalandos.dev featuring the redesigned light interface',
       },
     },
-    screenshots: [
+    evolution: [
       {
-        src: '/images/projects/socialines-valandos-tasks.png',
-        width: 1440,
-        height: 900,
-        alt: {
-          lt: 'Socialinės Valandos užduočių ir organizacijų paieškos puslapis su filtrais ir žymomis',
-          en: 'Socialinės Valandos tasks and organizations listing with city, category, and tag filters',
+        id: 'v1',
+        step: '01',
+        url: 'https://remix-of-social-hours-hub.vercel.app/',
+        title: {
+          lt: 'Pirmasis etapas — Tamsi beta pradžia',
+          en: 'Stage 01 — First dark beta concept',
+        },
+        era: {
+          lt: 'Pirma versija',
+          en: 'First version',
+        },
+        summary: {
+          lt: 'Pradinis viešas prototipas su tamsiu fonu, ryškia serif tipo antrašte „Kiekviena valanda — žingsnis pokyčio link“ ir pirmaisiais bendruomenės pristatymo blokais.',
+          en: 'The original dark-mode beta prototype establishing the core idea, school-code registration concept, and landing narrative.',
+        },
+        changes: {
+          lt: [
+            'Tamsus redakcinis dizainas su dideliu hero ir beta pranešimo juosta.',
+            'Pirmieji vaidmenų (mokiniai, organizacijos, mokyklos) pristatymai ir DUK.',
+            'Pagrindinė registracijos su mokyklos kodu ir QR idėja.',
+          ],
+          en: [
+            'Dark landing layout with serif hero typography and beta status banner.',
+            'Initial role overview for students, organizations, and schools.',
+            'Early school-code registration and QR verification concept.',
+          ],
+        },
+        image: {
+          src: '/images/projects/socialines-valandos-v1.png',
+          width: 1440,
+          height: 900,
+          alt: {
+            lt: 'Pirmoji Socialinės Valandos versija (remix-of-social-hours-hub.vercel.app) su tamsia tema',
+            en: 'First version of Socialinės Valandos at remix-of-social-hours-hub.vercel.app with dark theme',
+          },
         },
       },
       {
-        src: '/images/projects/socialines-valandos-verify.png',
+        id: 'v2',
+        step: '02',
+        url: 'https://remix-of-social-hours-hub-c71baef8.vercel.app/',
+        title: {
+          lt: 'Antrasis etapas — Funkcinė tamsi sistema',
+          en: 'Stage 02 — Functional dark system',
+        },
+        era: {
+          lt: 'Tarpinė versija',
+          en: 'Intermediate build',
+        },
+        summary: {
+          lt: 'Išplėstas užduočių katalogas su miesto, kategorijų ir žymų filtrais, vieša sertifikato patikros sąsaja bei pirmąja „SOCI GUARD“ apsaugos versija.',
+          en: 'Expanded into a working multi-role app with city/tag task filtering, the first public HMAC verification view, and early SOCI GUARD bot protection.',
+        },
+        changes: {
+          lt: [
+            'Užduočių ir organizacijų paieška su žymomis ir pasiūlymų modalu.',
+            'Viešas SV-XXXX-XXXX-XXXX sertifikato patikros puslapis.',
+            'Pirmieji klaidų pranešimų, slapukų ir „SOCI GUARD“ apsaugos mechanizmai.',
+          ],
+          en: [
+            'Filterable tasks and organizations catalog with custom reservation proposals.',
+            'First public SV-XXXX-XXXX-XXXX certificate verification screen.',
+            'Early bug report widget, cookie controls, and SOCI GUARD protection.',
+          ],
+        },
+        image: {
+          src: '/images/projects/socialines-valandos-v2-tasks.png',
+          width: 1440,
+          height: 900,
+          alt: {
+            lt: 'Antroji Socialinės Valandos versija su tamsiu užduočių katalogu ir žymų filtrais',
+            en: 'Second iteration of Socialinės Valandos showing the dark-navy task catalog and tag filters',
+          },
+        },
+      },
+      {
+        id: 'v3',
+        step: '03',
+        url: 'https://socialinesvalandos.dev',
+        title: {
+          lt: 'Dabartinė versija — socialinesvalandos.dev (v2.9.0)',
+          en: 'Stage 03 — Production now at socialinesvalandos.dev (v2.9.0)',
+        },
+        era: {
+          lt: 'Dabar',
+          en: 'Now',
+        },
+        summary: {
+          lt: 'Visiškas dizaino ir architektūros šuolis į šviesią, aiškią, greitą sistemą su interaktyviu veiklų žemėlapiu, kas 30 sek. besikeičiančiu QR kodu, ⌘K paieška ir atnaujintu organizacijos skydeliu.',
+          en: 'Complete visual and architectural leap to a luminous, fast light-mode interface with an interactive task map, 30-second rotating QR codes, ⌘K command palette, and rebuilt dashboards.',
+        },
+        changes: {
+          lt: [
+            'Naujas šviesus sąsajos dizainas („Daugiau valandų, mažiau popieriaus.“) ir ⌘K greitoji paieška.',
+            'Interaktyvus Lietuvos veiklų žemėlapis su rikiavimu „Arčiausiai manęs“ ir laiko filtrais.',
+            'Kas 30 sekundžių besikeičiantys QR kodai, organizacijos analitikos skydelis, Privatumo centras, Būsenos puslapis ir „SV Guard 3.0“.',
+          ],
+          en: [
+            'Full light-mode product redesign with crisp hierarchy and ⌘K global command search.',
+            'Interactive Lithuania activity map with proximity sorting, date chips, and category filters.',
+            '30-second rotating QR check-in codes, rebuilt organization analytics dashboard, Privacy Center, System Status, and SV Guard 3.0.',
+          ],
+        },
+        image: {
+          src: '/images/projects/socialines-valandos-v3-home.png',
+          width: 1440,
+          height: 900,
+          alt: {
+            lt: 'Dabartinė Socialinės Valandos v2.9.0 svetainė adresu socialinesvalandos.dev',
+            en: 'Current Socialinės Valandos v2.9.0 production homepage at socialinesvalandos.dev',
+          },
+        },
+      },
+    ],
+    screenshots: [
+      {
+        src: '/images/projects/socialines-valandos-v3-home.png',
         width: 1440,
         height: 900,
+        label: { lt: 'Pagrindinis puslapis (v2.9.0)', en: 'Production homepage (v2.9.0)' },
         alt: {
-          lt: 'Socialinės Valandos viešas PDF sertifikato tikrinimo puslapis su QR ir HMAC-SHA256 apsauga',
-          en: 'Socialinės Valandos public PDF certificate verification screen backed by QR and HMAC-SHA256',
+          lt: 'Socialinės Valandos v2.9.0 pagrindinis puslapis adresu socialinesvalandos.dev',
+          en: 'Socialinės Valandos v2.9.0 homepage at socialinesvalandos.dev',
+        },
+      },
+      {
+        src: '/images/projects/socialines-valandos-v3-tasks-real.webp',
+        width: 1600,
+        height: 1000,
+        label: { lt: 'Veiklų sąrašas ir interaktyvus žemėlapis', en: 'Activities & interactive map' },
+        alt: {
+          lt: 'Socialinės Valandos v2.9.0 veiklų paieška su interaktyviu Lietuvos žemėlapiu ir filtrais',
+          en: 'Socialinės Valandos v2.9.0 activity discovery view with interactive map and filters',
+        },
+      },
+      {
+        src: '/images/projects/socialines-valandos-v3-org-real.webp',
+        width: 1600,
+        height: 1000,
+        label: { lt: 'Organizacijos valdymo skydelis ir QR patvirtinimas', en: 'Organization dashboard & QR check-in' },
+        alt: {
+          lt: 'Socialinės Valandos v2.9.0 organizacijos valdymo skydelis su rezervacijomis, QR skenavimu ir 30 dienų grafiku',
+          en: 'Socialinės Valandos v2.9.0 organization dashboard showing reservations, QR check-in, and 30-day hours chart',
+        },
+      },
+      {
+        src: '/images/projects/socialines-valandos-v3-verify.png',
+        width: 1440,
+        height: 900,
+        label: { lt: 'HMAC-SHA256 pažymėjimo patikros terminalas', en: 'HMAC-SHA256 certificate verification terminal' },
+        alt: {
+          lt: 'Socialinės Valandos v2.9.0 pažymėjimo autentiškumo patikros terminalas adresu socialinesvalandos.dev/verify',
+          en: 'Socialinės Valandos v2.9.0 certificate verification terminal at socialinesvalandos.dev/verify',
         },
       },
     ],
@@ -101,86 +252,87 @@ export const PROJECTS: ProjectItem[] = [
       'TypeScript',
       'Tailwind CSS v4',
       'Supabase (PostgreSQL + RLS)',
-      'pdf-lib',
-      'qrcode',
-      '@zxing/browser',
+      'HMAC-SHA256 / pdf-lib',
+      '30s Rotating QR',
+      'Leaflet Map',
       'Recharts',
-      'Leaflet',
+      'SV Guard 3.0',
       'Zod',
-      'Vitest',
       'Vercel',
     ],
     caseStudy: {
       lt: {
         overview: [
-          '„Socialinės Valandos“ yra žiniatinklio platforma, skirta Lietuvos mokykloms ir moksleiviams tvarkingai sekti, registruoti ir patvirtinti privalomas socialines (savanorystės) valandas.',
-          'Platforma apima keturis pagrindinius naudotojų vaidmenis — moksleivius, organizacijas, mokyklos administratorius (auklėtojus) ir super administratorių — bei viešą sertifikatų patikros puslapį, kuriame kiekvieną PDF sertifikatą galima patikrinti per QR kodą arba unikalų identifikatorių.',
+          '„Socialinės Valandos“ (socialinesvalandos.dev) yra aktyviai vystoma platforma Lietuvos mokykloms, moksleiviams ir savanorystės organizacijoms. Ji sujungia tris šalis į vieną realiu laiku sinchronizuotą sistemą — nuo veiklos paieškos žemėlapyje iki kriptografiškai pasirašyto PDF pažymėjimo.',
+          'Nuo pirmojo tamsaus prototipo (remix-of-social-hours-hub.vercel.app) iki naujausios v2.9.0 versijos adresu socialinesvalandos.dev projektas perėjo tris ryškius architektūros ir dizaino etapus.',
         ],
         problem: [
-          'Mokyklose socialinių valandų apskaita dažnai vis dar vyksta popieriniuose lapuose arba atskirose lentelėse. Tai apsunkina tiek moksleivių paiešką, kur atlikti savanorystę, tiek mokytojų darbą tikrinant pateiktus įrodymus.',
-          'Be to, paprastus PDF ar popierinius pažymėjimus lengva suklastoti, o organizacijoms trūksta aiškaus būdo skelbti užduotis ir patvirtinti realų dalyvavimą.',
+          'Daugelyje mokyklų socialinių valandų apskaita vis dar remiasi popieriniais lapais, parašų rinkimu ir atskiromis lentelėmis. Mokiniams sudėtinga rasti patikimas veiklas netoliese, o mokykloms ir organizacijoms — patikrinti, ar valandos tikros.',
+          'Statinius popierinius ar paprastus PDF pažymėjimus lengva suklastoti, o nepilnamečių duomenų tvarkymas reikalauja itin aiškios prieigos kontrolės ir privatumo ribų.',
         ],
         concept: [
-          'Sukurti vieną sistemą, kurioje moksleiviai randa užduotis ir rezervuoja laiką, organizacijos patvirtina atliktą darbą, auklėtojai mato savo klasių progresą, o sugeneruotas PDF sertifikatas nėra tik statinis dokumentas — jame esantis QR kodas nukreipia į viešą patikros puslapį, kuris duomenis skaito tiesiogiai iš duomenų bazės.',
+          '„Trys žmonės. Vienas skaičius.“ — mokinys, organizacija ir mokykla mato tą patį patvirtintą rezultatą realiu laiku. Atvykimas patvirtinamas kas 30 sekundžių besikeičiančiu QR kodu (kad jo nebūtų galima nufotografuoti ir persiųsti), o PDF pažymėjimas tikrinamas tiesiogiai duomenų bazėje per HMAC-SHA256 patikros terminalą.',
         ],
         process: [
-          'Platforma kuriama iteraciniu būdu, derinant DI padedamą programavimą (įskaitant greitą prototipavimą ir kodo generavimą) su rankiniu duomenų bazės schemos, SQL funkcijų, prieigos taisyklių ir kraštinių klaidų taisymu.',
-          'Vystymo eigoje buvo sukurtas išsamus vidinis platformos žinynas, aprašantis kiekvieną rolę, puslapį ir veiksmą, taip pat integruotas klaidų pranešimo įrankis ir foninis klaidų stebėjimas.',
+          'Projektas vystomas iteraciniu būdu naudojant DI pagalbą (įskaitant greitą sąsajos prototipavimą ir kodo generavimą) kartu su savarankiška produkto architektūra, duomenų bazės RLS taisyklėmis, saugumo apsauga ir realių klaidų taisymu.',
+          'Pastarojoje v2.9.0 kartoje sąmoningai atsisakyta sunkaus tamsaus fono: visa platforma perprojektuota į šviesią, skaidrią, mokyklų kasdienybei pritaikytą sąsają su greitąja ⌘K paieška ir veiklų žemėlapiu.',
         ],
         features: [
-          'Keturios atskirtos rolės (moksleivis, organizacija, mokyklos administratorius, super administratorius) su serverio pusėje tikrinamais leidimais (user_roles ir SECURITY DEFINER funkcijos Supabase RLS taisyklėse).',
-          'Viešas sertifikatų patikros puslapis (/verify ir /verify/$code) su QR kodo skaitymu, unikaliu SV-XXXX-XXXX-XXXX kodu, SHA-256 turinio maiša ir serverio pusėje pasirašytais HMAC-SHA256 PDF sertifikatais (pdf-lib + qrcode).',
-          'Užduočių katalogas su paieška, miesto, kategorijos ir žymų filtrais, žemėlapio vaizdu (Leaflet) bei galimybe rezervuoti arba pasiūlyti individualią savanorystės veiklą.',
-          'Atskiri valdymo skydeliai moksleiviams, organizacijoms, mokyklos administratoriams ir super administratoriui su progreso grafikais (Recharts).',
-          'Trijų šalių susirašinėjimas, pranešimų varpelis, naujoko įvadinis turas, įtaisytas klaidų pranešimo langas ir priežiūros (lockdown) režimas.',
+          'Visiškai atnaujinta v2.9.0 šviesi vartotojo sąsaja su ⌘K komandų paieška, tamsios/šviesios temos pasirinkimu ir viešu sistemos būsenos puslapiu.',
+          'Interaktyvus veiklų žemėlapis (Leaflet) su filtrais pagal datą („Šiandien“, „Rytoj“, „Šį savaitgalį“), kategorijas, miestą ir nuotolį („Arčiausiai manęs“).',
+          'Kas 30 sekundžių besikeičiantys QR įsiregistravimo kodai, apsaugantys nuo kodo nufotografavimo ir perdavimo kitam asmeniui.',
+          'Organizacijos valdymo skydelis su laukiančių rezervacijų tvirtinimu, QR atvykimo skenavimu, valandų įskaitymu ir 30 dienų analitikos grafiku.',
+          'HMAC-SHA256 pažymėjimų patikros terminalas (/verify), realiu laiku lyginantis PDF duomenis su duomenų baze ir rodantis tiek išdavimo metu turėtas valandas, tiek dabartinį likutį.',
+          'Griežta Supabase Row-Level Security (RLS) prieiga pagal roles, Privatumo centras ir nuosava „SV Guard 3.0“ apsauga nuo automatizuoto piktnaudžiavimo.',
         ],
         challenges: [
-          'Duomenų bazės prieigos saugumas (RLS): teko atskirai taisyti SQL migracijas ir funkcijas priskirtoms klasėms, registracijai pagal kodą, serijų skaičiavimui ir pranešimų prenumeratoms, kad klientas negalėtų pasikeisti savo rolės ar apeiti apribojimų.',
-          'Autentifikacijos peradresavimo lenktynės: prisijungus per Supabase Auth, teko pereiti prie aiškaus naršyklės peradresavimo į rolės skydelį, kad būtų išvengta React būsenos lenktynių (race condition).',
-          'Našumas mobiliuosiuose įrenginiuose: 3D dalelių fonai (Three.js) buvo atjungti mobiliuosiuose ekranuose, kad neeikvotų baterijos ir nestabdytų naršymo.',
+          'Atsisakyti per daug „efektingo“ tamsaus prototipo ir viską perprojektuoti į patikimą, kasdien mokykloms patogią šviesią sistemą.',
+          'Užtikrinti tikrą saugumą serverio ir duomenų bazės pusėje (RLS taisyklės, dinamiški 30 sek. QR kodai, HMAC-SHA256 parašai, SV Guard 3.0), kad jokių valandų nebūtų galima suklastoti kliento pusėje.',
+          'Subalansuoti greitą DI padedamą iteravimą su švariu, prižiūrimu kodu ir realiu našumu mobiliuosiuose įrenginiuose.',
         ],
         statusText:
-          'Aktyviai kuriama veikianti žiniatinklio versija, patalpinta „Vercel“ platformoje (socialinesvalandos.vercel.app). Platforma dar tobulinama ir testuojama, kol bus paruošta platesniam mokyklų naudojimui.',
+          'Aktyviai veikianti ir nuolat tobulinama v2.9.0 versija adresu socialinesvalandos.dev. Senesnė vieša GitHub repozitorija atspindi ankstesnę kartą, o dabartinė gamybinė versija vystoma toliau.',
         learned: [
-          'Kodėl vaidmenų ir leidimų tikrinimas privalo gyventi duomenų bazės ir serverio lygmenyje (RLS + pasirašyti duomenys), o ne vien naršyklės sąsajoje.',
-          'Kaip kurti kriptografiškai patikrinamus dokumentus (SHA-256 + HMAC-SHA256 + tiesioginė duomenų bazės patikra per QR).',
-          'Kad DI įrankiai smarkiai pagreitina vartotojo sąsajos kūrimą, bet tikros problemos — SQL migracijos, saugumo ribos ir būsenų sinchronizacija — reikalauja gilaus supratimo ir kruopštaus testavimo.',
+          'Kiek daug produktui duoda drąsa pilnai perprojektuoti sąsają po realių bandymų — nuo tamsios beta versijos iki aiškios šviesios v2.9.0 sistemos.',
+          'Kaip sujungti kriptografinį pasirašymą (HMAC-SHA256), laikinus 30 sek. QR kodus ir PostgreSQL RLS į vieną patikimą saugumo grandinę.',
+          'Kad DI įrankiai stipriai pagreitina kūrimą, bet tikras produktas atsiranda tik nuosekliai testuojant, taisant ir tobulinant kiekvieną detalę.',
         ],
       },
       en: {
         overview: [
-          'Socialinės Valandos is a web platform built for Lithuanian schools and students to find, log, and verify mandatory volunteer (social) hours in one place.',
-          'It supports four authenticated roles — students, organizations, school administrators (teachers), and super admins — alongside a public certificate verification flow where anyone can verify a PDF certificate via its QR code or unique identifier.',
+          'Socialinės Valandos (socialinesvalandos.dev) is a live web platform for Lithuanian schools, students, and volunteer organizations. It keeps students, schools, and host organizations synchronized around a single verified hour count — from map-based discovery to HMAC-SHA256 signed PDF certificates.',
+          'Across three distinct iterations — from the early dark prototype (remix-of-social-hours-hub.vercel.app) through the intermediate dark system to the current v2.9.0 production release at socialinesvalandos.dev — the platform evolved dramatically in both usability and security.',
         ],
         problem: [
-          'School volunteer hours are still frequently tracked on paper sheets or scattered spreadsheets. Students struggle to discover verified opportunities, while teachers spend time manually checking records.',
-          'Plain paper or static PDF confirmations are also easy to alter, and partner organizations lack a straightforward workflow to post tasks and confirm participation.',
+          'Many schools still track mandatory volunteer hours with paper sheets and manual signatures. Students lack an easy way to find nearby opportunities, while teachers and organizations have no fast way to verify authenticity.',
+          'Static paper or plain PDF certificates are easy to tamper with, and handling student records demands strict role-based data boundaries and privacy.',
         ],
         concept: [
-          'Bring the entire workflow into one system: students browse and reserve tasks, organizations confirm completed hours, school admins oversee their classes, and generated PDF certificates carry a QR code pointing to a live database-backed verification route rather than trusting the PDF text alone.',
+          '“Three roles. One number.” Students, organizations, and schools see the exact same verified hours in real time. On-site attendance is confirmed with QR codes that rotate every 30 seconds so screenshots cannot be shared, and PDF certificates verify live against the database via the HMAC-SHA256 terminal.',
         ],
         process: [
-          'Built iteratively using AI-assisted engineering for rapid UI and feature prototyping, paired with hands-on debugging across PostgreSQL migrations, Supabase Row-Level Security policies, and authentication flows.',
-          'Alongside the codebase, I maintained a complete internal feature map documenting every route, role, and control, plus an in-app bug reporter and error monitor to catch real runtime issues.',
+          'Built iteratively with AI assistance across UI prototyping and engineering, paired with hands-on product direction, Supabase RLS architecture, anti-abuse engineering, and continuous debugging.',
+          'For v2.9.0, I intentionally moved away from the earlier dark prototype and redesigned the entire platform into a crisp, high-trust light interface with a ⌘K command bar, interactive task map, and dedicated organization workflows.',
         ],
         features: [
-          'Four distinct roles (student, organization, school_admin, admin) enforced on the server via user_roles and SECURITY DEFINER functions inside Supabase RLS policies.',
-          'Public certificate verification (/verify and /verify/$code) supporting QR codes, SV-XXXX-XXXX-XXXX identifiers, SHA-256 content hashes, and server-side HMAC-SHA256 signed PDF certificates (pdf-lib and qrcode).',
-          'Task and organization directory with search, city, category, and tag filters, Leaflet map view, standard reservations, and custom reservation proposals.',
-          'Dedicated dashboards for students, organizations, school administrators, and super admins with Recharts progress visualizations.',
-          'Three-way messaging, notification bell, interactive onboarding tour, built-in bug report widget, and a super-admin maintenance lockdown mode.',
+          'Redesigned v2.9.0 light-mode interface (“Daugiau valandų, mažiau popieriaus.”) with global ⌘K search, theme switcher, and live System Status page.',
+          'Interactive Leaflet activity map of Lithuania with quick date chips (Today, Tomorrow, This weekend), category filters, and proximity sorting.',
+          '30-second rotating QR check-in codes preventing screenshot sharing or proxy check-ins.',
+          'Organization dashboard featuring pending reservation approvals, QR attendance scanning, hour confirmation, and 30-day analytics charts.',
+          'Real-time HMAC-SHA256 certificate verification terminal (/verify) comparing issued hours against live database records and flagging revoked certificates.',
+          'Strict Supabase Row-Level Security (RLS), Privacy Center, and custom SV Guard 3.0 anti-bot protection.',
         ],
         challenges: [
-          'Row-Level Security and SQL consistency: debugging assigned classes, code-based check-ins, streak tracking, and push subscription tables required writing targeted SQL fixes so roles and permissions cannot be spoofed from the client.',
-          'Post-login navigation race conditions: resolved a React state race condition after Supabase Auth sign-in by enforcing a clean navigation transition to the role-specific dashboard.',
-          'Mobile performance: disabled Three.js background effects on mobile viewports to preserve battery life and responsiveness.',
+          'Having the discipline to redesign the UI from the ground up — moving from a moody dark beta to a clear, school-ready light product.',
+          'Enforcing tamper resistance at the server and database layer (RLS policies, 30-second rotating QR codes, HMAC-SHA256 signatures, and SV Guard 3.0).',
+          'Balancing rapid AI-assisted iteration with maintainable architecture and mobile responsiveness.',
         ],
         statusText:
-          'Active development with a live web deployment on Vercel (socialinesvalandos.vercel.app). Core flows are implemented and testable, while edge cases and school rollout details are still being refined.',
+          'Live and actively evolving at socialinesvalandos.dev (currently v2.9.0). The older public GitHub repository reflects an earlier stage, while ongoing development continues on the production codebase.',
         learned: [
-          'Why authorization and role checks must live in database policies and server functions rather than client-side UI guards.',
-          'How to design tamper-evident PDF verification using SHA-256 hashes, HMAC-SHA256 signatures, and live database lookups via QR.',
-          'Where AI-assisted development shines (fast UI iteration) and where hands-on debugging is non-negotiable (SQL migrations, RLS boundaries, and auth state).',
+          'How much clearer a product becomes when you rebuild the interface around real workflows instead of clinging to your first prototype.',
+          'How cryptographic signing (HMAC-SHA256), time-bound 30-second QR codes, and PostgreSQL RLS work together in practice.',
+          'That AI assistance multiplies iteration speed, while product judgment, security verification, and polish remain deeply human work.',
         ],
       },
     },
@@ -200,12 +352,12 @@ export const PROJECTS: ProjectItem[] = [
       en: 'One-command animated terminal UI for installing apps and applying tweaks on Windows and Linux',
     },
     summary: {
-      lt: '„Go“ ir „Bubbletea“ pagrindu sukurtas kryžminis terminalo įrankis, leidžiantis įdiegti iki 240 naujausių programų su automatiniais atsarginiais diegimo būdais.',
-      en: 'A cross-platform Go and Bubbletea TUI that installs up to 240 curated apps with automatic package-manager fallbacks, tweaks, and dry-run previews.',
+      lt: '„Go“ ir „Bubbletea“ pagrindu sukurtas kryžminis terminalo įrankis (su DI pagalba), leidžiantis įdiegti iki 240 naujausių programų su automatiniais atsarginiais diegimo būdais.',
+      en: 'A cross-platform Go and Bubbletea TUI (built with AI assistance) that installs up to 240 curated apps with automatic package-manager fallbacks, tweaks, and dry-run previews.',
     },
     role: {
-      lt: 'Kūrėjas ir prižiūrėtojas (atviras kodas)',
-      en: 'Creator and maintainer (open source)',
+      lt: 'Kūrėjas ir prižiūrėtojas (atviras kodas, su DI pagalba)',
+      en: 'Creator and maintainer (open source, AI-assisted)',
     },
     repoUrl: 'https://github.com/Jumpsipidy/jumpsipidy-tools',
     cover: {
@@ -222,6 +374,7 @@ export const PROJECTS: ProjectItem[] = [
         src: '/images/projects/jumpsipidy-tools-apps.gif',
         width: 1200,
         height: 840,
+        label: { lt: 'Programų pasirinkimas ir diegimo eiga', en: 'App catalog & live install flow' },
         alt: {
           lt: 'jumpsipidy tools animuota programų pasirinkimo, paieškos ir diegimo eiga',
           en: 'jumpsipidy tools animated demo showing app selection, search, and live installation progress',
@@ -231,6 +384,7 @@ export const PROJECTS: ProjectItem[] = [
         src: '/images/projects/jumpsipidy-tools-boot.gif',
         width: 1200,
         height: 840,
+        label: { lt: 'Paleidimo ir sistemos atpažinimo animacija', en: 'Boot sequence & hardware detection' },
         alt: {
           lt: 'jumpsipidy tools paleidimo animacija su operacinės sistemos ir aparatinės įrangos atpažinimu',
           en: 'jumpsipidy tools boot sequence with logo animation and automatic OS/hardware detection',
@@ -259,10 +413,10 @@ export const PROJECTS: ProjectItem[] = [
           'Paprasti vienos platformos skriptai dažnai lūžta, kai vienas paketų tvarkyklės šaltinis neveikia arba naudojama kita „Linux“ distribucija.',
         ],
         concept: [
-          'Sukurti vieną neįdiegtiną (zero-prerequisite) paleidimo komandą ir gražią terminalo sąsają, kuri automatiškai pereina prie kito diegimo metodo, jei pirmasis nepavyksta, bei leidžia viską saugiai išbandyti per --dry-run režimą.',
+          'Sukurti vieną be jokių išankstinių priklausomybių paleidžiamą komandą ir animuotą terminalo sąsają, kuri automatiškai pereina prie kito diegimo metodo, jei pirmasis nepavyksta, bei leidžia viską saugiai išbandyti per --dry-run režimą.',
         ],
         process: [
-          'Sukurti paleidimo skriptai „PowerShell“ (install.ps1) ir „Bash“ (install.sh), atsisiunčiantys naujausią „GitHub Releases“ dvejetainį failą. Pagrindinė sąsaja ir paketų tvarkyklių logika parašyta „Go“ kalba, naudojant „Bubbletea“.',
+          'Naudojant DI pagalbą ir testuojant realiose „Windows“ bei „Linux“ aplinkose, sukurti paleidimo skriptai „PowerShell“ (install.ps1) ir „Bash“ (install.sh) bei pati „Go“ + „Bubbletea“ programa su leidimais per „GitHub Releases“.',
         ],
         features: [
           '240 suskirstytų programų nuo „Essentials“ iki kūrybos, žaidimų, programavimo, biuro ir prieinamumo pogrupių.',
@@ -296,7 +450,7 @@ export const PROJECTS: ProjectItem[] = [
           'Provide a zero-prerequisite launcher that downloads the latest release binary, organizes curated apps into scannable categories, automatically falls back between package managers when one fails, and supports a safe --dry-run inspection mode.',
         ],
         process: [
-          'Built thin PowerShell (install.ps1) and Bash (install.sh) bootstrap scripts pointing to GitHub Releases, with the interactive TUI, catalog structure, and installer fallback engine written in Go.',
+          'Developed with AI assistance and tested across Windows and Linux environments, pairing thin PowerShell (install.ps1) and Bash (install.sh) bootstrap scripts with the Go + Bubbletea TUI distributed via GitHub Releases.',
         ],
         features: [
           '240 curated applications grouped into Essentials, Browsers, Media, Creative, Communication, Gaming, Dev tools, Utilities, Office, and Accessibility.',

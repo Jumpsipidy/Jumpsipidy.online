@@ -44,6 +44,12 @@ const copy = COPY[lang];
           <dd>{lang === 'lt' ? 'Lietuvių, anglų' : 'Lithuanian, English'}</dd>
         </div>
         <div>
+          <dt>{lang === 'lt' ? 'El. paštas' : 'Email'}</dt>
+          <dd>
+            <a href={`mailto:${SITE.publicEmail}`}>{SITE.publicEmail}</a>
+          </dd>
+        </div>
+        <div>
           <dt>GitHub</dt>
           <dd>
             <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">

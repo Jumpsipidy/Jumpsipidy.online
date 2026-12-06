@@ -3,16 +3,17 @@ import type { Lang } from '../i18n/routes';
 export const SITE = {
   domain: 'https://jumpsipidy.online',
   name: 'Elijas Damarodas',
+  givenName: 'Elijas',
+  familyName: 'Damarodas',
   handle: 'Jumpsipidy',
   country: 'Lithuania',
   countryLt: 'Lietuva',
   githubUrl: 'https://github.com/Jumpsipidy',
   githubHandle: '@Jumpsipidy',
-  // Add a public contact email here when ready to publish one.
-  publicEmail: '' as string,
+  publicEmail: 'Jumpsipidy.business@gmail.com',
   personId: 'https://jumpsipidy.online/#person',
   websiteId: 'https://jumpsipidy.online/#website',
-  defaultOgImage: '/images/projects/socialines-valandos-verify.png',
+  defaultOgImage: '/og-card.png',
 } as const;
 
 export function buildPersonSchema(lang: Lang) {
@@ -20,18 +21,45 @@ export function buildPersonSchema(lang: Lang) {
     '@type': 'Person',
     '@id': SITE.personId,
     name: SITE.name,
-    alternateName: SITE.handle,
+    givenName: SITE.givenName,
+    familyName: SITE.familyName,
+    alternateName: [SITE.handle, `${SITE.name} (${SITE.handle})`, 'jumpsipidy.online'],
     url: `${SITE.domain}/${lang}/`,
-    sameAs: [SITE.githubUrl],
+    mainEntityOfPage: `${SITE.domain}/${lang}/${lang === 'lt' ? 'apie' : 'about'}/`,
+    email: `mailto:${SITE.publicEmail}`,
+    image: `${SITE.domain}${SITE.defaultOgImage}`,
+    sameAs: [
+      SITE.githubUrl,
+      'https://socialinesvalandos.dev',
+      'https://github.com/Jumpsipidy/jumpsipidy-tools',
+      'https://aidecisionmirrortool.vercel.app',
+    ],
+    nationality: {
+      '@type': 'Country',
+      name: SITE.country,
+    },
     homeLocation: {
       '@type': 'Country',
       name: lang === 'lt' ? SITE.countryLt : SITE.country,
     },
     knowsLanguage: ['lt', 'en'],
+    knowsAbout: [
+      'Software Development',
+      'Web Applications',
+      'TypeScript',
+      'React',
+      'TanStack Start',
+      'Astro',
+      'Go',
+      'Terminal User Interfaces',
+      'Supabase',
+      'PostgreSQL Row-Level Security',
+      'AI-Assisted Engineering',
+    ],
     description:
       lang === 'lt'
-        ? 'Elijas Damarodas (Jumpsipidy) — nepriklausomas skaitmeninių produktų kūrėjas iš Lietuvos, tyrinėjantis programinės įrangos kūrimą, žiniatinklio aplikacijas ir DI įrankiais paremtą inžineriją.'
-        : 'Elijas Damarodas (Jumpsipidy) — independent digital creator from Lithuania exploring software development, web applications, and AI-assisted engineering.',
+        ? 'Elijas Damarodas (Jumpsipidy) — nepriklausomas skaitmeninių produktų kūrėjas iš Lietuvos, kuriantis žiniatinklio platformas (Socialinės Valandos), Go terminalo įrankius (jumpsipidy tools) ir DI padedamus eksperimentus.'
+        : 'Elijas Damarodas (Jumpsipidy) — independent digital creator from Lithuania building web platforms (Socialinės Valandos), Go terminal tools (jumpsipidy tools), and AI-assisted software experiments.',
   };
 }
 
@@ -40,14 +68,15 @@ export function buildWebsiteSchema(lang: Lang) {
     '@type': 'WebSite',
     '@id': SITE.websiteId,
     url: SITE.domain,
-    name: `${SITE.name} — ${SITE.handle}`,
-    alternateName: SITE.handle,
+    name: `${SITE.name} (${SITE.handle})`,
+    alternateName: [SITE.handle, 'jumpsipidy.online'],
     inLanguage: ['lt', 'en'],
+    author: { '@id': SITE.personId },
     publisher: { '@id': SITE.personId },
     description:
       lang === 'lt'
-        ? 'Asmeninė Elijo Damarodo (Jumpsipidy) svetainė: projektai, eksperimentai ir užrašai apie programinės įrangos kūrimą.'
-        : 'Personal website of Elijas Damarodas (Jumpsipidy): software projects, technical experiments, and development notes.',
+        ? 'Oficiali Elijo Damarodo (Jumpsipidy) asmeninė svetainė: projektai, Socialinės Valandos evoliucija, eksperimentai ir užrašai.'
+        : 'Official personal website of Elijas Damarodas (Jumpsipidy): software projects, Socialinės Valandos evolution, experiments, and notes.',
   };
 }
 
@@ -64,6 +93,25 @@ export function buildBreadcrumbSchema(items: BreadcrumbItem[]) {
       position: index + 1,
       name: item.name,
       item: `${SITE.domain}${item.path}`,
+    })),
+  };
+}
+
+export interface FaqEntry {
+  question: string;
+  answer: string;
+}
+
+export function buildFaqSchema(items: FaqEntry[]) {
+  return {
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
     })),
   };
 }

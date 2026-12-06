@@ -1,0 +1,100 @@
+---
+import type { Lang } from '../i18n/routes';
+import { STATIC_ROUTES } from '../i18n/routes';
+import { COPY } from '../i18n/translations';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = COPY[lang];
+---
+
+<section class="page-head">
+  <div class="wrap">
+    <ol class="breadcrumbs">
+      <li><a href={STATIC_ROUTES.home[lang]}>{copy.nav.home}</a></li>
+      <li aria-current="page">{copy.nav.now}</li>
+    </ol>
+    <h1>{copy.now.heading}</h1>
+    <p class="lead page-head__lead">{copy.now.lead}</p>
+    <p class="now-updated">
+      <span>{copy.now.updatedLabel}:</span> {copy.now.updatedValue}
+    </p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap now-grid">
+    {
+      copy.now.cards.map((card) => (
+        <article class="now-card">
+          <span class="now-card__area">{card.area}</span>
+          <h2>{card.title}</h2>
+          <p>{card.detail}</p>
+          {card.href && card.linkText && (
+            <p class="now-card__link">
+              <a href={card.href}>{card.linkText}</a>
+            </p>
+          )}
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .page-head {
+    padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(2rem, 4vw, 3rem);
+  }
+
+  .page-head__lead {
+    margin-top: 1.15rem;
+  }
+
+  .now-updated {
+    margin-top: 1rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+  }
+
+  .now-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .now-card {
+    padding: 1.75rem;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+  }
+
+  .now-card__area {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .now-card h2 {
+    font-size: var(--text-xl);
+  }
+
+  .now-card__link {
+    padding-top: 0.35rem;
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+
+  @media (max-width: 780px) {
+    .now-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import UsesView from '../../components/UsesView.astro';
+import { COPY } from '../../i18n/translations';
+
+const copy = COPY.en;
+---
+
+<BaseLayout
+  lang="en"
+  title={copy.uses.metaTitle}
+  description={copy.uses.metaDescription}
+  currentPath="/en/uses/"
+  breadcrumbs={[
+    { name: copy.nav.home, path: '/en/' },
+    { name: copy.nav.uses, path: '/en/uses/' },
+  ]}
+>
+  <UsesView lang="en" />
+</BaseLayout>

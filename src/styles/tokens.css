@@ -1,29 +1,44 @@
-/* Hallmark · v2.0.0 · Baltic Technical Editorial · Custom design tokens for jumpsipidy.online */
-/* Critique: Deliberate cool architectural paper + cobalt signal + Space Grotesk/Plus Jakarta Sans; zero AI-slop defaults. */
+/* Hallmark · v2.0.0 · Nordic Architectural Monograph · Custom tokens for jumpsipidy.online */
+/* Critique: Daylight gallery paper + inverted obsidian showcase band + electric cobalt signal; 0 AI-slop defaults. */
 
 :root {
-  /* Color palette — Light theme (architectural stone paper + Prussian ink + Cobalt signal) */
-  --bg: #f6f7f4;
+  /* Light theme — architectural gallery paper */
+  --bg: #f5f6f3;
   --surface: #ffffff;
-  --surface-subtle: #ecefe9;
-  --surface-hover: #e4e8e0;
-  --ink: #12171d;
-  --ink-secondary: #323c49;
-  --ink-muted: #525f70;
-  --border: #d5dce2;
-  --border-strong: #b4c0cc;
-  --accent: #1849d6;
-  --accent-hover: #1238a8;
-  --accent-soft: #e7eefc;
+  --surface-subtle: #ebeee8;
+  --surface-hover: #e1e6dd;
+  --ink: #0f141a;
+  --ink-secondary: #313c4a;
+  --ink-muted: #516072;
+  --border: #d4dce3;
+  --border-strong: #adbac7;
+  --grid-line: rgba(15, 20, 26, 0.045);
+  --accent: #1748d8;
+  --accent-hover: #1138ab;
+  --accent-soft: #e6edfc;
   --accent-ink: #ffffff;
-  --status-active-bg: #e3f3eb;
-  --status-active-ink: #0f5c3a;
-  --status-wip-bg: #fef3dc;
-  --status-wip-ink: #7a4b00;
-  --status-exp-bg: #e8eef7;
-  --status-exp-ink: #24477a;
-  --shadow-subtle: 0 1px 2px rgba(18, 23, 29, 0.05);
-  --shadow-frame: 0 18px 44px -22px rgba(18, 23, 29, 0.18);
+
+  /* Inverted obsidian showcase band (high-contrast editorial drama in light mode) */
+  --band-bg: #0c1118;
+  --band-surface: #131b26;
+  --band-surface-2: #192332;
+  --band-ink: #f1f5f9;
+  --band-ink-secondary: #c5d1e0;
+  --band-ink-muted: #8b9bb0;
+  --band-border: #233044;
+  --band-accent: #6392ff;
+
+  /* Status tokens */
+  --status-active-bg: #e1f4ea;
+  --status-active-ink: #0d5b38;
+  --status-wip-bg: #fef2da;
+  --status-wip-ink: #7a4a00;
+  --status-exp-bg: #e7eef8;
+  --status-exp-ink: #22457a;
+
+  --shadow-subtle: 0 1px 2px rgba(15, 20, 26, 0.05);
+  --shadow-frame: 0 24px 56px -24px rgba(15, 20, 26, 0.22);
+  --shadow-band-frame: 0 28px 64px -22px rgba(0, 0, 0, 0.6);
 
   /* Typography */
   --font-display: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -35,13 +50,13 @@
   --text-sm: 0.9375rem;
   --text-base: 1.0625rem;
   --text-lg: 1.25rem;
-  --text-xl: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
-  --text-2xl: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem);
-  --text-3xl: clamp(2.35rem, 1.75rem + 2.6vw, 4rem);
-  --text-hero: clamp(2.35rem, 1.75rem + 2.3vw, 3.6rem);
+  --text-xl: clamp(1.375rem, 1.15rem + 0.8vw, 1.8rem);
+  --text-2xl: clamp(1.85rem, 1.38rem + 1.65vw, 2.65rem);
+  --text-3xl: clamp(2.4rem, 1.75rem + 2.5vw, 3.9rem);
+  --text-hero: clamp(2.65rem, 1.85rem + 3vw, 4.35rem);
 
   /* Layout & Spacing */
-  --container-max: 1180px;
+  --container-max: 1200px;
   --measure: 66ch;
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --section-gap: clamp(4.5rem, 8vw, 7.5rem);
@@ -49,32 +64,45 @@
   --radius-md: 10px;
   --radius-lg: 14px;
 
-  /* Motion */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Motion (Emil Kowalski precision curves) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --duration-fast: 160ms;
-  --duration-base: 260ms;
+  --duration-base: 240ms;
+  --duration-enter: 420ms;
 }
 
 [data-theme='dark'] {
-  --bg: #0d1117;
-  --surface: #131a23;
-  --surface-subtle: #1a2330;
-  --surface-hover: #222e3e;
-  --ink: #eef2f6;
-  --ink-secondary: #cfd8e3;
-  --ink-muted: #93a2b5;
-  --border: #253242;
-  --border-strong: #394b61;
-  --accent: #5b8cff;
-  --accent-hover: #7aa3ff;
-  --accent-soft: #162544;
-  --accent-ink: #0a1019;
-  --status-active-bg: #112d21;
+  --bg: #0b0f15;
+  --surface: #121923;
+  --surface-subtle: #18212f;
+  --surface-hover: #202c3d;
+  --ink: #eef2f7;
+  --ink-secondary: #cdd7e3;
+  --ink-muted: #90a0b4;
+  --border: #233042;
+  --border-strong: #374960;
+  --grid-line: rgba(238, 242, 247, 0.045);
+  --accent: #6392ff;
+  --accent-hover: #82a8ff;
+  --accent-soft: #152442;
+  --accent-ink: #080d14;
+
+  --band-bg: #070a0f;
+  --band-surface: #101721;
+  --band-surface-2: #172130;
+  --band-ink: #f1f5f9;
+  --band-ink-secondary: #c5d1e0;
+  --band-ink-muted: #8b9bb0;
+  --band-border: #1f2b3d;
+  --band-accent: #6392ff;
+
+  --status-active-bg: #102d20;
   --status-active-ink: #72dba8;
   --status-wip-bg: #32240d;
   --status-wip-ink: #f3c168;
   --status-exp-bg: #16263d;
   --status-exp-ink: #8cb8ff;
-  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-frame: 0 22px 50px -24px rgba(0, 0, 0, 0.55);
+
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-frame: 0 24px 56px -22px rgba(0, 0, 0, 0.62);
 }

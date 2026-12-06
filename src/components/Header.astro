@@ -18,6 +18,8 @@ const navItems = [
   { href: STATIC_ROUTES.about[lang], label: copy.nav.about },
   { href: STATIC_ROUTES.projects[lang], label: copy.nav.projects },
   { href: STATIC_ROUTES.experiments[lang], label: copy.nav.experiments },
+  { href: STATIC_ROUTES.now[lang], label: copy.nav.now },
+  { href: STATIC_ROUTES.uses[lang], label: copy.nav.uses },
   { href: STATIC_ROUTES.journal[lang], label: copy.nav.journal },
   { href: STATIC_ROUTES.contact[lang], label: copy.nav.contact },
 ];
@@ -32,7 +34,7 @@ function isCurrent(href: string): boolean {
   <div class="wrap site-header__inner">
     <a class="brand" href={STATIC_ROUTES.home[lang]} aria-label={`${SITE.name} (${SITE.handle}) — ${copy.nav.home}`}>
       <span class="brand__mark" aria-hidden="true">
-        <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+        <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
           <rect width="64" height="64" rx="14" fill="currentColor" />
           <path d="M22 18H42V25H34V38C34 43.5228 29.5228 48 24 48H20V41H24C25.6569 41 27 39.6569 27 38V25H22V18Z" fill="var(--bg)" />
           <rect x="40" y="40" width="8" height="8" rx="2" fill="var(--accent)" />
@@ -208,8 +210,8 @@ function isCurrent(href: string): boolean {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1.5rem;
-    min-height: 72px;
+    gap: 1.25rem;
+    min-height: 74px;
   }
 
   .brand {
@@ -219,6 +221,7 @@ function isCurrent(href: string): boolean {
     text-decoration: none;
     color: var(--ink);
     min-height: 44px;
+    flex-shrink: 0;
   }
 
   .brand:hover {
@@ -256,7 +259,7 @@ function isCurrent(href: string): boolean {
   .desktop-nav__list {
     display: flex;
     align-items: center;
-    gap: 0.35rem;
+    gap: 0.15rem;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -266,7 +269,7 @@ function isCurrent(href: string): boolean {
     display: inline-flex;
     align-items: center;
     min-height: 40px;
-    padding: 0.4rem 0.8rem;
+    padding: 0.35rem 0.68rem;
     border-radius: var(--radius-sm);
     font-size: var(--text-sm);
     font-weight: 500;
@@ -401,7 +404,7 @@ function isCurrent(href: string): boolean {
     font-weight: 600;
   }
 
-  @media (min-width: 860px) {
+  @media (min-width: 1020px) {
     .desktop-nav {
       display: block;
     }

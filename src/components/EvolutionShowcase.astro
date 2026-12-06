@@ -1,0 +1,513 @@
+---
+import type { Lang } from '../i18n/routes';
+import type { EvolutionStage } from '../data/projects';
+import { COPY } from '../i18n/translations';
+
+interface Props {
+  lang: Lang;
+  stages: EvolutionStage[];
+  variant?: 'band' | 'surface';
+  instanceId?: string;
+}
+
+const { lang, stages, variant = 'band', instanceId = 'sv-evo' } = Astro.props;
+const copy = COPY[lang];
+const firstStage = stages[0];
+const lastStage = stages[stages.length - 1];
+---
+
+<div class:list={['evo', `evo--${variant}`]} data-evo-root={instanceId}>
+  <div class="evo-compare">
+    <div class="evo-compare__head">
+      <div>
+        <h3>{copy.home.evolutionCompareTitle}</h3>
+        <p class="evo-compare__hint">{copy.home.evolutionCompareHint}</p>
+      </div>
+      <div class="evo-compare__legend">
+        <span class="evo-pill">{copy.home.evolutionFirstLabel}</span>
+        <span class="evo-pill evo-pill--now">{copy.home.evolutionNowLabel}</span>
+      </div>
+    </div>
+
+    <div class="compare-stage" data-compare-stage style="--split: 52%;">
+      <img
+        class="compare-stage__img compare-stage__img--after"
+        src={lastStage.image.src}
+        alt={lastStage.image.alt[lang]}
+        width={lastStage.image.width}
+        height={lastStage.image.height}
+        loading="lazy"
+      />
+      <div class="compare-stage__before-clip">
+        <img
+          class="compare-stage__img compare-stage__img--before"
+          src={firstStage.image.src}
+          alt={firstStage.image.alt[lang]}
+          width={firstStage.image.width}
+          height={firstStage.image.height}
+          loading="lazy"
+        />
+      </div>
+      <div class="compare-stage__divider" aria-hidden="true">
+        <span class="compare-stage__knob">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </span>
+      </div>
+      <span class="compare-tag compare-tag--left">{firstStage.era[lang]}</span>
+      <span class="compare-tag compare-tag--right">{lastStage.era[lang]}</span>
+      <input
+        type="range"
+        min="6"
+        max="94"
+        value="52"
+        class="compare-stage__range"
+        aria-label={copy.home.evolutionCompareTitle}
+        data-compare-range
+      />
+    </div>
+  </div>
+
+  <div class="evo-stages">
+    <div class="evo-tabs" role="tablist" aria-label={copy.projects.caseStudyLabels.evolution}>
+      {
+        stages.map((stage, idx) => (
+          <button
+            type="button"
+            role="tab"
+            class:list={['evo-tab', { 'evo-tab--active': idx === stages.length - 1 }]}
+            aria-selected={idx === stages.length - 1 ? 'true' : 'false'}
+            aria-controls={`${instanceId}-panel-${stage.id}`}
+            id={`${instanceId}-tab-${stage.id}`}
+            data-evo-tab={stage.id}
+          >
+            <span class="evo-tab__step">{stage.step}</span>
+            <span class="evo-tab__era">{stage.era[lang]}</span>
+          </button>
+        ))
+      }
+    </div>
+
+    <div class="evo-panels">
+      {
+        stages.map((stage, idx) => (
+          <div
+            id={`${instanceId}-panel-${stage.id}`}
+            role="tabpanel"
+            aria-labelledby={`${instanceId}-tab-${stage.id}`}
+            class="evo-panel"
+            hidden={idx !== stages.length - 1}
+            data-evo-panel={stage.id}
+          >
+            <div class="evo-panel__media">
+              <img
+                src={stage.image.src}
+                alt={stage.image.alt[lang]}
+                width={stage.image.width}
+                height={stage.image.height}
+                loading="lazy"
+              />
+            </div>
+            <div class="evo-panel__body">
+              <span class="evo-panel__url">{stage.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span>
+              <h4>{stage.title[lang]}</h4>
+              <p>{stage.summary[lang]}</p>
+              <ul class="evo-panel__list">
+                {stage.changes[lang].map((line) => <li>{line}</li>)}
+              </ul>
+              <p class="evo-panel__link">
+                <a href={stage.url} target="_blank" rel="noopener noreferrer">
+                  {stage.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+                </a>
+              </p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<script is:inline define:vars={{ instanceId }}>
+  (function () {
+    var root = document.querySelector('[data-evo-root="' + instanceId + '"]');
+    if (!root) return;
+
+    var stage = root.querySelector('[data-compare-stage]');
+    var range = root.querySelector('[data-compare-range]');
+    if (stage && range) {
+      var sync = function () {
+        stage.style.setProperty('--split', range.value + '%');
+      };
+      range.addEventListener('input', sync);
+      range.addEventListener('change', sync);
+      sync();
+    }
+
+    var tabs = root.querySelectorAll('[data-evo-tab]');
+    var panels = root.querySelectorAll('[data-evo-panel]');
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var target = tab.getAttribute('data-evo-tab');
+        tabs.forEach(function (t) {
+          var active = t.getAttribute('data-evo-tab') === target;
+          t.setAttribute('aria-selected', String(active));
+          t.classList.toggle('evo-tab--active', active);
+        });
+        panels.forEach(function (p) {
+          var show = p.getAttribute('data-evo-panel') === target;
+          p.hidden = !show;
+          if (show) {
+            p.classList.remove('evo-panel--animate');
+            void p.offsetWidth;
+            p.classList.add('evo-panel--animate');
+          }
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .evo {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .evo-compare {
+    display: grid;
+    gap: 1.15rem;
+  }
+
+  .evo-compare__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+  }
+
+  .evo-compare__head h3 {
+    font-size: var(--text-lg);
+  }
+
+  .evo-compare__hint {
+    font-size: var(--text-sm);
+    margin-top: 0.3rem;
+  }
+
+  .evo-compare__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .evo-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.65rem;
+    border-radius: var(--radius-sm);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    border: 1px solid var(--border);
+    background-color: var(--surface-subtle);
+    color: var(--ink-secondary);
+  }
+
+  .evo-pill--now {
+    background-color: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .evo--band .evo-pill {
+    background-color: var(--band-surface);
+    border-color: var(--band-border);
+    color: var(--band-ink-secondary);
+  }
+
+  .evo--band .evo-pill--now {
+    background-color: #152546;
+    border-color: var(--band-accent);
+    color: var(--band-accent);
+  }
+
+  .compare-stage {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    width: 100%;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-frame);
+    background-color: #0b0f15;
+    user-select: none;
+  }
+
+  .evo--band .compare-stage {
+    border-color: var(--band-border);
+    box-shadow: var(--shadow-band-frame);
+  }
+
+  .compare-stage__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    pointer-events: none;
+  }
+
+  .compare-stage__before-clip {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 calc(100% - var(--split)) 0 0);
+    pointer-events: none;
+  }
+
+  .compare-stage__divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--split);
+    width: 2px;
+    background-color: #ffffff;
+    transform: translateX(-1px);
+    pointer-events: none;
+    box-shadow: 0 0 0 1px rgba(15, 20, 26, 0.35);
+  }
+
+  .compare-stage__knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    background-color: #0c1118;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  }
+
+  .compare-tag {
+    position: absolute;
+    bottom: 0.9rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: var(--radius-sm);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    background-color: rgba(12, 17, 24, 0.85);
+    color: #f1f5f9;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    pointer-events: none;
+  }
+
+  .compare-tag--left {
+    left: 0.9rem;
+  }
+
+  .compare-tag--right {
+    right: 0.9rem;
+  }
+
+  .compare-stage__range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    z-index: 4;
+  }
+
+  .compare-stage__range:focus-visible + * ,
+  .compare-stage:has(.compare-stage__range:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  .evo-stages {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .evo-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .evo-tab {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+    min-height: 52px;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+    color: var(--ink-secondary);
+    font-family: var(--font-body);
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  .evo-tab:active {
+    transform: scale(0.99);
+  }
+
+  .evo-tab__step {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+  }
+
+  .evo-tab__era {
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+
+  .evo-tab--active {
+    border-color: var(--accent);
+    background-color: var(--accent-soft);
+    color: var(--ink);
+  }
+
+  .evo-tab--active .evo-tab__step {
+    color: var(--accent);
+  }
+
+  .evo--band .evo-tab {
+    background-color: var(--band-surface);
+    border-color: var(--band-border);
+    color: var(--band-ink-secondary);
+  }
+
+  .evo--band .evo-tab:hover {
+    background-color: var(--band-surface-2);
+    color: var(--band-ink);
+  }
+
+  .evo--band .evo-tab__step {
+    color: var(--band-ink-muted);
+  }
+
+  .evo--band .evo-tab--active {
+    background-color: var(--band-surface-2);
+    border-color: var(--band-accent);
+    color: var(--band-ink);
+  }
+
+  .evo--band .evo-tab--active .evo-tab__step {
+    color: var(--band-accent);
+  }
+
+  .evo-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 1.75rem 2.5rem;
+    align-items: center;
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+  }
+
+  .evo-panel[hidden] {
+    display: none;
+  }
+
+  .evo-panel--animate {
+    animation: panelFade 220ms var(--ease-out);
+  }
+
+  .evo--band .evo-panel {
+    background-color: var(--band-surface);
+    border-color: var(--band-border);
+  }
+
+  .evo-panel__media {
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .evo--band .evo-panel__media {
+    border-color: var(--band-border);
+  }
+
+  .evo-panel__media img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .evo-panel__body {
+    display: grid;
+    gap: 0.85rem;
+    align-content: start;
+  }
+
+  .evo-panel__url {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+  }
+
+  .evo--band .evo-panel__url {
+    color: var(--band-ink-muted);
+  }
+
+  .evo-panel__body h4 {
+    font-size: var(--text-xl);
+  }
+
+  .evo-panel__list {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.45rem;
+    font-size: var(--text-sm);
+    color: var(--ink-secondary);
+  }
+
+  .evo--band .evo-panel__list {
+    color: var(--band-ink-secondary);
+  }
+
+  .evo-panel__link {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    padding-top: 0.25rem;
+  }
+
+  @media (max-width: 900px) {
+    .evo-panel {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .evo-tabs {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

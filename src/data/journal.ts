@@ -115,8 +115,8 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
         {
           heading: 'Kur DI padeda, o kur tenka gilintis pačiam',
           paragraphs: [
-            'Dirbant prie „Socialinės Valandos“ platformos greitai paaiškėjo tikroji riba: DI puikiai padeda kurti ekranus ir komponentus, tačiau kai prireikia teisingų „Supabase“ RLS prieigos taisyklių, SQL funkcijų pataisymų, HMAC sertifikatų patikros logikos ar autentifikacijos klaidų analizės, reikia suprasti, kas iš tikrųjų vyksta po gaubtu.',
-            'Mano tikslas — naudoti DI kaip greitį didinantį įrankį ir mokymosi partnerį, bet visada tikrinti rezultatą, skaityti kodą ir prisiimti atsakomybę už tai, kas paleidžiama viešai.',
+            'Visuose savo projektuose naudoju DI pagalbą — pavyzdžiui, „Claude“ aktyviai padėjo kuriant „AI Decision Mirror“ prototipą, o DI įrankiai smarkiai paspartino tiek „Socialinės Valandos“ evoliuciją iki v2.9.0 (socialinesvalandos.dev), tiek „jumpsipidy tools“ kūrimą.',
+            'Vis dėlto praktikoje greitai paaiškėja tikroji riba: DI puikiai padeda kurti ekranus ir greitai išbandyti naujas idėjas, tačiau teisingos „Supabase“ RLS prieigos taisyklės, kas 30 sekundžių besikeičiantys QR kodai, HMAC-SHA256 sertifikatų patikra ir sprendimas pilnai perprojektuoti sąsają reikalauja žmogaus supratimo ir atsakomybės.',
           ],
         },
       ],
@@ -130,8 +130,8 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
         {
           heading: 'Where AI helps, and where understanding takes over',
           paragraphs: [
-            'Working on Socialinės Valandos made that boundary clear very quickly. AI accelerates layouts and component boilerplate, but getting Supabase Row-Level Security policies right, debugging SQL migrations, verifying HMAC certificate signatures, and untangling auth navigation race conditions all require understanding the underlying system.',
-            'My approach is simple: use AI openly as leverage for speed and learning, verify everything against real behavior, and take full ownership of what gets shipped.',
+            'I use AI assistance across all of my projects — including Claude while building AI Decision Mirror, and AI coding workflows across Socialinės Valandos (all the way to socialinesvalandos.dev v2.9.0) and jumpsipidy tools.',
+            'In practice, the boundary becomes obvious fast: AI accelerates layouts, prototypes, and full redesigns, while getting Supabase Row-Level Security right, building 30-second rotating QR verification, validating HMAC-SHA256 certificates, and verifying the finished product in real browsers still demand direct human understanding and ownership.',
           ],
         },
       ],

@@ -8,6 +8,7 @@ export interface ExperimentItem {
   kind: Record<Lang, string>;
   summary: Record<Lang, string>;
   whatItExplores: Record<Lang, string>;
+  aiNote: Record<Lang, string>;
   stack: string[];
   liveUrl?: string;
   repoUrl?: string;
@@ -37,10 +38,14 @@ export const EXPERIMENTS: ExperimentItem[] = [
       en: 'An interactive web prototype where you enter a decision you are weighing and see it reflected through three lenses: AI, human, and future consequence.',
     },
     whatItExplores: {
-      lt: 'Tirta struktūruotų DI atsakymų srautų sąsaja su „Vercel AI SDK“ („Groq“) ir minimalistine konsolės stiliaus įvestimi.',
+      lt: 'Tirta struktūruotų DI atsakymų srautų sąsaja su „Vercel AI SDK“ („Groq“) ir koncentruota konsolės stiliaus įvestimi.',
       en: 'Explored structured LLM reflection flows with Vercel AI SDK (Groq) behind a focused single-prompt console interface.',
     },
-    stack: ['TanStack Start', 'React', 'TypeScript', 'Tailwind CSS v4', 'Vercel AI SDK (Groq)'],
+    aiNote: {
+      lt: 'Sukurta aktyviai pasitelkiant „Claude“ ir DI programavimo pagalbą prototipavimui bei sąsajos iteracijoms.',
+      en: 'Built using AI assistance including Claude for architecture, copy iteration, and rapid UI prototyping.',
+    },
+    stack: ['TanStack Start', 'React', 'TypeScript', 'Tailwind CSS v4', 'Vercel AI SDK (Groq)', 'Built with Claude'],
     liveUrl: 'https://aidecisionmirrortool.vercel.app',
     repoUrl: 'https://github.com/Jumpsipidy/future-echoes',
     image: {
@@ -73,6 +78,10 @@ export const EXPERIMENTS: ExperimentItem[] = [
       lt: 'Retro stiliaus 3D atvaizdavimas, apšvietimo ir rūko atmosfera, žaidimo mechanikų prototipavimas C# kalba.',
       en: 'Retro low-poly rendering, atmospheric fog and lighting, and first-person horror mechanics in C#.',
     },
+    aiNote: {
+      lt: 'Kuriant C# sistemas ir šešėliavimo konfigūracijas pasitelkiama DI pagalba.',
+      en: 'Uses AI assistance for C# system prototyping, shader tuning, and technical debugging.',
+    },
     stack: ['Unity 6', 'URP', 'C#'],
   },
   {
@@ -94,6 +103,10 @@ export const EXPERIMENTS: ExperimentItem[] = [
     whatItExplores: {
       lt: 'Animacijų laiko kreivės, komponentų perėjimai ir sklandus atvaizdavimas naršyklėje.',
       en: 'Motion timing, component transitions, and smooth rendering experiments in the browser.',
+    },
+    aiNote: {
+      lt: 'DI pagalba naudota greitiems judesio eksperimentams ir kodo struktūrai.',
+      en: 'Built with AI-assisted iteration to quickly test motion ideas.',
     },
     stack: ['TypeScript', 'pnpm workspace'],
     repoUrl: 'https://github.com/Jumpsipidy/animation-thingy',
