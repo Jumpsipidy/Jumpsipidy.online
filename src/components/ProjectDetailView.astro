@@ -1,0 +1,247 @@
+---
+import type { Lang } from '../i18n/routes';
+import { STATIC_ROUTES } from '../i18n/routes';
+import { COPY } from '../i18n/translations';
+import type { ProjectItem } from '../data/projects';
+
+interface Props {
+  lang: Lang;
+  project: ProjectItem;
+}
+
+const { lang, project } = Astro.props;
+const copy = COPY[lang];
+const labels = copy.projects.caseStudyLabels;
+const cs = project.caseStudy[lang];
+---
+
+<article>
+  <header class="case-head">
+    <div class="wrap">
+      <ol class="breadcrumbs">
+        <li><a href={STATIC_ROUTES.home[lang]}>{copy.nav.home}</a></li>
+        <li><a href={STATIC_ROUTES.projects[lang]}>{copy.nav.projects}</a></li>
+        <li aria-current="page">{project.title[lang]}</li>
+      </ol>
+
+      <div class="case-head__meta">
+        <span class:list={['status-badge', `status-badge--${project.status}`]}>
+          {copy.statusLabels[project.status]}
+        </span>
+        <span class="case-head__year">{project.year}</span>
+      </div>
+
+      <h1>{project.title[lang]}</h1>
+      <p class="lead case-head__subtitle">{project.subtitle[lang]}</p>
+
+      <div class="case-summary-grid">
+        <div class="case-summary-item">
+          <span class="case-summary-item__label">{labels.roleLabel}</span>
+          <span class="case-summary-item__value">{project.role[lang]}</span>
+        </div>
+        <div class="case-summary-item">
+          <span class="case-summary-item__label">{labels.statusLabel}</span>
+          <span class="case-summary-item__value">{copy.statusLabels[project.status]}</span>
+        </div>
+        <div class="case-summary-item">
+          <span class="case-summary-item__label">{labels.linksLabel}</span>
+          <div class="case-summary-links">
+            {project.liveUrl && (
+              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                {copy.projects.liveDemo}
+              </a>
+            )}
+            <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">
+              {copy.projects.sourceCode}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap case-body">
+      <div class="prose">
+        <h2>{labels.overview}</h2>
+        {cs.overview.map((p) => <p>{p}</p>)}
+
+        <h2>{labels.problem}</h2>
+        {cs.problem.map((p) => <p>{p}</p>)}
+
+        <h2>{labels.concept}</h2>
+        {cs.concept.map((p) => <p>{p}</p>)}
+
+        <h2>{labels.process}</h2>
+        {cs.process.map((p) => <p>{p}</p>)}
+
+        <h2>{labels.features}</h2>
+        <ul>
+          {cs.features.map((item) => <li>{item}</li>)}
+        </ul>
+
+        <h2>{labels.challenges}</h2>
+        <ul>
+          {cs.challenges.map((item) => <li>{item}</li>)}
+        </ul>
+
+        <h2>{labels.status}</h2>
+        <p>{cs.statusText}</p>
+
+        <h2>{labels.learned}</h2>
+        <ul>
+          {cs.learned.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+
+      <aside class="case-aside">
+        <div class="case-aside__box">
+          <h2>{labels.technologies}</h2>
+          <ul class="tag-list">
+            {project.technologies.map((tech) => <li class="tag">{tech}</li>)}
+          </ul>
+        </div>
+
+        <div class="case-aside__box">
+          <h2>{labels.screenshots}</h2>
+          <div class="screenshot-stack">
+            {
+              project.screenshots.map((shot) => (
+                <div class="media-frame">
+                  <img
+                    src={shot.src}
+                    alt={shot.alt[lang]}
+                    width={shot.width}
+                    height={shot.height}
+                    loading="lazy"
+                  />
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--tinted">
+    <div class="wrap case-footer">
+      <a class="btn btn--secondary" href={STATIC_ROUTES.projects[lang]}>
+        {labels.backToProjects}
+      </a>
+      <div class="btn-group">
+        {project.liveUrl && (
+          <a class="btn btn--primary" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+            {copy.projects.liveDemo}
+          </a>
+        )}
+        <a class="btn btn--secondary" href={project.repoUrl} target="_blank" rel="noopener noreferrer">
+          {copy.projects.sourceCode}
+        </a>
+      </div>
+    </div>
+  </section>
+</article>
+
+<style>
+  .case-head {
+    padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(2rem, 4vw, 3.25rem);
+  }
+
+  .case-head__meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .case-head__year {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+  }
+
+  .case-head__subtitle {
+    margin-top: 1rem;
+  }
+
+  .case-summary-grid {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .case-summary-item {
+    display: grid;
+    gap: 0.35rem;
+    align-content: start;
+  }
+
+  .case-summary-item__label {
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+  }
+
+  .case-summary-item__value {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .case-summary-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 1.25rem;
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+
+  .case-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 2.5rem 4rem;
+    align-items: start;
+  }
+
+  .case-aside {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .case-aside__box {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .case-aside__box h2 {
+    font-size: var(--text-lg);
+  }
+
+  .screenshot-stack {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .case-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+  }
+
+  @media (max-width: 960px) {
+    .case-body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 700px) {
+    .case-summary-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

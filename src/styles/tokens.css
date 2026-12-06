@@ -1,0 +1,80 @@
+/* Hallmark · v2.0.0 · Baltic Technical Editorial · Custom design tokens for jumpsipidy.online */
+/* Critique: Deliberate cool architectural paper + cobalt signal + Space Grotesk/Plus Jakarta Sans; zero AI-slop defaults. */
+
+:root {
+  /* Color palette — Light theme (architectural stone paper + Prussian ink + Cobalt signal) */
+  --bg: #f6f7f4;
+  --surface: #ffffff;
+  --surface-subtle: #ecefe9;
+  --surface-hover: #e4e8e0;
+  --ink: #12171d;
+  --ink-secondary: #323c49;
+  --ink-muted: #525f70;
+  --border: #d5dce2;
+  --border-strong: #b4c0cc;
+  --accent: #1849d6;
+  --accent-hover: #1238a8;
+  --accent-soft: #e7eefc;
+  --accent-ink: #ffffff;
+  --status-active-bg: #e3f3eb;
+  --status-active-ink: #0f5c3a;
+  --status-wip-bg: #fef3dc;
+  --status-wip-ink: #7a4b00;
+  --status-exp-bg: #e8eef7;
+  --status-exp-ink: #24477a;
+  --shadow-subtle: 0 1px 2px rgba(18, 23, 29, 0.05);
+  --shadow-frame: 0 18px 44px -22px rgba(18, 23, 29, 0.18);
+
+  /* Typography */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Type scale */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
+  --text-2xl: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem);
+  --text-3xl: clamp(2.35rem, 1.75rem + 2.6vw, 4rem);
+  --text-hero: clamp(2.35rem, 1.75rem + 2.3vw, 3.6rem);
+
+  /* Layout & Spacing */
+  --container-max: 1180px;
+  --measure: 66ch;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section-gap: clamp(4.5rem, 8vw, 7.5rem);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 260ms;
+}
+
+[data-theme='dark'] {
+  --bg: #0d1117;
+  --surface: #131a23;
+  --surface-subtle: #1a2330;
+  --surface-hover: #222e3e;
+  --ink: #eef2f6;
+  --ink-secondary: #cfd8e3;
+  --ink-muted: #93a2b5;
+  --border: #253242;
+  --border-strong: #394b61;
+  --accent: #5b8cff;
+  --accent-hover: #7aa3ff;
+  --accent-soft: #162544;
+  --accent-ink: #0a1019;
+  --status-active-bg: #112d21;
+  --status-active-ink: #72dba8;
+  --status-wip-bg: #32240d;
+  --status-wip-ink: #f3c168;
+  --status-exp-bg: #16263d;
+  --status-exp-ink: #8cb8ff;
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-frame: 0 22px 50px -24px rgba(0, 0, 0, 0.55);
+}

@@ -1,0 +1,120 @@
+---
+import type { Lang } from '../i18n/routes';
+import { STATIC_ROUTES } from '../i18n/routes';
+import { COPY } from '../i18n/translations';
+import type { JournalArticle } from '../data/journal';
+import { SITE } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  article: JournalArticle;
+}
+
+const { lang, article } = Astro.props;
+const copy = COPY[lang];
+---
+
+<article>
+  <header class="article-head">
+    <div class="wrap article-wrap">
+      <ol class="breadcrumbs">
+        <li><a href={STATIC_ROUTES.home[lang]}>{copy.nav.home}</a></li>
+        <li><a href={STATIC_ROUTES.journal[lang]}>{copy.nav.journal}</a></li>
+        <li aria-current="page">{article.title[lang]}</li>
+      </ol>
+
+      <h1>{article.title[lang]}</h1>
+      <p class="lead article-head__excerpt">{article.excerpt[lang]}</p>
+
+      <dl class="article-meta">
+        <div>
+          <dt>{lang === 'lt' ? 'Autorius' : 'Author'}</dt>
+          <dd>{SITE.name} ({SITE.handle})</dd>
+        </div>
+        <div>
+          <dt>{copy.journal.publishedLabel}</dt>
+          <dd><time datetime={article.publishedIso}>{article.publishedDisplay[lang]}</time></dd>
+        </div>
+        <div>
+          <dt>{copy.journal.readingTimeLabel}</dt>
+          <dd>{article.readingMinutes} {lang === 'lt' ? 'min.' : 'min'}</dd>
+        </div>
+      </dl>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap article-wrap">
+      <div class="prose">
+        {
+          article.sections[lang].map((block) => (
+            <>
+              {block.heading && <h2>{block.heading}</h2>}
+              {block.paragraphs.map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
+            </>
+          ))
+        }
+      </div>
+
+      <div class="article-tags">
+        <ul class="tag-list">
+          {article.tags[lang].map((tag) => <li class="tag">{tag}</li>)}
+        </ul>
+      </div>
+
+      <div class="article-back">
+        <a class="btn btn--secondary" href={STATIC_ROUTES.journal[lang]}>
+          {copy.journal.backToJournal}
+        </a>
+      </div>
+    </div>
+  </section>
+</article>
+
+<style>
+  .article-head {
+    padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(2rem, 4vw, 3rem);
+  }
+
+  .article-wrap {
+    max-width: 820px;
+  }
+
+  .article-head__excerpt {
+    margin-top: 1.15rem;
+  }
+
+  .article-meta {
+    margin: 1.75rem 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem 2.5rem;
+  }
+
+  .article-meta dt {
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+    margin-bottom: 0.2rem;
+  }
+
+  .article-meta dd {
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .article-tags {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .article-back {
+    margin-top: 2rem;
+  }
+</style>

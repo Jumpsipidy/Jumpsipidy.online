@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import JournalDetailView from '../../../components/JournalDetailView.astro';
+import { COPY } from '../../../i18n/translations';
+import { getJournalArticleById } from '../../../data/journal';
+import { SITE } from '../../../data/site';
+
+const copy = COPY.lt;
+const article = getJournalArticleById('starting-fresh');
+const path = '/lt/zurnalas/nauja-pradzia-jumpsipidy-online/';
+
+const articleSchema = {
+  '@type': 'Article',
+  headline: article.title.lt,
+  description: article.excerpt.lt,
+  datePublished: article.publishedIso,
+  inLanguage: 'lt',
+  author: { '@id': SITE.personId },
+  publisher: { '@id': SITE.personId },
+  mainEntityOfPage: `${SITE.domain}${path}`,
+};
+---
+
+<BaseLayout
+  lang="lt"
+  title={`${article.title.lt} | ${SITE.name} (${SITE.handle})`}
+  description={article.excerpt.lt}
+  currentPath={path}
+  ogType="article"
+  breadcrumbs={[
+    { name: copy.nav.home, path: '/lt/' },
+    { name: copy.nav.journal, path: '/lt/zurnalas/' },
+    { name: article.title.lt, path },
+  ]}
+  extraSchemas={[articleSchema]}
+>
+  <JournalDetailView lang="lt" article={article} />
+</BaseLayout>

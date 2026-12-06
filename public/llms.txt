@@ -1,0 +1,38 @@
+# Elijas Damarodas (Jumpsipidy)
+
+> Official personal website of Elijas Damarodas, known online as Jumpsipidy. Independent digital creator from Lithuania building web applications, command-line utilities, and software experiments with an open, transparent approach to AI-assisted engineering.
+
+## Identity
+
+- Name: Elijas Damarodas
+- Handle: Jumpsipidy
+- Location context: Lithuania
+- Languages: Lithuanian (primary), English
+- Website: https://jumpsipidy.online
+- GitHub: https://github.com/Jumpsipidy
+
+## Core Pages
+
+- Lithuanian Home: https://jumpsipidy.online/lt/
+- English Home: https://jumpsipidy.online/en/
+- About (LT): https://jumpsipidy.online/lt/apie/
+- About (EN): https://jumpsipidy.online/en/about/
+- Projects (LT): https://jumpsipidy.online/lt/projektai/
+- Projects (EN): https://jumpsipidy.online/en/projects/
+- Experiments (LT): https://jumpsipidy.online/lt/eksperimentai/
+- Experiments (EN): https://jumpsipidy.online/en/experiments/
+- Journal (LT): https://jumpsipidy.online/lt/zurnalas/
+- Journal (EN): https://jumpsipidy.online/en/journal/
+- Contact (LT): https://jumpsipidy.online/lt/kontaktai/
+- Contact (EN): https://jumpsipidy.online/en/contact/
+
+## Verified Projects
+
+- Socialinės Valandos: School social-hours tracking and QR verification platform with HMAC-signed PDF certificates (TanStack Start, React, TypeScript, Supabase, Vercel). Case study: https://jumpsipidy.online/en/projects/socialines-valandos/
+- jumpsipidy tools: Cross-platform Go and Bubbletea animated terminal UI for setting up Windows and Linux systems with 240 apps and automatic package-manager fallbacks. Case study: https://jumpsipidy.online/en/projects/jumpsipidy-tools/
+
+## Verified Experiments
+
+- AI Decision Mirror (future-echoes): Interactive web prototype comparing AI, human, and future perspectives on a decision.
+- Oversight: The Watch Tower: In-progress PSX-style horror game prototype in Unity 6 (URP).
+- Animation Thingy: TypeScript web animation sandbox.

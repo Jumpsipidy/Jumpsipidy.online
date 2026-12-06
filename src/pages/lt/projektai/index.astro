@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ProjectsView from '../../../components/ProjectsView.astro';
+import { COPY } from '../../../i18n/translations';
+
+const copy = COPY.lt;
+---
+
+<BaseLayout
+  lang="lt"
+  title={copy.projects.metaTitle}
+  description={copy.projects.metaDescription}
+  currentPath="/lt/projektai/"
+  pageSchemaType="CollectionPage"
+  breadcrumbs={[
+    { name: copy.nav.home, path: '/lt/' },
+    { name: copy.nav.projects, path: '/lt/projektai/' },
+  ]}
+>
+  <ProjectsView lang="lt" />
+</BaseLayout>

@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import JournalView from '../../../components/JournalView.astro';
+import { COPY } from '../../../i18n/translations';
+
+const copy = COPY.en;
+---
+
+<BaseLayout
+  lang="en"
+  title={copy.journal.metaTitle}
+  description={copy.journal.metaDescription}
+  currentPath="/en/journal/"
+  pageSchemaType="CollectionPage"
+  breadcrumbs={[
+    { name: copy.nav.home, path: '/en/' },
+    { name: copy.nav.journal, path: '/en/journal/' },
+  ]}
+>
+  <JournalView lang="en" />
+</BaseLayout>

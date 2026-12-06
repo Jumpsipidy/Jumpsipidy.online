@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HomeView from '../../components/HomeView.astro';
+import { COPY } from '../../i18n/translations';
+
+const copy = COPY.lt;
+---
+
+<BaseLayout
+  lang="lt"
+  title={copy.home.metaTitle}
+  description={copy.home.metaDescription}
+  currentPath="/lt/"
+  ogType="profile"
+  pageSchemaType="ProfilePage"
+>
+  <HomeView lang="lt" />
+</BaseLayout>

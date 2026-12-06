@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AboutView from '../../components/AboutView.astro';
+import { COPY } from '../../i18n/translations';
+
+const copy = COPY.en;
+---
+
+<BaseLayout
+  lang="en"
+  title={copy.about.metaTitle}
+  description={copy.about.metaDescription}
+  currentPath="/en/about/"
+  ogType="profile"
+  pageSchemaType="ProfilePage"
+  breadcrumbs={[
+    { name: copy.nav.home, path: '/en/' },
+    { name: copy.nav.about, path: '/en/about/' },
+  ]}
+>
+  <AboutView lang="en" />
+</BaseLayout>

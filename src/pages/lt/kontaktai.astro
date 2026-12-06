@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContactView from '../../components/ContactView.astro';
+import { COPY } from '../../i18n/translations';
+
+const copy = COPY.lt;
+---
+
+<BaseLayout
+  lang="lt"
+  title={copy.contact.metaTitle}
+  description={copy.contact.metaDescription}
+  currentPath="/lt/kontaktai/"
+  pageSchemaType="ContactPage"
+  breadcrumbs={[
+    { name: copy.nav.home, path: '/lt/' },
+    { name: copy.nav.contact, path: '/lt/kontaktai/' },
+  ]}
+>
+  <ContactView lang="lt" />
+</BaseLayout>

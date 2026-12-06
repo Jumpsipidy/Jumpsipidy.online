@@ -1,0 +1,171 @@
+---
+import type { Lang } from '../i18n/routes';
+import { STATIC_ROUTES } from '../i18n/routes';
+import { COPY } from '../i18n/translations';
+import { EXPERIMENTS } from '../data/experiments';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = COPY[lang];
+---
+
+<section class="page-head">
+  <div class="wrap">
+    <ol class="breadcrumbs">
+      <li><a href={STATIC_ROUTES.home[lang]}>{copy.nav.home}</a></li>
+      <li aria-current="page">{copy.nav.experiments}</li>
+    </ol>
+    <h1>{copy.experiments.heading}</h1>
+    <p class="lead page-head__lead">{copy.experiments.lead}</p>
+    <p class="distinction-note">{copy.experiments.distinctionNote}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap exp-list">
+    {
+      EXPERIMENTS.map((exp) => (
+        <article class:list={['exp-entry', { 'exp-entry--with-media': Boolean(exp.image) }]}>
+          <div class="exp-entry__body">
+            <div class="exp-entry__meta">
+              <span class:list={['status-badge', `status-badge--${exp.status}`]}>
+                {copy.statusLabels[exp.status]}
+              </span>
+              <span class="exp-entry__kind">{exp.kind[lang]}</span>
+              <span class="exp-entry__year">{exp.year}</span>
+            </div>
+            <h2>{exp.title[lang]}</h2>
+            <p>{exp.summary[lang]}</p>
+            <p class="exp-entry__note">{exp.whatItExplores[lang]}</p>
+
+            <ul class="tag-list">
+              {exp.stack.map((tech) => (
+                <li class="tag">{tech}</li>
+              ))}
+            </ul>
+
+            <div class="btn-group">
+              {exp.liveUrl && (
+                <a class="btn btn--primary" href={exp.liveUrl} target="_blank" rel="noopener noreferrer">
+                  {copy.experiments.openLive}
+                </a>
+              )}
+              {exp.repoUrl && (
+                <a class="btn btn--secondary" href={exp.repoUrl} target="_blank" rel="noopener noreferrer">
+                  {copy.experiments.viewSource}
+                </a>
+              )}
+              {!exp.liveUrl && !exp.repoUrl && (
+                <span class="exp-entry__private">{copy.experiments.privateNote}</span>
+              )}
+            </div>
+          </div>
+
+          {exp.image && (
+            <div class="media-frame exp-entry__media">
+              <img
+                src={exp.image.src}
+                alt={exp.image.alt[lang]}
+                width={exp.image.width}
+                height={exp.image.height}
+                loading="lazy"
+              />
+            </div>
+          )}
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .page-head {
+    padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(2rem, 4vw, 3rem);
+  }
+
+  .page-head__lead {
+    margin-top: 1.15rem;
+  }
+
+  .distinction-note {
+    margin-top: 1rem;
+    padding: 0.9rem 1.15rem;
+    max-width: 66ch;
+    background-color: var(--surface-subtle);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
+    color: var(--ink-secondary);
+  }
+
+  .exp-list {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .exp-entry {
+    display: grid;
+    gap: 1.75rem 3rem;
+    padding-top: 2.25rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .exp-entry:first-child {
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .exp-entry--with-media {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+    align-items: center;
+  }
+
+  .exp-entry__body {
+    display: grid;
+    gap: 0.9rem;
+    max-width: 64ch;
+  }
+
+  .exp-entry__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem 1rem;
+  }
+
+  .exp-entry__kind {
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+  }
+
+  .exp-entry__year {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+  }
+
+  .exp-entry__note {
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+  }
+
+  .exp-entry__private {
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+  }
+
+  .exp-entry__media img {
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  @media (max-width: 900px) {
+    .exp-entry--with-media {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

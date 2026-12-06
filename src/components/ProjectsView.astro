@@ -1,0 +1,231 @@
+---
+import type { Lang } from '../i18n/routes';
+import { STATIC_ROUTES } from '../i18n/routes';
+import { COPY } from '../i18n/translations';
+import { PROJECTS, getProjectUrl } from '../data/projects';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = COPY[lang];
+---
+
+<section class="page-head">
+  <div class="wrap">
+    <ol class="breadcrumbs">
+      <li><a href={STATIC_ROUTES.home[lang]}>{copy.nav.home}</a></li>
+      <li aria-current="page">{copy.nav.projects}</li>
+    </ol>
+    <h1>{copy.projects.heading}</h1>
+    <p class="lead page-head__lead">{copy.projects.lead}</p>
+
+    <div class="filter-bar" role="group" aria-label={lang === 'lt' ? 'Projektų kategorijos' : 'Project categories'} data-project-filters>
+      <button type="button" class="filter-btn filter-btn--active" data-filter="all" aria-pressed="true">
+        {copy.projects.filterAll}
+      </button>
+      <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">
+        {copy.projects.filterWeb}
+      </button>
+      <button type="button" class="filter-btn" data-filter="cli" aria-pressed="false">
+        {copy.projects.filterCli}
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap projects-stack" data-project-list>
+    {
+      PROJECTS.map((project) => (
+        <article class="project-entry" data-category={project.category}>
+          <a class="project-entry__media media-frame" href={getProjectUrl(project.id, lang)}>
+            <img
+              src={project.cover.src}
+              alt={project.cover.alt[lang]}
+              width={project.cover.width}
+              height={project.cover.height}
+              loading="lazy"
+            />
+          </a>
+          <div class="project-entry__body">
+            <div class="project-entry__meta">
+              <span class:list={['status-badge', `status-badge--${project.status}`]}>
+                {copy.statusLabels[project.status]}
+              </span>
+              <span class="project-entry__year">{project.year}</span>
+            </div>
+            <h2>
+              <a class="project-entry__title" href={getProjectUrl(project.id, lang)}>
+                {project.title[lang]}
+              </a>
+            </h2>
+            <p class="project-entry__subtitle">{project.subtitle[lang]}</p>
+            <p>{project.summary[lang]}</p>
+
+            <ul class="tag-list">
+              {project.technologies.map((tech) => (
+                <li class="tag">{tech}</li>
+              ))}
+            </ul>
+
+            <div class="btn-group">
+              <a class="btn btn--primary" href={getProjectUrl(project.id, lang)}>
+                {copy.projects.readCaseStudy}
+              </a>
+              {project.liveUrl && (
+                <a class="btn btn--secondary" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                  {copy.projects.liveDemo}
+                </a>
+              )}
+              <a class="btn btn--ghost" href={project.repoUrl} target="_blank" rel="noopener noreferrer">
+                {copy.projects.sourceCode}
+              </a>
+            </div>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var filterBar = document.querySelector('[data-project-filters]');
+    var list = document.querySelector('[data-project-list]');
+    if (!filterBar || !list) return;
+
+    var buttons = filterBar.querySelectorAll('[data-filter]');
+    var entries = list.querySelectorAll('[data-category]');
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var filter = btn.getAttribute('data-filter');
+        buttons.forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle('filter-btn--active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        entries.forEach(function (entry) {
+          var match = filter === 'all' || entry.getAttribute('data-category') === filter;
+          entry.hidden = !match;
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .page-head {
+    padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(2rem, 4vw, 3rem);
+  }
+
+  .page-head__lead {
+    margin-top: 1.15rem;
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.75rem;
+  }
+
+  .filter-btn {
+    min-height: 42px;
+    padding: 0.45rem 1rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background-color: var(--surface);
+    color: var(--ink-secondary);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+  }
+
+  .filter-btn:hover {
+    background-color: var(--surface-subtle);
+    color: var(--ink);
+  }
+
+  .filter-btn--active {
+    background-color: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+  }
+
+  .filter-btn--active:hover {
+    background-color: var(--ink);
+    color: var(--bg);
+  }
+
+  .projects-stack {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .project-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3.25rem);
+    align-items: start;
+    padding-top: clamp(2rem, 4vw, 3rem);
+    border-top: 1px solid var(--border);
+  }
+
+  .project-entry:first-child {
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .project-entry__media img {
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .project-entry__body {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .project-entry__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .project-entry__year {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+  }
+
+  .project-entry__title {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .project-entry__title:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .project-entry__subtitle {
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  @media (max-width: 920px) {
+    .project-entry {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

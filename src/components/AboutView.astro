@@ -1,0 +1,190 @@
+---
+import type { Lang } from '../i18n/routes';
+import { STATIC_ROUTES } from '../i18n/routes';
+import { COPY } from '../i18n/translations';
+import { SITE } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = COPY[lang];
+---
+
+<section class="page-head">
+  <div class="wrap">
+    <ol class="breadcrumbs">
+      <li><a href={STATIC_ROUTES.home[lang]}>{copy.nav.home}</a></li>
+      <li aria-current="page">{copy.nav.about}</li>
+    </ol>
+    <h1>{copy.about.heading}</h1>
+    <p class="lead page-head__lead">{copy.about.lead}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap about-layout">
+    <aside class="about-card">
+      <dl class="about-facts">
+        <div>
+          <dt>{lang === 'lt' ? 'Vardas' : 'Name'}</dt>
+          <dd>{SITE.name}</dd>
+        </div>
+        <div>
+          <dt>{lang === 'lt' ? 'Slapyvardis' : 'Online handle'}</dt>
+          <dd>{SITE.handle}</dd>
+        </div>
+        <div>
+          <dt>{lang === 'lt' ? 'Šalis' : 'Country'}</dt>
+          <dd>{lang === 'lt' ? SITE.countryLt : SITE.country}</dd>
+        </div>
+        <div>
+          <dt>{lang === 'lt' ? 'Kalbos' : 'Languages'}</dt>
+          <dd>{lang === 'lt' ? 'Lietuvių, anglų' : 'Lithuanian, English'}</dd>
+        </div>
+        <div>
+          <dt>GitHub</dt>
+          <dd>
+            <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">
+              {SITE.githubHandle}
+            </a>
+          </dd>
+        </div>
+      </dl>
+    </aside>
+
+    <div class="prose">
+      <h2>{copy.about.sections.whoHeading}</h2>
+      {copy.about.sections.whoBody.map((p) => <p>{p}</p>)}
+
+      <h2>{copy.about.sections.identityHeading}</h2>
+      {copy.about.sections.identityBody.map((p) => <p>{p}</p>)}
+
+      <h2>{copy.about.sections.approachHeading}</h2>
+      {copy.about.sections.approachBody.map((p) => <p>{p}</p>)}
+
+      <h2>{copy.about.sections.aiHeading}</h2>
+      {copy.about.sections.aiBody.map((p) => <p>{p}</p>)}
+
+      <h2>{copy.about.sections.directionHeading}</h2>
+      {copy.about.sections.directionBody.map((p) => <p>{p}</p>)}
+    </div>
+  </div>
+</section>
+
+<section class="section section--tinted" aria-labelledby="timeline-heading">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-head__copy">
+        <h2 id="timeline-heading">{copy.about.timelineHeading}</h2>
+      </div>
+    </div>
+
+    <ol class="timeline">
+      {
+        copy.about.timelineItems.map((item) => (
+          <li class="timeline__item">
+            <span class="timeline__period">{item.period}</span>
+            <div class="timeline__body">
+              <h3>{item.title}</h3>
+              <p>{item.summary}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .page-head {
+    padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(2rem, 4vw, 3.25rem);
+  }
+
+  .page-head__lead {
+    margin-top: 1.15rem;
+  }
+
+  .about-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+    gap: 2.5rem 4rem;
+    align-items: start;
+  }
+
+  .about-card {
+    padding: 1.5rem;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    position: sticky;
+    top: 96px;
+  }
+
+  .about-facts {
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .about-facts dt {
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+    margin-bottom: 0.2rem;
+  }
+
+  .about-facts dd {
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .timeline__item {
+    display: grid;
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+    gap: 1rem 2.5rem;
+    padding-block: 1.75rem;
+    border-bottom: 1px solid var(--border);
+    align-items: baseline;
+  }
+
+  .timeline__period {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+  }
+
+  .timeline__body {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 60ch;
+  }
+
+  .timeline__body h3 {
+    font-size: var(--text-lg);
+  }
+
+  @media (max-width: 860px) {
+    .about-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .about-card {
+      position: static;
+    }
+
+    .timeline__item {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.45rem;
+    }
+  }
+</style>

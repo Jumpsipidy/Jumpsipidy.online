@@ -1,0 +1,140 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import type { Lang } from '../i18n/routes';
+import { getRoutePair } from '../i18n/routes';
+import { COPY } from '../i18n/translations';
+import {
+  SITE,
+  buildPersonSchema,
+  buildWebsiteSchema,
+  buildBreadcrumbSchema,
+  type BreadcrumbItem,
+} from '../data/site';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  currentPath: string;
+  ogType?: 'website' | 'article' | 'profile';
+  ogImage?: string;
+  ogImageAlt?: string;
+  pageSchemaType?: 'WebPage' | 'ProfilePage' | 'CollectionPage' | 'ContactPage';
+  breadcrumbs?: BreadcrumbItem[];
+  extraSchemas?: Record<string, unknown>[];
+}
+
+const {
+  lang,
+  title,
+  description,
+  currentPath,
+  ogType = 'website',
+  ogImage = SITE.defaultOgImage,
+  ogImageAlt = `${SITE.name} (${SITE.handle})`,
+  pageSchemaType = 'WebPage',
+  breadcrumbs,
+  extraSchemas = [],
+} = Astro.props;
+
+const copy = COPY[lang];
+const pair = getRoutePair(currentPath);
+const canonicalUrl = `${SITE.domain}${pair[lang]}`;
+const ltUrl = `${SITE.domain}${pair.lt}`;
+const enUrl = `${SITE.domain}${pair.en}`;
+const fullOgImage = ogImage.startsWith('http') ? ogImage : `${SITE.domain}${ogImage}`;
+
+const graph: Record<string, unknown>[] = [
+  buildPersonSchema(lang),
+  buildWebsiteSchema(lang),
+  {
+    '@type': pageSchemaType,
+    '@id': `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: title,
+    description,
+    inLanguage: lang,
+    isPartOf: { '@id': SITE.websiteId },
+    about: { '@id': SITE.personId },
+    mainEntity: pageSchemaType === 'ProfilePage' ? { '@id': SITE.personId } : undefined,
+  },
+];
+
+if (breadcrumbs && breadcrumbs.length > 0) {
+  graph.push(buildBreadcrumbSchema(breadcrumbs));
+}
+
+for (const schema of extraSchemas) {
+  graph.push(schema);
+}
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': graph,
+});
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={`${SITE.name} (${SITE.handle})`} />
+    <meta name="theme-color" content="#f6f7f4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="lt" href={ltUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={ltUrl} />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={`${SITE.name} (${SITE.handle})`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={lang === 'lt' ? 'lt_LT' : 'en_US'} />
+    <meta property="og:locale:alternate" content={lang === 'lt' ? 'en_US' : 'lt_LT'} />
+    <meta property="og:image" content={fullOgImage} />
+    <meta property="og:image:alt" content={ogImageAlt} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={fullOgImage} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script is:inline define:vars={{ lang }}>
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem('jumpsipidy-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : prefersDark ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+          localStorage.setItem('jumpsipidy-lang', lang);
+        } catch (_) {}
+      })();
+    </script>
+
+    <script type="application/ld+json" set:html={jsonLd} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">{copy.nav.skipToContent}</a>
+    <Header lang={lang} currentPath={currentPath} />
+    <main id="main-content" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} currentPath={currentPath} />
+  </body>
+</html>

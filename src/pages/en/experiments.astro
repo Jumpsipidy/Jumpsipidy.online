@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ExperimentsView from '../../components/ExperimentsView.astro';
+import { COPY } from '../../i18n/translations';
+
+const copy = COPY.en;
+---
+
+<BaseLayout
+  lang="en"
+  title={copy.experiments.metaTitle}
+  description={copy.experiments.metaDescription}
+  currentPath="/en/experiments/"
+  pageSchemaType="CollectionPage"
+  breadcrumbs={[
+    { name: copy.nav.home, path: '/en/' },
+    { name: copy.nav.experiments, path: '/en/experiments/' },
+  ]}
+>
+  <ExperimentsView lang="en" />
+</BaseLayout>

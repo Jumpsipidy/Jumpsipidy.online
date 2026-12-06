@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ProjectDetailView from '../../../components/ProjectDetailView.astro';
+import { COPY } from '../../../i18n/translations';
+import { getProjectById } from '../../../data/projects';
+import { SITE } from '../../../data/site';
+
+const copy = COPY.en;
+const project = getProjectById('socialines-valandos');
+const path = '/en/projects/socialines-valandos/';
+
+const creativeWorkSchema = {
+  '@type': 'SoftwareApplication',
+  name: project.title.en,
+  description: project.summary.en,
+  applicationCategory: 'EducationalApplication',
+  operatingSystem: 'Web',
+  url: project.liveUrl ?? `${SITE.domain}${path}`,
+  codeRepository: project.repoUrl,
+  author: { '@id': SITE.personId },
+  inLanguage: 'en',
+};
+---
+
+<BaseLayout
+  lang="en"
+  title={`${project.title.en} — ${copy.nav.projects} | ${SITE.name} (${SITE.handle})`}
+  description={project.summary.en}
+  currentPath={path}
+  ogImage={project.cover.src}
+  ogImageAlt={project.cover.alt.en}
+  breadcrumbs={[
+    { name: copy.nav.home, path: '/en/' },
+    { name: copy.nav.projects, path: '/en/projects/' },
+    { name: project.title.en, path },
+  ]}
+  extraSchemas={[creativeWorkSchema]}
+>
+  <ProjectDetailView lang="en" project={project} />
+</BaseLayout>

@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import JournalDetailView from '../../../components/JournalDetailView.astro';
+import { COPY } from '../../../i18n/translations';
+import { getJournalArticleById } from '../../../data/journal';
+import { SITE } from '../../../data/site';
+
+const copy = COPY.en;
+const article = getJournalArticleById('starting-fresh');
+const path = '/en/journal/starting-fresh-jumpsipidy-online/';
+
+const articleSchema = {
+  '@type': 'Article',
+  headline: article.title.en,
+  description: article.excerpt.en,
+  datePublished: article.publishedIso,
+  inLanguage: 'en',
+  author: { '@id': SITE.personId },
+  publisher: { '@id': SITE.personId },
+  mainEntityOfPage: `${SITE.domain}${path}`,
+};
+---
+
+<BaseLayout
+  lang="en"
+  title={`${article.title.en} | ${SITE.name} (${SITE.handle})`}
+  description={article.excerpt.en}
+  currentPath={path}
+  ogType="article"
+  breadcrumbs={[
+    { name: copy.nav.home, path: '/en/' },
+    { name: copy.nav.journal, path: '/en/journal/' },
+    { name: article.title.en, path },
+  ]}
+  extraSchemas={[articleSchema]}
+>
+  <JournalDetailView lang="en" article={article} />
+</BaseLayout>
