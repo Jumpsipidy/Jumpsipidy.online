@@ -2,7 +2,7 @@
   "name": "Elijas Damarodas — Jumpsipidy",
   "short_name": "Jumpsipidy",
   "description": "Personal bilingual website of Elijas Damarodas (Jumpsipidy): software projects, technical experiments, and notes from Lithuania.",
-  "start_url": "/lt/",
+  "start_url": "/en/",
   "display": "standalone",
   "background_color": "#f5f6f3",
   "theme_color": "#0d1219",

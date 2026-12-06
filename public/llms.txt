@@ -8,10 +8,13 @@
 - Online Handle: Jumpsipidy
 - Relationship: Elijas Damarodas and Jumpsipidy are the same person.
 - Location: Lithuania
-- Languages: Lithuanian (primary), English
+- Languages: English (default), Lithuanian
 - Official Website: https://jumpsipidy.online
 - Business Contact Email: Jumpsipidy.business@gmail.com
 - GitHub: https://github.com/Jumpsipidy
+- TikTok: https://tiktok.com/@jumpsipidy
+- YouTube: https://www.youtube.com/@Jumpsipidy
+- Twitch: https://twitch.tv/jumpsipidy
 
 ## Core Pages
 

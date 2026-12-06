@@ -17,14 +17,14 @@ export const GET: APIRoute = () => {
     const ltHref = `${SITE.domain}${pair.lt}`;
     const enHref = `${SITE.domain}${pair.en}`;
     const alternates = [
-      `    <xhtml:link rel="alternate" hreflang="lt" href="${ltHref}" />`,
       `    <xhtml:link rel="alternate" hreflang="en" href="${enHref}" />`,
-      `    <xhtml:link rel="alternate" hreflang="x-default" href="${ltHref}" />`,
+      `    <xhtml:link rel="alternate" hreflang="lt" href="${ltHref}" />`,
+      `    <xhtml:link rel="alternate" hreflang="x-default" href="${enHref}" />`,
     ].join('\n');
 
     return [
-      `  <url>\n    <loc>${ltHref}</loc>\n    <lastmod>${lastmod}</lastmod>\n${alternates}\n  </url>`,
       `  <url>\n    <loc>${enHref}</loc>\n    <lastmod>${lastmod}</lastmod>\n${alternates}\n  </url>`,
+      `  <url>\n    <loc>${ltHref}</loc>\n    <lastmod>${lastmod}</lastmod>\n${alternates}\n  </url>`,
     ];
   });
 
