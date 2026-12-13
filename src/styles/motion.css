@@ -1,10 +1,9 @@
-/* Tactile Gallery Deck · Motion System (GPU-only transforms & opacity) */
+/* Editorial Motion System (GPU-only transforms & opacity) */
 
-/* Keyframes */
 @keyframes heroSettle {
   from {
     opacity: 0;
-    transform: translate3d(0, 12px, 0);
+    transform: translate3d(0, 10px, 0);
   }
   to {
     opacity: 1;
@@ -15,7 +14,7 @@
 @keyframes deckRise {
   from {
     opacity: 0;
-    transform: translate3d(0, 26px, 0) scale(0.97);
+    transform: translate3d(0, 22px, 0) scale(0.975);
   }
   to {
     opacity: 1;
@@ -26,22 +25,11 @@
 @keyframes dockReveal {
   from {
     opacity: 0;
-    transform: translate3d(0, 14px, 0);
+    transform: translate3d(0, 12px, 0);
   }
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes panelFade {
-  from {
-    opacity: 0;
-    transform: scale(0.992);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
   }
 }
 
@@ -50,86 +38,77 @@
 }
 
 .enter-once--delayed {
-  animation: heroSettle var(--dur-reveal) var(--ease-enter) 90ms both;
+  animation: heroSettle var(--dur-reveal) var(--ease-enter) 80ms both;
 }
 
 .enter-deck {
-  animation: deckRise 520ms var(--ease-enter) 110ms both;
+  animation: deckRise 500ms var(--ease-enter) 100ms both;
 }
 
 .enter-dock {
-  animation: dockReveal 420ms var(--ease-enter) 190ms both;
+  animation: dockReveal 400ms var(--ease-enter) 180ms both;
 }
 
 /* Progressive-enhancement scroll reveals (visible by default without .js-reveal) */
 html.js-reveal [data-reveal='up'] {
   opacity: 0;
-  transform: translate3d(0, 18px, 0);
+  transform: translate3d(0, 14px, 0);
   transition:
     opacity var(--dur-reveal) var(--ease-enter),
     transform var(--dur-reveal) var(--ease-enter);
-  transition-delay: calc(var(--stagger-i, 0) * 65ms);
+  transition-delay: calc(var(--stagger-i, 0) * 55ms);
 }
 
 html.js-reveal [data-reveal='card'] {
   opacity: 0;
-  transform: translate3d(0, 22px, 0) scale(0.986);
+  transform: translate3d(0, 16px, 0);
   transition:
     opacity var(--dur-reveal) var(--ease-enter),
     transform var(--dur-reveal) var(--ease-enter);
-  transition-delay: calc(var(--stagger-i, 0) * 70ms);
+  transition-delay: calc(var(--stagger-i, 0) * 60ms);
 }
 
 html.js-reveal [data-reveal='fade'] {
   opacity: 0;
   transition: opacity var(--dur-reveal) var(--ease-enter);
-  transition-delay: calc(var(--stagger-i, 0) * 55ms);
+  transition-delay: calc(var(--stagger-i, 0) * 50ms);
 }
 
 html.js-reveal [data-reveal].is-visible {
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: translate3d(0, 0, 0);
 }
 
-/* Tactile card lift-up interaction */
+/* Subtle architectural surface hover (kept for subpages using .tactile-card) */
 .tactile-card {
   transition:
     transform var(--dur-base) var(--ease-ui),
-    box-shadow var(--dur-base) var(--ease-ui),
     border-color var(--dur-fast) var(--ease-ui),
     background-color var(--dur-fast) var(--ease-ui);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .tactile-card:hover {
-    transform: translate3d(0, -5px, 0);
-    box-shadow: var(--shadow-lift);
+    transform: translate3d(0, -2px, 0);
   }
 }
 
 .tactile-card:active {
-  transform: translate3d(0, -1px, 0) scale(0.992);
+  transform: translate3d(0, 0, 0);
   transition-duration: var(--dur-press);
 }
 
-/* Tactile pill micro-feedback */
+/* Minimal micro-feedback (for dock CTA & interactive controls) */
 .tactile-pill {
   transition:
     transform var(--dur-micro) var(--ease-ui),
     background-color var(--dur-fast) var(--ease-ui),
     border-color var(--dur-fast) var(--ease-ui),
-    color var(--dur-fast) var(--ease-ui),
-    box-shadow var(--dur-fast) var(--ease-ui);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .tactile-pill:hover {
-    transform: translate3d(0, -1.5px, 0);
-  }
+    color var(--dur-fast) var(--ease-ui);
 }
 
 .tactile-pill:active {
-  transform: scale(0.975);
+  transform: scale(0.98);
   transition-duration: var(--dur-press);
 }
 

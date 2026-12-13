@@ -169,7 +169,7 @@ const groups: CommandGroup[] = [
         data-cmdk-input
       />
       <button type="button" class="cmdk-close" aria-label={cp.close} data-cmdk-close>
-        <kbd>ESC</kbd>
+        <kbd>Esc</kbd>
       </button>
     </div>
 
@@ -219,7 +219,7 @@ const groups: CommandGroup[] = [
     <div class="cmdk-foot" aria-hidden="true">
       <span><kbd>↑</kbd><kbd>↓</kbd> {cp.hintNavigate}</span>
       <span><kbd>↵</kbd> {cp.hintSelect}</span>
-      <span><kbd>ESC</kbd> {cp.hintClose}</span>
+      <span><kbd>Esc</kbd> {cp.hintClose}</span>
     </div>
   </div>
 </dialog>
@@ -501,7 +501,7 @@ const groups: CommandGroup[] = [
     margin: min(12vh, 5.5rem) auto auto;
     padding: 0;
     border: 1px solid var(--border-strong);
-    border-radius: var(--radius-lg);
+    border-radius: 12px;
     background-color: var(--surface);
     color: var(--ink);
     box-shadow: var(--shadow-frame);
@@ -509,7 +509,7 @@ const groups: CommandGroup[] = [
   }
 
   .cmdk-dialog::backdrop {
-    background-color: rgba(14, 17, 23, 0.56);
+    background-color: rgba(14, 16, 21, 0.54);
     backdrop-filter: blur(4px);
   }
 
@@ -555,10 +555,10 @@ const groups: CommandGroup[] = [
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 32px;
-    padding: 0 0.6rem;
+    min-height: 28px;
+    padding: 0 0.5rem;
     border: 1px solid var(--border);
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-xs);
     background-color: var(--surface-subtle);
     color: var(--ink-muted);
     cursor: pointer;
@@ -593,10 +593,10 @@ const groups: CommandGroup[] = [
   }
 
   .cmdk-group__title {
-    padding: 0.32rem 0.68rem;
+    padding: 0.3rem 0.68rem;
     font-family: var(--font-mono);
     font-size: 0.76rem;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--ink-muted);
   }
 
@@ -606,7 +606,7 @@ const groups: CommandGroup[] = [
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: 0.62rem 0.75rem;
+    padding: 0.6rem 0.72rem;
     border: 1px solid transparent;
     border-radius: var(--radius-sm);
     background: transparent;
@@ -624,12 +624,12 @@ const groups: CommandGroup[] = [
   }
 
   .cmdk-item--active {
-    background-color: var(--accent-soft);
-    border-color: var(--tint-cobalt-border);
+    background-color: var(--surface-subtle);
+    border-color: var(--border);
   }
 
   .cmdk-item--active .cmdk-item__label {
-    color: var(--accent);
+    color: var(--ink);
   }
 
   .cmdk-item__text {
@@ -662,9 +662,9 @@ const groups: CommandGroup[] = [
     font-family: var(--font-mono);
     font-size: 0.72rem;
     color: var(--ink-muted);
-    padding: 0.16rem 0.5rem;
+    padding: 0.14rem 0.45rem;
     border: 1px solid var(--border);
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-xs);
     background-color: var(--surface-subtle);
     flex-shrink: 0;
   }
@@ -698,7 +698,7 @@ const groups: CommandGroup[] = [
     padding: 0.08rem 0.38rem;
     margin-right: 0.25rem;
     border: 1px solid var(--border-strong);
-    border-radius: 5px;
+    border-radius: var(--radius-xs);
     background-color: var(--surface);
     color: var(--ink);
   }

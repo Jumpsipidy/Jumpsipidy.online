@@ -10,19 +10,17 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   noindex={true}
 >
   <section class="not-found-section">
-    <div class="not-found-chamber" data-reveal="scale">
-      <div class="not-found-inner">
-        <h1 class="not-found-code">404</h1>
-        <p class="lead not-found-en">
-          The page you requested could not be found. Return to the English or Lithuanian homepage.
-        </p>
-        <p class="not-found-lt">
-          Puslapis nerastas. Galite grįžti į anglišką arba lietuvišką svetainės pradžią.
-        </p>
-        <div class="btn-group not-found-actions">
-          <a class="btn btn--primary" href="/en/" data-magnetic>Home (EN)</a>
-          <a class="btn btn--secondary" href="/lt/">Pradžia (LT)</a>
-        </div>
+    <div class="wrap not-found-inner" data-reveal="up">
+      <h1 class="not-found-code">404</h1>
+      <p class="lead not-found-en">
+        The page you requested could not be found. Return to the English or Lithuanian homepage.
+      </p>
+      <p class="not-found-lt">
+        Puslapis nerastas. Galite grįžti į anglišką arba lietuvišką svetainės pradžią.
+      </p>
+      <div class="btn-group not-found-actions">
+        <a class="btn btn--primary" href="/en/">Home (EN)</a>
+        <a class="btn btn--secondary" href="/lt/">Pradžia (LT)</a>
       </div>
     </div>
   </section>
@@ -30,17 +28,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <style>
   .not-found-section {
-    padding-block: clamp(1.5rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem);
-  }
-
-  .not-found-chamber {
-    min-height: 54dvh;
-    margin-inline: clamp(0.75rem, 2vw, 1.5rem);
-    padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter);
-    background-color: var(--tint-cobalt-bg);
-    border: 1px solid var(--tint-cobalt-border);
-    border-radius: var(--radius-chamber);
-    box-shadow: var(--shadow-card);
+    min-height: 62dvh;
+    padding-block: clamp(3rem, 7vw, 6rem);
     display: grid;
     place-items: center;
   }
@@ -56,27 +45,23 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .not-found-code {
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: clamp(4.75rem, 13vw, 8.75rem);
-    line-height: 0.94;
-    letter-spacing: -0.04em;
+    font-size: clamp(5rem, 15vw, 9.5rem);
+    line-height: 0.92;
+    letter-spacing: -0.05em;
     font-variant-numeric: tabular-nums;
-    color: var(--tint-cobalt-ink);
+    color: var(--ink);
   }
 
   .not-found-en {
-    color: var(--tint-cobalt-ink);
-  }
-
-  .not-found-lt {
     color: var(--ink-secondary);
   }
 
-  .not-found-actions {
-    padding-top: 0.5rem;
-    justify-content: center;
+  .not-found-lt {
+    color: var(--ink-muted);
   }
 
-  .not-found-actions .btn {
-    border-radius: var(--radius-pill);
+  .not-found-actions {
+    padding-top: 0.65rem;
+    justify-content: center;
   }
 </style>
