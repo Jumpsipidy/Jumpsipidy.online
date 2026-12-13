@@ -14,11 +14,12 @@ const { lang, project } = Astro.props;
 const copy = COPY[lang];
 const labels = copy.projects.caseStudyLabels;
 const cs = project.caseStudy[lang];
+const tint = project.id === 'socialines-valandos' ? 'cobalt' : 'coral';
 ---
 
-<article>
-  <header class="case-head">
-    <div class="wrap">
+<article class="case-article">
+  <header class:list={['case-head', `case-head--${tint}`]}>
+    <div class="wrap" data-reveal="up">
       <ol class="breadcrumbs">
         <li><a href={STATIC_ROUTES.home[lang]}>{copy.nav.home}</a></li>
         <li><a href={STATIC_ROUTES.projects[lang]}>{copy.nav.projects}</a></li>
@@ -35,7 +36,7 @@ const cs = project.caseStudy[lang];
       <h1>{project.title[lang]}</h1>
       <p class="lead case-head__subtitle">{project.subtitle[lang]}</p>
 
-      <div class="case-summary-grid">
+      <div class="case-summary-bar">
         <div class="case-summary-item">
           <span class="case-summary-item__label">{labels.roleLabel}</span>
           <span class="case-summary-item__value">{project.role[lang]}</span>
@@ -48,12 +49,23 @@ const cs = project.caseStudy[lang];
           <span class="case-summary-item__label">{labels.linksLabel}</span>
           <div class="case-summary-links">
             {project.liveUrl && (
-              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+              <a
+                class="case-pill-link case-pill-link--primary"
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-magnetic
+              >
                 {copy.projects.liveDemo}
               </a>
             )}
             {project.repoUrl ? (
-              <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">
+              <a
+                class="case-pill-link"
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 {copy.projects.sourceCode}
               </a>
             ) : (
@@ -69,23 +81,30 @@ const cs = project.caseStudy[lang];
 
   {
     project.evolution && (
-      <section class="section section--band" aria-labelledby="case-evolution-heading">
-        <div class="wrap">
-          <div class="section-head">
-            <div class="section-head__copy">
-              <h2 id="case-evolution-heading">{labels.evolution}</h2>
-              <p>{copy.home.evolutionLead}</p>
+      <section class="case-chamber-section" aria-labelledby="case-evolution-heading">
+        <div class="case-chamber" data-reveal="scale">
+          <div class="wrap">
+            <div class="section-head case-chamber__head">
+              <div class="section-head__copy">
+                <h2 id="case-evolution-heading">{labels.evolution}</h2>
+                <p>{copy.home.evolutionLead}</p>
+              </div>
             </div>
+            <EvolutionShowcase
+              lang={lang}
+              stages={project.evolution}
+              variant="chamber"
+              instanceId={`case-${project.id}-evo`}
+            />
           </div>
-          <EvolutionShowcase lang={lang} stages={project.evolution} variant="band" instanceId={`case-${project.id}-evo`} />
         </div>
       </section>
     )
   }
 
-  <section class="section">
+  <section class="section section--plain">
     <div class="wrap case-body">
-      <div class="prose">
+      <div class="prose case-prose" data-reveal="up">
         <h2>{labels.overview}</h2>
         {cs.overview.map((p) => <p>{p}</p>)}
 
@@ -117,45 +136,50 @@ const cs = project.caseStudy[lang];
         </ul>
       </div>
 
-      <aside class="case-aside">
-        <div class="case-aside__box">
+      <aside class="case-aside" data-stagger-group>
+        <div class="case-aside__card" data-reveal="card">
           <h2>{labels.technologies}</h2>
-          <ul class="tag-list">
+          <ul class="tag-list case-aside__tags">
             {project.technologies.map((tech) => <li class="tag">{tech}</li>)}
           </ul>
         </div>
 
-        <div class="case-aside__box">
+        <div class="case-aside__card" data-reveal="card">
           <h2>{labels.screenshots}</h2>
           <div class="screenshot-stack">
             {
               project.screenshots.map((shot) => (
-                <div class="media-frame">
-                  {shot.kind === 'video' ? (
-                    <video
-                      src={shot.src}
-                      poster={shot.poster}
-                      width={shot.width}
-                      height={shot.height}
-                      autoplay
-                      loop
-                      muted
-                      playsinline
-                      preload="metadata"
-                      aria-label={shot.alt[lang]}
-                      data-demo-video
-                    />
-                  ) : (
-                    <img
-                      src={shot.src}
-                      alt={shot.alt[lang]}
-                      width={shot.width}
-                      height={shot.height}
-                      loading="lazy"
-                      decoding="async"
-                    />
+                <figure class="screenshot-figure">
+                  <div class="media-frame screenshot-frame">
+                    {shot.kind === 'video' ? (
+                      <video
+                        src={shot.src}
+                        poster={shot.poster}
+                        width={shot.width}
+                        height={shot.height}
+                        autoplay
+                        loop
+                        muted
+                        playsinline
+                        preload="metadata"
+                        aria-label={shot.alt[lang]}
+                        data-demo-video
+                      />
+                    ) : (
+                      <img
+                        src={shot.src}
+                        alt={shot.alt[lang]}
+                        width={shot.width}
+                        height={shot.height}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    )}
+                  </div>
+                  {shot.label && (
+                    <figcaption class="screenshot-caption">{shot.label[lang]}</figcaption>
                   )}
-                </div>
+                </figure>
               ))
             }
           </div>
@@ -164,22 +188,35 @@ const cs = project.caseStudy[lang];
     </div>
   </section>
 
-  <section class="section section--tinted">
-    <div class="wrap case-footer">
-      <a class="btn btn--secondary" href={STATIC_ROUTES.projects[lang]}>
-        {labels.backToProjects}
-      </a>
-      <div class="btn-group">
-        {project.liveUrl && (
-          <a class="btn btn--primary" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-            {copy.projects.liveDemo}
-          </a>
-        )}
-        {project.repoUrl && (
-          <a class="btn btn--secondary" href={project.repoUrl} target="_blank" rel="noopener noreferrer">
-            {copy.projects.sourceCode}
-          </a>
-        )}
+  <section class="case-footer-section">
+    <div class="wrap">
+      <div class="case-footer-chamber" data-reveal="up">
+        <a class="btn btn--secondary" href={STATIC_ROUTES.projects[lang]}>
+          {labels.backToProjects}
+        </a>
+        <div class="btn-group">
+          {project.liveUrl && (
+            <a
+              class="btn btn--primary"
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-magnetic
+            >
+              {copy.projects.liveDemo}
+            </a>
+          )}
+          {project.repoUrl && (
+            <a
+              class="btn btn--secondary"
+              href={project.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {copy.projects.sourceCode}
+            </a>
+          )}
+        </div>
       </div>
     </div>
   </section>
@@ -199,42 +236,69 @@ const cs = project.caseStudy[lang];
 
 <style>
   .case-head {
-    padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(2rem, 4vw, 3.25rem);
+    padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(2.25rem, 4.5vw, 3.5rem);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .case-head--cobalt {
+    background-color: var(--tint-cobalt-bg);
+    border-bottom-color: var(--tint-cobalt-border);
+    --case-tint-border: var(--tint-cobalt-border);
+    --case-tint-ink: var(--tint-cobalt-ink);
+  }
+
+  .case-head--coral {
+    background-color: var(--tint-coral-bg);
+    border-bottom-color: var(--tint-coral-border);
+    --case-tint-border: var(--tint-coral-border);
+    --case-tint-ink: var(--tint-coral-ink);
   }
 
   .case-head__meta {
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 0.75rem;
     margin-bottom: 1rem;
   }
 
   .case-head__year {
     font-family: var(--font-mono);
     font-size: var(--text-xs);
-    color: var(--ink-muted);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--case-tint-ink, var(--ink-muted));
+    padding: 0.22rem 0.65rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--surface);
+    border: 1px solid var(--case-tint-border, var(--border));
   }
 
   .case-head__subtitle {
     margin-top: 1rem;
+    color: var(--case-tint-ink, var(--ink-secondary));
   }
 
-  .case-summary-grid {
+  .case-summary-bar {
     margin-top: 2rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--border);
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+    background-color: var(--surface);
+    border: 1px solid var(--case-tint-border, var(--border));
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.5rem;
+    gap: 1.25rem 1.75rem;
+    align-items: start;
   }
 
   .case-summary-item {
     display: grid;
-    gap: 0.35rem;
+    gap: 0.45rem;
     align-content: start;
   }
 
   .case-summary-item__label {
+    font-family: var(--font-mono);
     font-size: var(--text-xs);
     color: var(--ink-muted);
   }
@@ -248,53 +312,173 @@ const cs = project.caseStudy[lang];
   .case-summary-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.65rem 1.25rem;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .case-pill-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.5rem 1.1rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-strong);
+    background-color: var(--surface-subtle);
+    color: var(--ink);
     font-size: var(--text-sm);
-    font-weight: 500;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      background-color var(--dur-fast) var(--ease-ui),
+      border-color var(--dur-fast) var(--ease-ui),
+      color var(--dur-fast) var(--ease-ui),
+      transform var(--dur-press) var(--ease-ui);
+  }
+
+  .case-pill-link:hover {
+    background-color: var(--surface-hover);
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  .case-pill-link:active {
+    transform: scale(0.97);
+  }
+
+  .case-pill-link--primary {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .case-pill-link--primary:hover {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: var(--accent-ink);
+  }
+
+  .case-summary-private {
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+
+  .case-chamber-section {
+    padding-block: clamp(1.5rem, 3.5vw, 2.75rem) clamp(0.5rem, 1.5vw, 1.25rem);
+  }
+
+  .case-chamber {
+    background-color: var(--chamber-bg);
+    color: var(--chamber-ink);
+    border: 1px solid var(--chamber-border);
+    border-radius: var(--radius-chamber);
+    margin-inline: clamp(0.75rem, 2vw, 1.5rem);
+    padding-block: clamp(2.75rem, 5.5vw, 4.75rem);
+    box-shadow: var(--shadow-band-frame);
+  }
+
+  .case-chamber__head h2 {
+    color: var(--chamber-ink);
+  }
+
+  .case-chamber__head p {
+    color: var(--chamber-ink-secondary);
   }
 
   .case-body {
     display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-    gap: 2.5rem 4rem;
+    grid-template-columns: minmax(0, 65ch) minmax(0, 1fr);
+    gap: 2.5rem clamp(2.5rem, 5vw, 4.25rem);
     align-items: start;
+  }
+
+  .case-prose {
+    max-width: 65ch;
+  }
+
+  .case-prose h2:first-child {
+    margin-top: 0;
   }
 
   .case-aside {
     display: grid;
-    gap: 2rem;
+    gap: 1.75rem;
+    position: sticky;
+    top: 96px;
   }
 
-  .case-aside__box {
+  .case-aside__card {
     display: grid;
-    gap: 1rem;
+    gap: 1.15rem;
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
   }
 
-  .case-aside__box h2 {
+  .case-aside__card h2 {
     font-size: var(--text-lg);
+  }
+
+  .case-aside__tags .tag {
+    border-radius: var(--radius-pill);
   }
 
   .screenshot-stack {
     display: grid;
-    gap: 1.5rem;
+    gap: 1.35rem;
   }
 
-  .case-footer {
+  .screenshot-figure {
+    margin: 0;
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .screenshot-frame {
+    border-radius: var(--radius-md);
+  }
+
+  .screenshot-caption {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--ink-muted);
+  }
+
+  .case-footer-section {
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+  }
+
+  .case-footer-chamber {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 1rem 2rem;
+    padding: clamp(1.35rem, 3vw, 2.25rem);
+    background-color: var(--tint-slate-bg);
+    border: 1px solid var(--tint-slate-border);
+    border-radius: var(--radius-lg);
   }
 
-  @media (max-width: 960px) {
+  .case-footer-chamber .btn {
+    border-radius: var(--radius-pill);
+  }
+
+  @media (max-width: 980px) {
     .case-body {
       grid-template-columns: minmax(0, 1fr);
     }
+
+    .case-aside {
+      position: static;
+    }
   }
 
-  @media (max-width: 700px) {
-    .case-summary-grid {
+  @media (max-width: 760px) {
+    .case-summary-bar {
       grid-template-columns: minmax(0, 1fr);
     }
   }

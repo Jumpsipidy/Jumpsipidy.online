@@ -97,8 +97,8 @@ const jsonLd = JSON.stringify({
     <meta name="description" content={description} />
     <meta name="author" content={`${SITE.name} (${SITE.handle})`} />
     <meta name="robots" content={robotsContent} />
-    <meta name="theme-color" content="#f5f6f3" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0b0f15" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0A0D12" media="(prefers-color-scheme: dark)" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.webmanifest" />
@@ -137,14 +137,14 @@ const jsonLd = JSON.stringify({
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
       media="print"
       onload="this.setAttribute('media', 'all')"
     />
     <noscript>
       <link
-        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet"
       />
     </noscript>
@@ -153,10 +153,12 @@ const jsonLd = JSON.stringify({
       (function () {
         try {
           var savedTheme = localStorage.getItem('jumpsipidy-theme');
-          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          var theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : prefersDark ? 'dark' : 'light';
+          var theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : 'light';
           document.documentElement.setAttribute('data-theme', theme);
           localStorage.setItem('jumpsipidy-lang', lang);
+          if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.documentElement.classList.add('js-reveal');
+          }
         } catch (_) {}
       })();
     </script>
@@ -177,19 +179,111 @@ const jsonLd = JSON.stringify({
 
     <script is:inline>
       (function () {
+        var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Top scroll progress rail (rAF throttled)
         var bar = document.querySelector('[data-scroll-bar]');
-        if (bar && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-          var update = function () {
+        if (bar && !reducedMotion) {
+          var railTicking = false;
+          var updateRail = function () {
+            railTicking = false;
             var doc = document.documentElement;
             var max = doc.scrollHeight - window.innerHeight;
             var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
             bar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
           };
-          window.addEventListener('scroll', update, { passive: true });
-          window.addEventListener('resize', update, { passive: true });
-          update();
+          var onRailScroll = function () {
+            if (!railTicking) {
+              railTicking = true;
+              window.requestAnimationFrame(updateRail);
+            }
+          };
+          window.addEventListener('scroll', onRailScroll, { passive: true });
+          window.addEventListener('resize', onRailScroll, { passive: true });
+          updateRail();
         }
 
+        // Progressive scroll reveal controller with 1200ms failsafe
+        var revealNodes = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+        if (revealNodes.length > 0) {
+          document.querySelectorAll('[data-stagger-group]').forEach(function (group) {
+            var items = group.querySelectorAll('[data-reveal]');
+            items.forEach(function (el, idx) {
+              el.style.setProperty('--stagger-i', String(idx));
+            });
+          });
+
+          if (reducedMotion || typeof IntersectionObserver === 'undefined') {
+            revealNodes.forEach(function (el) {
+              el.classList.add('is-visible');
+            });
+          } else {
+            var revealEl = function (el) {
+              el.classList.add('is-visible');
+            };
+
+            var io = new IntersectionObserver(
+              function (entries) {
+                entries.forEach(function (entry) {
+                  if (entry.isIntersecting) {
+                    revealEl(entry.target);
+                    io.unobserve(entry.target);
+                  }
+                });
+              },
+              { threshold: 0.02, rootMargin: '0px 0px -16px 0px' }
+            );
+
+            var sweepReveals = function () {
+              var curVh = window.innerHeight || 900;
+              var remaining = 0;
+              revealNodes.forEach(function (el) {
+                if (!el.classList.contains('is-visible')) {
+                  var r = el.getBoundingClientRect();
+                  if (r.top < curVh * 0.98) {
+                    revealEl(el);
+                    io.unobserve(el);
+                  } else {
+                    remaining += 1;
+                  }
+                }
+              });
+              if (remaining === 0) {
+                window.removeEventListener('scroll', onRevealScroll);
+                window.removeEventListener('resize', onRevealScroll);
+              }
+            };
+
+            var revealTicking = false;
+            var onRevealScroll = function () {
+              if (!revealTicking) {
+                revealTicking = true;
+                window.requestAnimationFrame(function () {
+                  revealTicking = false;
+                  sweepReveals();
+                });
+              }
+            };
+
+            var vh = window.innerHeight || 900;
+            revealNodes.forEach(function (el) {
+              var rect = el.getBoundingClientRect();
+              if (rect.top < vh * 0.96) {
+                revealEl(el);
+              } else {
+                io.observe(el);
+              }
+            });
+
+            window.addEventListener('scroll', onRevealScroll, { passive: true });
+            window.addEventListener('resize', onRevealScroll, { passive: true });
+
+            // Failsafe: reveal anything already scrolled past or in view after 1200ms
+            setTimeout(sweepReveals, 1200);
+          }
+        }
+
+        // Email copy helper
         function fallbackCopyText(text) {
           var ta = document.createElement('textarea');
           ta.value = text;
@@ -212,17 +306,20 @@ const jsonLd = JSON.stringify({
 
         document.querySelectorAll('[data-copy-email]').forEach(function (btn) {
           var resetTimer = null;
-          var defaultText = btn.getAttribute('data-default-label') || btn.textContent || '';
+          var labelTarget = btn.querySelector('[data-copy-label]') || btn;
+          var defaultText = btn.getAttribute('data-default-label') || labelTarget.textContent || '';
           btn.addEventListener('click', function () {
             var email = btn.getAttribute('data-copy-email');
             var copiedText = btn.getAttribute('data-copied-label') || 'Copied';
             if (!email) return;
             var done = function (ok) {
               if (!ok) return;
-              btn.textContent = copiedText;
+              labelTarget.textContent = copiedText;
+              btn.classList.add('is-copied');
               clearTimeout(resetTimer);
               resetTimer = setTimeout(function () {
-                btn.textContent = defaultText;
+                labelTarget.textContent = defaultText;
+                btn.classList.remove('is-copied');
               }, 1800);
             };
             if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {

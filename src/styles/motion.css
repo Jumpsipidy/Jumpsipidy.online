@@ -1,0 +1,155 @@
+/* Tactile Gallery Deck · Motion System (GPU-only transforms & opacity) */
+
+/* Keyframes */
+@keyframes heroSettle {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes deckRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes dockReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes panelFade {
+  from {
+    opacity: 0;
+    transform: scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.enter-once {
+  animation: heroSettle var(--dur-reveal) var(--ease-enter) both;
+}
+
+.enter-once--delayed {
+  animation: heroSettle var(--dur-reveal) var(--ease-enter) 90ms both;
+}
+
+.enter-deck {
+  animation: deckRise 520ms var(--ease-enter) 110ms both;
+}
+
+.enter-dock {
+  animation: dockReveal 420ms var(--ease-enter) 190ms both;
+}
+
+/* Progressive-enhancement scroll reveals (visible by default without .js-reveal) */
+html.js-reveal [data-reveal='up'] {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity var(--dur-reveal) var(--ease-enter),
+    transform var(--dur-reveal) var(--ease-enter);
+  transition-delay: calc(var(--stagger-i, 0) * 65ms);
+}
+
+html.js-reveal [data-reveal='card'] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.986);
+  transition:
+    opacity var(--dur-reveal) var(--ease-enter),
+    transform var(--dur-reveal) var(--ease-enter);
+  transition-delay: calc(var(--stagger-i, 0) * 70ms);
+}
+
+html.js-reveal [data-reveal='fade'] {
+  opacity: 0;
+  transition: opacity var(--dur-reveal) var(--ease-enter);
+  transition-delay: calc(var(--stagger-i, 0) * 55ms);
+}
+
+html.js-reveal [data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Tactile card lift-up interaction */
+.tactile-card {
+  transition:
+    transform var(--dur-base) var(--ease-ui),
+    box-shadow var(--dur-base) var(--ease-ui),
+    border-color var(--dur-fast) var(--ease-ui),
+    background-color var(--dur-fast) var(--ease-ui);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tactile-card:hover {
+    transform: translate3d(0, -5px, 0);
+    box-shadow: var(--shadow-lift);
+  }
+}
+
+.tactile-card:active {
+  transform: translate3d(0, -1px, 0) scale(0.992);
+  transition-duration: var(--dur-press);
+}
+
+/* Tactile pill micro-feedback */
+.tactile-pill {
+  transition:
+    transform var(--dur-micro) var(--ease-ui),
+    background-color var(--dur-fast) var(--ease-ui),
+    border-color var(--dur-fast) var(--ease-ui),
+    color var(--dur-fast) var(--ease-ui),
+    box-shadow var(--dur-fast) var(--ease-ui);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tactile-pill:hover {
+    transform: translate3d(0, -1.5px, 0);
+  }
+}
+
+.tactile-pill:active {
+  transform: scale(0.975);
+  transition-duration: var(--dur-press);
+}
+
+/* Reduced motion override */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  html.js-reveal [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

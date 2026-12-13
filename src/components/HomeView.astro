@@ -6,7 +6,6 @@ import { PROJECTS, getProjectUrl } from '../data/projects';
 import { EXPERIMENTS } from '../data/experiments';
 import { JOURNAL_ARTICLES, getJournalUrl } from '../data/journal';
 import { SITE } from '../data/site';
-import EvolutionShowcase from './EvolutionShowcase.astro';
 
 interface Props {
   lang: Lang;
@@ -14,187 +13,656 @@ interface Props {
 
 const { lang } = Astro.props;
 const copy = COPY[lang];
-const svProject = PROJECTS[0];
 
-const dossierItems = [
+const heroCopy =
+  lang === 'lt'
+    ? {
+        headlineLine1: 'Elijas Damarodas',
+        headlineLine2: 'Kuriu įrankius, kurie veikia.',
+        intro:
+          'Nepriklausomas kūrėjas iš Lietuvos, internete žinomas kaip Jumpsipidy — kuriu praktines žiniatinklio platformas, Go terminalo įrankius ir atvirus DI padedamus prototipus.',
+        deckAria: 'Keturi pagrindiniai Jumpsipidy darbai — pasirinkite kortelę',
+        openCta: 'Atidaryti',
+        copyEmailAria: 'Kopijuoti verslo el. paštą',
+      }
+    : {
+        headlineLine1: 'Elijas Damarodas',
+        headlineLine2: 'Building tools that ship.',
+        intro:
+          'Independent builder from Lithuania known online as Jumpsipidy — shipping practical web platforms, Go terminal utilities, and transparent AI-assisted prototypes.',
+        deckAria: 'Four signature Jumpsipidy studio builds — select a card to inspect',
+        openCta: 'Open',
+        copyEmailAria: 'Copy business email',
+      };
+
+interface DeckCard {
+  id: string;
+  index: string;
+  theme: 'cobalt' | 'coral' | 'obsidian' | 'ochre';
+  dotColor: string;
+  title: string;
+  meta: string;
+  summary: string;
+  href: string;
+  image?: {
+    src: string;
+    width: number;
+    height: number;
+    alt: string;
+  };
+  psxPlate?: boolean;
+}
+
+const deckCards: DeckCard[] = [
   {
-    id: 'sv-now',
-    label: 'socialinesvalandos.dev',
-    kind: lang === 'lt' ? 'v2.9.0 pagrindinis puslapis' : 'v2.9.0 production homepage',
-    src: '/images/projects/socialines-valandos-v3-home.webp',
-    width: 1440,
-    height: 900,
-    alt: svProject.cover.alt[lang],
+    id: 'socialines-valandos',
+    index: '01',
+    theme: 'cobalt',
+    dotColor: '#2563EB',
+    title: 'Socialinės Valandos',
+    meta: 'v2.9.0 · socialinesvalandos.dev',
+    summary:
+      lang === 'lt'
+        ? 'Mokyklų socialinių valandų platforma su 30 sek. QR, žemėlapiu ir HMAC PDF.'
+        : 'School volunteer hours platform with 30s rotating QR, map & HMAC PDFs.',
     href: getProjectUrl('socialines-valandos', lang),
+    image: {
+      src: '/images/projects/socialines-valandos-v3-home.webp',
+      width: 1440,
+      height: 900,
+      alt: PROJECTS[0].cover.alt[lang],
+    },
   },
   {
-    id: 'sv-map',
-    label: lang === 'lt' ? 'Žemėlapis' : 'Map',
-    kind: lang === 'lt' ? 'Interaktyvus veiklų žemėlapis' : 'Interactive map & filters',
-    src: '/images/projects/socialines-valandos-v3-tasks-real.webp',
-    width: 1600,
-    height: 1000,
-    alt: svProject.screenshots[1].alt[lang],
-    href: getProjectUrl('socialines-valandos', lang),
-  },
-  {
-    id: 'jt',
-    label: 'jumpsipidy tools',
-    kind: lang === 'lt' ? 'Go ir Bubbletea terminalo sąsaja' : 'Go & Bubbletea terminal UI',
-    src: '/images/projects/jumpsipidy-tools-preview.webp',
-    width: 799,
-    height: 562,
-    alt: PROJECTS[1].cover.alt[lang],
+    id: 'jumpsipidy-tools',
+    index: '02',
+    theme: 'coral',
+    dotColor: '#E05A47',
+    title: 'jumpsipidy tools',
+    meta: 'Go + Bubbletea · 240 apps',
+    summary:
+      lang === 'lt'
+        ? 'Vienos komandos Go terminalo sąsaja Windows ir Linux kompiuteriams paruošti.'
+        : 'One-command Go terminal UI for Windows & Linux setup with automatic fallbacks.',
     href: getProjectUrl('jumpsipidy-tools', lang),
+    image: {
+      src: '/images/projects/jumpsipidy-tools-preview.webp',
+      width: 799,
+      height: 562,
+      alt: PROJECTS[1].cover.alt[lang],
+    },
   },
   {
-    id: 'adm',
-    label: 'Decision Mirror',
-    kind: lang === 'lt' ? 'Sukurta su Claude' : 'Built with Claude',
-    src: '/images/projects/ai-decision-mirror.webp',
-    width: 1440,
-    height: 900,
-    alt: EXPERIMENTS[0].image!.alt[lang],
+    id: 'ai-decision-mirror',
+    index: '03',
+    theme: 'obsidian',
+    dotColor: '#94A3B8',
+    title: 'AI Decision Mirror',
+    meta: lang === 'lt' ? 'Sukurta su Claude · Groq' : 'Built with Claude · Groq',
+    summary:
+      lang === 'lt'
+        ? 'Trijų požiūrių sprendimų prototipas, kurtas su Claude ir Vercel AI SDK.'
+        : 'Three-lens reflection prototype built with Claude and Vercel AI SDK.',
     href: STATIC_ROUTES.experiments[lang],
+    image: {
+      src: '/images/projects/ai-decision-mirror.webp',
+      width: 1440,
+      height: 900,
+      alt: EXPERIMENTS[0].image!.alt[lang],
+    },
+  },
+  {
+    id: 'oversight',
+    index: '04',
+    theme: 'ochre',
+    dotColor: '#EAB308',
+    title: 'Oversight: The Watch Tower',
+    meta: 'Unity 6 · URP · C#',
+    summary:
+      lang === 'lt'
+        ? 'PSX estetikos siaubo žaidimo prototipas, kuriamas su Unity 6 ir URP.'
+        : 'PSX-inspired atmospheric horror game prototype in Unity 6 & URP.',
+    href: STATIC_ROUTES.experiments[lang],
+    psxPlate: true,
   },
 ];
+
+const storyCopy =
+  lang === 'lt'
+    ? {
+        sectionTitle: 'Apie Eliją · Kas yra Jumpsipidy',
+        sectionSub: 'Keturi trumpi faktai apie žmogų, darbo eigą ir realius darbus už šios svetainės.',
+        ctaPrimary: 'Skaityti pilną biografiją',
+        ctaSecondary: 'Įrankiai ir DI darbo eiga',
+        chapters: [
+          {
+            id: 'lithuania',
+            num: '01',
+            pill: 'Lietuva',
+            title: 'Nepriklausomas kūrėjas iš Lietuvos',
+            body: 'Elijas Damarodas ir Jumpsipidy yra tas pats žmogus. Kuriu praktinę programinę įrangą realioms kasdienėms problemoms spręsti — nuo mokyklinių socialinių valandų apskaitos iki vienos komandos OS paruošimo įrankių.',
+            highlights: ['Lietuva · LT ir EN', 'jumpsipidy.online', 'Tikri projektai be perdėto triukšmo'],
+          },
+          {
+            id: 'ai-craft',
+            num: '02',
+            pill: 'DI ir kokybė',
+            title: 'Atviras darbas su DI — atsakomybė žmogaus',
+            body: 'Visuose projektuose atvirai naudoju DI įrankius (įskaitant „Claude“), kad greičiau išbandyčiau idėjas ir atlikčiau kelias dizaino kartas. Tačiau PostgreSQL RLS saugumas, kas 30 sek. besikeičiantys QR kodai, HMAC-SHA256 patikra ir galutinė kokybė visada lieka mano atsakomybė.',
+            highlights: ['PostgreSQL RLS taisyklės', '30 sek. QR apsauga', 'HMAC-SHA256 patikra'],
+          },
+          {
+            id: 'multi-stack',
+            num: '03',
+            pill: 'Keli sluoksniai',
+            title: 'Nuo žiniatinklio iki terminalo ir žaidimų',
+            body: 'Kuriu skirtinguose sluoksniuose pagal tai, ko reikia idėjai: socialinesvalandos.dev v2.9.0 žiniatinklio platforma, kryžminis „Go“ + „Bubbletea“ terminalo įrankis su 240 programų ir PSX siaubo prototipas „Oversight: The Watch Tower“ su „Unity 6“.',
+            highlights: ['socialinesvalandos.dev v2.9.0', 'Go TUI · 240 programų', 'Unity 6 URP PSX prototipas'],
+          },
+          {
+            id: 'human',
+            num: '04',
+            pill: 'Už ekrano',
+            title: 'Tikras žmogus už internetinio vardo',
+            body: 'Kai nekoduoju, žaidžiu kompiuterinius žaidimus per „Steam“, žiūriu romantinį anime ir atvirai dokumentuoju tai, ką išmokstu. Ši svetainė auga kartu su manimi — be dirbtinio korporatyvinio įvaizdžio.',
+            highlights: ['Steam: Jumpsipidy', 'Romantinis anime', 'Atviras mokymasis viešai'],
+          },
+        ],
+        plate1Rows: [
+          { k: 'Vardas', v: 'Elijas Damarodas' },
+          { k: 'Slapyvardis', v: 'Jumpsipidy' },
+          { k: 'Vieta', v: 'Lietuva (EU)' },
+          { k: 'Domenas', v: 'jumpsipidy.online' },
+          { k: 'Kalbos', v: 'Lietuvių · English' },
+        ],
+        plate2LeftTitle: 'Kur padeda DI (Claude ir kt.)',
+        plate2LeftItems: ['Greitas idėjų tikrinimas', 'Kelių dizaino kartų iteravimas', 'Kodo struktūros paruošimas'],
+        plate2RightTitle: 'Ką tikrinu ir valdau pats',
+        plate2RightItems: ['PostgreSQL RLS prieigos ribos', '30 sek. QR ir HMAC-SHA256 logika', 'Tikras testavimas naršyklėje'],
+        plate2StripLabel: 'Tikras HMAC-SHA256 patikros terminalas (/verify)',
+        plate4Heading: 'Už klaviatūros',
+        plate4Body: 'Kompiuteriniai žaidimai („Steam“), romantinis anime ir nuoseklus naujų įrankių kūrimas viešai.',
+        plate4SteamCta: 'Atidaryti Steam profilį',
+      }
+    : {
+        sectionTitle: 'About Elijas · Who is Jumpsipidy',
+        sectionSub: 'Four honest chapters on the person, transparent AI workflow, and real builds behind this site.',
+        ctaPrimary: 'Read full biography',
+        ctaSecondary: 'Tools & AI workflow',
+        chapters: [
+          {
+            id: 'lithuania',
+            num: '01',
+            pill: 'Lithuania',
+            title: 'Independent builder from Lithuania',
+            body: 'Elijas Damarodas and Jumpsipidy are the same person. I build practical software for real everyday friction — from school volunteer-hour verification to one-command OS setup tools.',
+            highlights: ['Lithuania · LT & EN', 'jumpsipidy.online', 'Real shipped work, zero fluff'],
+          },
+          {
+            id: 'ai-craft',
+            num: '02',
+            pill: 'AI & Craft',
+            title: 'Openly AI-assisted, strictly human-owned',
+            body: 'I openly use AI tools including Claude across every repository to test ideas faster and ship multiple design iterations. The hard boundaries — PostgreSQL RLS security, 30-second rotating QR flows, HMAC-SHA256 verification, and visual polish — stay firmly mine.',
+            highlights: ['PostgreSQL RLS boundaries', '30s rotating QR codes', 'HMAC-SHA256 verification'],
+          },
+          {
+            id: 'multi-stack',
+            num: '03',
+            pill: 'Multi-Stack',
+            title: 'Shipping across web, terminal, and 3D',
+            body: 'I pick the stack that fits the problem: socialinesvalandos.dev v2.9.0 on the web, jumpsipidy tools in Go + Bubbletea for 240 desktop apps, and prototyping Oversight: The Watch Tower in Unity 6 URP.',
+            highlights: ['socialinesvalandos.dev v2.9.0', 'Go + Bubbletea · 240 apps', 'Unity 6 URP PSX horror'],
+          },
+          {
+            id: 'human',
+            num: '04',
+            pill: 'Off the Keyboard',
+            title: 'A real person behind the handle',
+            body: 'Away from editors and terminals, I play PC games on Steam, watch romance anime, and learn in public. This site is a durable home meant to grow naturally with both my work and personality.',
+            highlights: ['Steam: Jumpsipidy', 'Romance anime fan', 'Building & learning publicly'],
+          },
+        ],
+        plate1Rows: [
+          { k: 'Name', v: 'Elijas Damarodas' },
+          { k: 'Handle', v: 'Jumpsipidy' },
+          { k: 'Base', v: 'Lithuania (EU)' },
+          { k: 'Domain', v: 'jumpsipidy.online' },
+          { k: 'Languages', v: 'English · Lietuvių' },
+        ],
+        plate2LeftTitle: 'Where AI accelerates (Claude & tools)',
+        plate2LeftItems: ['Rapid prototype exploration', 'Full UI redesign iterations', 'Scaffolding & error triage'],
+        plate2RightTitle: 'What I personally own & verify',
+        plate2RightItems: ['PostgreSQL RLS security policies', '30s QR & HMAC-SHA256 integrity', 'Real browser QA & visual polish'],
+        plate2StripLabel: 'Live HMAC-SHA256 verification terminal (/verify)',
+        plate4Heading: 'Off the keyboard',
+        plate4Body: 'PC gaming on Steam, romance anime, and documenting software lessons openly as I build.',
+        plate4SteamCta: 'View Steam profile',
+      };
+
+const profileLinks = [
+  { label: 'GitHub', href: SITE.githubUrl, icon: 'github' },
+  { label: 'TikTok', href: SITE.tiktokUrl, icon: 'tiktok' },
+  { label: 'YouTube', href: SITE.youtubeUrl, icon: 'youtube' },
+  { label: 'Twitch', href: SITE.twitchUrl, icon: 'twitch' },
+  { label: 'Steam', href: SITE.steamUrl, icon: 'steam' },
+] as const;
+
+const firstCard = deckCards[0];
 ---
 
-<section class="hero">
+<!-- BAND 1: Centered Gallery Hero + 4 Fanned Studio Cards + Floating Dark Morphing Dock -->
+<section class="hero-gallery" aria-labelledby="hero-heading">
   <div class="wrap">
-    <div class="hero__grid">
-      <div class="hero__copy enter-once">
-        <div class="hero__identity">
-          <h1 class="hero__title">{copy.home.heroHeadline}</h1>
-          <p class="hero__subline">{copy.home.heroSubline}</p>
-        </div>
+    <div class="hero-head enter-once">
+      <h1 id="hero-heading" class="hero-head__title">
+        <span>{heroCopy.headlineLine1}<span class="hero-head__dot" aria-hidden="true">.</span></span>
+        <span class="hero-head__sub">{heroCopy.headlineLine2}</span>
+      </h1>
 
-        <p class="hero__intro">{copy.home.heroIntro}</p>
+      <p class="hero-head__intro">{heroCopy.intro}</p>
 
-        <div class="btn-group">
-          <a class="btn btn--primary" href={STATIC_ROUTES.projects[lang]}>
-            {copy.home.heroPrimaryCta}
-          </a>
-          <a class="btn btn--secondary" href={STATIC_ROUTES.contact[lang]}>
-            {copy.home.heroSecondaryCta}
-          </a>
-          <button
-            type="button"
-            class="btn btn--ghost email-copy-btn"
-            data-copy-email={SITE.publicEmail}
-            data-default-label={SITE.publicEmail}
-            data-copied-label={copy.home.copiedLabel}
-          >
-            {SITE.publicEmail}
-          </button>
-        </div>
+      <div class="profile-pills" role="list" aria-label={lang === 'lt' ? 'Patvirtinti profiliai ir kontaktas' : 'Verified profiles and contact'}>
+        {
+          profileLinks.map((item) => (
+            <a
+              role="listitem"
+              class="profile-pill tactile-pill"
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {item.icon === 'github' && (
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                  <path d="M9 18c-4.51 2-5-2-7-2" />
+                </svg>
+              )}
+              {item.icon === 'tiktok' && (
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+                </svg>
+              )}
+              {item.icon === 'youtube' && (
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="14" x="2" y="5" rx="4" />
+                  <polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none" />
+                </svg>
+              )}
+              {item.icon === 'twitch' && (
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 2H3v16h5v4l4-4h5l4-4V2z" />
+                  <path d="M11 7v4" />
+                  <path d="M16 7v4" />
+                </svg>
+              )}
+              {item.icon === 'steam' && (
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="15" cy="9" r="3" />
+                  <circle cx="7" cy="17" r="2.5" />
+                  <path d="M12.6 10.8 9 15.2" />
+                  <circle cx="12" cy="12" r="10" />
+                </svg>
+              )}
+              <span>{item.label}</span>
+            </a>
+          ))
+        }
 
-        <dl class="hero-facts">
-          <div class="hero-facts__item">
-            <dt>{lang === 'lt' ? 'Vieta' : 'Location'}</dt>
-            <dd>{copy.home.heroFactLocation}</dd>
-          </div>
-          <div class="hero-facts__item">
-            <dt>{lang === 'lt' ? 'Pagrindiniai darbai' : 'Core builds'}</dt>
-            <dd>{copy.home.heroFactFocus}</dd>
-          </div>
-          <div class="hero-facts__item">
-            <dt>{lang === 'lt' ? 'Procesas' : 'Workflow'}</dt>
-            <dd>{copy.home.heroFactApproach}</dd>
-          </div>
-        </dl>
+        <button
+          type="button"
+          class="profile-pill profile-pill--email tactile-pill"
+          aria-label={heroCopy.copyEmailAria}
+          data-copy-email={SITE.publicEmail}
+          data-default-label={SITE.publicEmail}
+          data-copied-label={copy.home.copiedLabel}
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="16" x="2" y="4" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+          <span data-copy-label>{SITE.publicEmail}</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 4 Fanned Studio Cards ("Selection UI UP Animation") -->
+    <div class="deck-shell enter-deck" data-deck-root>
+      <div class="deck-fan" role="region" aria-label={heroCopy.deckAria} data-deck-fan>
+        {
+          deckCards.map((card, idx) => (
+            <div
+              class={`deck-slot deck-slot--${idx}`}
+              data-deck-slot={String(idx)}
+              data-card-index={card.index}
+              data-card-title={card.title}
+              data-card-summary={card.summary}
+              data-card-href={card.href}
+              data-card-dot={card.dotColor}
+            >
+              <a
+                href={card.href}
+                class={`deck-card deck-card--${card.theme}`}
+                data-deck-card={String(idx)}
+              >
+                <div class="deck-card__head">
+                  <span class="deck-card__num">{card.index}</span>
+                  <span class="deck-card__arrow" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M7 17 17 7" />
+                      <path d="M7 7h10v10" />
+                    </svg>
+                  </span>
+                </div>
+
+                <h2 class="deck-card__title">{card.title}</h2>
+
+                <div class="deck-card__media">
+                  {card.image ? (
+                    <img
+                      src={card.image.src}
+                      alt={card.image.alt}
+                      width={card.image.width}
+                      height={card.image.height}
+                      loading={idx === 0 ? 'eager' : 'lazy'}
+                      decoding={idx === 0 ? 'sync' : 'async'}
+                      fetchpriority={idx === 0 ? 'high' : 'auto'}
+                    />
+                  ) : (
+                    <div class="psx-crt" aria-label={lang === 'lt' ? 'Oversight: The Watch Tower PSX telemetrijos peržiūra' : 'Oversight: The Watch Tower PSX telemetry preview'}>
+                      <div class="psx-crt__top">
+                        <span>TOWER 04</span>
+                        <span>URP · PSX</span>
+                      </div>
+                      <svg class="psx-crt__svg" viewBox="0 0 240 108" fill="none" aria-hidden="true">
+                        <rect x="0" y="78" width="240" height="30" fill="#0B0F14" />
+                        <path d="M22 78 44 46 66 78Z" fill="#17212C" />
+                        <path d="M168 78 192 42 218 78Z" fill="#17212C" />
+                        <rect x="108" y="24" width="24" height="14" rx="1" stroke="#EAB308" stroke-width="2" fill="#141822" />
+                        <path d="M102 24 120 14 138 24Z" fill="#EAB308" />
+                        <rect x="115" y="28" width="10" height="6" fill="#EAB308" />
+                        <path d="M111 38 104 78M129 38 136 78M107 58h26M109 48l22 18M131 48l-22 18" stroke="#94A3B8" stroke-width="1.8" />
+                        <line x1="120" y1="31" x2="212" y2="62" stroke="#EAB308" stroke-width="1.4" stroke-dasharray="3 3" />
+                      </svg>
+                      <div class="psx-crt__foot">
+                        <span>FOG 0.84</span>
+                        <span>WIP</span>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                <p class="deck-card__meta">{card.meta}</p>
+              </a>
+            </div>
+          ))
+        }
       </div>
 
-      <div class="hero__stage enter-once--delayed" data-dossier>
-        <div class="stage__bar">
-          <span class="stage__label">{copy.home.dossierTitle}</span>
-          <div class="stage__tabs" role="tablist" aria-label={copy.home.dossierTitle}>
+      <!-- Floating Dark Morphing Dock -->
+      <div class="deck-dock enter-dock" data-deck-dock>
+        <div class="deck-dock__info" aria-live="polite">
+          <span
+            class="deck-dock__dot"
+            style={`background-color: ${firstCard.dotColor};`}
+            data-dock-dot
+            aria-hidden="true"
+          ></span>
+          <span class="deck-dock__count" data-dock-count>{firstCard.index} / 04</span>
+          <div class="deck-dock__text">
+            <strong class="deck-dock__title" data-dock-title>{firstCard.title}</strong>
+            <span class="deck-dock__summary" data-dock-summary>{firstCard.summary}</span>
+          </div>
+        </div>
+
+        <div class="deck-dock__actions">
+          <div class="deck-dock__dots" role="group" aria-label={lang === 'lt' ? 'Pasirinkti kortelę' : 'Select studio card'}>
             {
-              dossierItems.map((item, idx) => (
+              deckCards.map((card, idx) => (
                 <button
                   type="button"
-                  role="tab"
-                  class:list={['stage__tab', { 'stage__tab--active': idx === 0 }]}
-                  aria-selected={idx === 0 ? 'true' : 'false'}
-                  aria-controls={`dossier-panel-${item.id}`}
-                  id={`dossier-tab-${item.id}`}
-                  data-dossier-tab={item.id}
-                >
-                  {item.label}
-                </button>
+                  class:list={['dock-pip', { 'is-active': idx === 0 }]}
+                  aria-label={`${card.index} ${card.title}`}
+                  aria-pressed={idx === 0 ? 'true' : 'false'}
+                  data-dock-pip={String(idx)}
+                ></button>
               ))
             }
           </div>
-        </div>
 
-        <div class="stage__viewport">
-          {
-            dossierItems.map((item, idx) => (
-              <div
-                id={`dossier-panel-${item.id}`}
-                role="tabpanel"
-                aria-labelledby={`dossier-tab-${item.id}`}
-                class="stage__panel"
-                hidden={idx !== 0}
-                data-dossier-panel={item.id}
-              >
-                <a class="stage__frame" href={item.href}>
-                  <img
-                    src={item.src}
-                    alt={item.alt}
-                    width={item.width}
-                    height={item.height}
-                    loading={idx === 0 ? 'eager' : 'lazy'}
-                    decoding={idx === 0 ? 'sync' : 'async'}
-                    fetchpriority={idx === 0 ? 'high' : 'auto'}
-                  />
-                </a>
-                <div class="stage__meta">
-                  <span>{item.kind}</span>
-                  <a href={item.href}>{copy.home.readCaseStudy}</a>
-                </div>
-              </div>
-            ))
-          }
+          <a class="deck-dock__cta tactile-pill" href={firstCard.href} data-dock-cta>
+            <span>{heroCopy.openCta}</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-{
-  svProject.evolution && (
-    <section class="section section--band" aria-labelledby="evolution-heading">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="section-head__copy">
-            <h2 id="evolution-heading">{copy.home.evolutionHeading}</h2>
-            <p>{copy.home.evolutionLead}</p>
+<!-- BAND 2: Inset Rounded Obsidian Sticky Scroll-Driven "About Elijas / Who is Jumpsipidy" Cinema Band -->
+<section class="story-band" aria-labelledby="story-heading">
+  <div class="wrap">
+    <div class="story-chamber" data-story-root>
+      <div class="story-track" data-story-track>
+        <div class="story-stage">
+          <div class="story-stage__head">
+            <div class="story-stage__titles">
+              <h2 id="story-heading" class="story-stage__heading">{storyCopy.sectionTitle}</h2>
+              <p class="story-stage__sub">{storyCopy.sectionSub}</p>
+            </div>
+
+            <div class="story-pills" role="tablist" aria-label={storyCopy.sectionTitle}>
+              {
+                storyCopy.chapters.map((ch, idx) => (
+                  <button
+                    type="button"
+                    role="tab"
+                    class:list={['story-pill', { 'is-active': idx === 0 }]}
+                    aria-selected={idx === 0 ? 'true' : 'false'}
+                    data-story-jump={String(idx)}
+                  >
+                    <span class="story-pill__num">{ch.num}</span>
+                    <span>{ch.pill}</span>
+                  </button>
+                ))
+              }
+            </div>
           </div>
-          <div class="btn-group">
-            <a
-              class="btn btn--band-primary"
-              href="https://socialinesvalandos.dev"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {copy.home.evolutionOpenLive}
+
+          <div class="story-body">
+            <div class="story-rail" aria-hidden="true">
+              <div class="story-rail__track">
+                <div class="story-rail__fill" data-story-rail-fill></div>
+              </div>
+            </div>
+
+            <div class="story-grid">
+              {
+                storyCopy.chapters.map((ch, idx) => (
+                  <article
+                    class:list={['story-step', { 'is-active': idx === 0 }]}
+                    data-story-step={String(idx)}
+                  >
+                    <div class="story-step__copy">
+                      <div class="story-step__index">
+                        <span>{ch.num} / 04</span>
+                        <span class="story-step__sep" aria-hidden="true">·</span>
+                        <span>{ch.pill}</span>
+                      </div>
+                      <h3 class="story-step__title">{ch.title}</h3>
+                      <p class="story-step__text">{ch.body}</p>
+                      <ul class="story-step__chips">
+                        {ch.highlights.map((chip) => (
+                          <li class="story-chip">{chip}</li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div class="story-step__plate">
+                      {idx === 0 && (
+                        <div class="plate-card plate-ledger">
+                          <div class="plate-card__top">
+                            <span class="plate-tag">01 · Identity Ledger</span>
+                            <span class="plate-coords">55.17° N, 23.88° E</span>
+                          </div>
+                          <dl class="ledger-list">
+                            {storyCopy.plate1Rows.map((row) => (
+                              <div class="ledger-row">
+                                <dt>{row.k}</dt>
+                                <dd>{row.v}</dd>
+                              </div>
+                            ))}
+                          </dl>
+                          <div class="plate-ledger__foot">
+                            <span class="ledger-dot" aria-hidden="true"></span>
+                            <span>{lang === 'lt' ? 'Viena patvirtinta tapatybė visose platformose' : 'One verified identity across all public profiles'}</span>
+                          </div>
+                        </div>
+                      )}
+
+                      {idx === 1 && (
+                        <div class="plate-card plate-workflow">
+                          <div class="plate-card__top">
+                            <span class="plate-tag">02 · AI &amp; Human Boundary</span>
+                            <span class="plate-coords">Claude + Manual QA</span>
+                          </div>
+                          <div class="workflow-split">
+                            <div class="workflow-col workflow-col--ai">
+                              <p class="workflow-col__title">{storyCopy.plate2LeftTitle}</p>
+                              <ul>
+                                {storyCopy.plate2LeftItems.map((it) => (
+                                  <li>{it}</li>
+                                ))}
+                              </ul>
+                            </div>
+                            <div class="workflow-col workflow-col--human">
+                              <p class="workflow-col__title">{storyCopy.plate2RightTitle}</p>
+                              <ul>
+                                {storyCopy.plate2RightItems.map((it) => (
+                                  <li>{it}</li>
+                                ))}
+                              </ul>
+                            </div>
+                          </div>
+                          <div class="workflow-strip">
+                            <img
+                              src="/images/projects/socialines-valandos-v3-verify.webp"
+                              alt={PROJECTS[0].screenshots[3].alt[lang]}
+                              width="1440"
+                              height="900"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                            <span class="workflow-strip__cap">{storyCopy.plate2StripLabel}</span>
+                          </div>
+                        </div>
+                      )}
+
+                      {idx === 2 && (
+                        <div class="plate-card plate-stack">
+                          <div class="plate-card__top">
+                            <span class="plate-tag">03 · Multi-Stack Ship Log</span>
+                            <span class="plate-coords">Web · CLI · 3D</span>
+                          </div>
+                          <div class="stack-bento">
+                            <a class="stack-tile" href={getProjectUrl('socialines-valandos', lang)}>
+                              <img
+                                src="/images/projects/socialines-valandos-v3-home.webp"
+                                alt={PROJECTS[0].cover.alt[lang]}
+                                width="1440"
+                                height="900"
+                                loading="lazy"
+                                decoding="async"
+                              />
+                              <div class="stack-tile__meta">
+                                <strong>socialinesvalandos.dev</strong>
+                                <span>TanStack · Supabase · v2.9.0</span>
+                              </div>
+                            </a>
+                            <a class="stack-tile" href={getProjectUrl('jumpsipidy-tools', lang)}>
+                              <img
+                                src="/images/projects/jumpsipidy-tools-preview.webp"
+                                alt={PROJECTS[1].cover.alt[lang]}
+                                width="799"
+                                height="562"
+                                loading="lazy"
+                                decoding="async"
+                              />
+                              <div class="stack-tile__meta">
+                                <strong>jumpsipidy tools</strong>
+                                <span>Go · Bubbletea · 240 apps</span>
+                              </div>
+                            </a>
+                            <a class="stack-tile stack-tile--psx" href={STATIC_ROUTES.experiments[lang]}>
+                              <span class="stack-psx-pill">Unity 6 · URP</span>
+                              <strong>Oversight: The Watch Tower</strong>
+                              <span>{lang === 'lt' ? 'PSX siaubo prototipas (C#)' : 'PSX horror prototype (C#)'}</span>
+                            </a>
+                          </div>
+                        </div>
+                      )}
+
+                      {idx === 3 && (
+                        <div class="plate-card plate-human">
+                          <div class="plate-card__top">
+                            <span class="plate-tag">04 · Human Signals</span>
+                            <span class="plate-coords">Jumpsipidy</span>
+                          </div>
+                          <div class="human-box">
+                            <p class="human-box__title">{storyCopy.plate4Heading}</p>
+                            <p class="human-box__body">{storyCopy.plate4Body}</p>
+                            <a
+                              class="btn btn--band-primary human-box__steam"
+                              href={SITE.steamUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              {storyCopy.plate4SteamCta}
+                            </a>
+                          </div>
+                          <div class="human-links">
+                            {profileLinks.map((pl) => (
+                              <a
+                                class="human-link-chip"
+                                href={pl.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                {pl.label}
+                              </a>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </article>
+                ))
+              }
+            </div>
+          </div>
+
+          <div class="story-stage__foot">
+            <a class="btn btn--band-primary" href={STATIC_ROUTES.about[lang]}>
+              {storyCopy.ctaPrimary}
             </a>
-            <a class="btn btn--band-secondary" href={getProjectUrl('socialines-valandos', lang)}>
-              {copy.home.evolutionReadStudy}
+            <a class="btn btn--band-secondary" href={STATIC_ROUTES.uses[lang]}>
+              {storyCopy.ctaSecondary}
             </a>
           </div>
         </div>
-
-        <EvolutionShowcase lang={lang} stages={svProject.evolution} variant="band" instanceId="home-sv-evo" />
       </div>
-    </section>
-  )
-}
+    </div>
+  </div>
+</section>
 
-<section class="section" aria-labelledby="selected-projects-heading">
+<!-- BAND 3: Color-Tinted Selected Builds Spreads -->
+<section class="section section--plain builds-section" aria-labelledby="selected-projects-heading">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" data-reveal="up">
       <div class="section-head__copy">
         <h2 id="selected-projects-heading">{copy.home.selectedProjectsHeading}</h2>
         <p>{copy.home.selectedProjectsIntro}</p>
@@ -204,11 +672,19 @@ const dossierItems = [
       </a>
     </div>
 
-    <div class="project-list">
+    <div class="build-list" data-stagger-group>
       {
         PROJECTS.map((project, index) => (
-          <article class:list={['project-row', { 'project-row--reversed': index % 2 === 1 }]}>
-            <a class="project-row__media media-frame" href={getProjectUrl(project.id, lang)}>
+          <article
+            class:list={[
+              'build-spread',
+              'tactile-card',
+              index === 0 ? 'build-spread--cobalt' : 'build-spread--coral',
+              { 'build-spread--reversed': index % 2 === 1 },
+            ]}
+            data-reveal="card"
+          >
+            <a class="build-spread__media" href={getProjectUrl(project.id, lang)}>
               <img
                 src={project.cover.src}
                 alt={project.cover.alt[lang]}
@@ -218,25 +694,28 @@ const dossierItems = [
                 decoding="async"
               />
             </a>
-            <div class="project-row__body">
-              <div class="project-row__top">
+
+            <div class="build-spread__body">
+              <div class="build-spread__top">
                 <span class:list={['status-badge', `status-badge--${project.status}`]}>
                   {copy.statusLabels[project.status]}
                 </span>
-                <span class="project-row__year">{project.year}</span>
+                <span class="build-spread__year">{project.year}</span>
               </div>
-              <h3>
-                <a class="project-row__title-link" href={getProjectUrl(project.id, lang)}>
-                  {project.title[lang]}
-                </a>
+
+              <h3 class="build-spread__title">
+                <a href={getProjectUrl(project.id, lang)}>{project.title[lang]}</a>
               </h3>
-              <p class="project-row__subtitle">{project.subtitle[lang]}</p>
-              <p>{project.summary[lang]}</p>
+
+              <p class="build-spread__subtitle">{project.subtitle[lang]}</p>
+              <p class="build-spread__summary">{project.summary[lang]}</p>
+
               <ul class="tag-list">
                 {project.technologies.slice(0, 6).map((tech) => (
                   <li class="tag">{tech}</li>
                 ))}
               </ul>
+
               <div class="btn-group">
                 <a class="btn btn--primary" href={getProjectUrl(project.id, lang)}>
                   {copy.home.readCaseStudy}
@@ -251,6 +730,16 @@ const dossierItems = [
                     {copy.projects.liveDemo}
                   </a>
                 )}
+                {!project.liveUrl && project.repoUrl && (
+                  <a
+                    class="btn btn--secondary"
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {copy.projects.sourceCode}
+                  </a>
+                )}
               </div>
             </div>
           </article>
@@ -260,9 +749,10 @@ const dossierItems = [
   </div>
 </section>
 
-<section class="section section--tinted" aria-labelledby="experiments-heading">
+<!-- BAND 4A: Experiments Studio Showcase -->
+<section class="section" aria-labelledby="experiments-heading">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" data-reveal="up">
       <div class="section-head__copy">
         <h2 id="experiments-heading">{copy.home.experimentsHeading}</h2>
         <p>{copy.home.experimentsIntro}</p>
@@ -272,12 +762,28 @@ const dossierItems = [
       </a>
     </div>
 
-    <div class="exp-grid">
+    <div class="exp-grid" data-stagger-group>
       {
         EXPERIMENTS.map((exp, idx) => (
-          <article class:list={['exp-card', { 'exp-card--featured': idx === 0 }]}>
+          <article
+            class:list={[
+              'exp-card',
+              'tactile-card',
+              {
+                'exp-card--featured': idx === 0,
+                'exp-card--ochre': idx === 1,
+                'exp-card--slate': idx === 2,
+              },
+            ]}
+            data-reveal="card"
+          >
             {exp.image && (
-              <a class="exp-card__media" href={exp.liveUrl ?? STATIC_ROUTES.experiments[lang]} target={exp.liveUrl ? '_blank' : undefined} rel={exp.liveUrl ? 'noopener noreferrer' : undefined}>
+              <a
+                class="exp-card__media"
+                href={exp.liveUrl ?? STATIC_ROUTES.experiments[lang]}
+                target={exp.liveUrl ? '_blank' : undefined}
+                rel={exp.liveUrl ? 'noopener noreferrer' : undefined}
+              >
                 <img
                   src={exp.image.src}
                   alt={exp.image.alt[lang]}
@@ -326,53 +832,10 @@ const dossierItems = [
   </div>
 </section>
 
-<section class="section" aria-labelledby="craft-heading">
-  <div class="wrap craft-grid">
-    <div class="craft-grid__lead">
-      <h2 id="craft-heading">{copy.home.craftHeading}</h2>
-      <p class="lead">{copy.home.craftLead}</p>
-      <div class="btn-group">
-        <a class="btn btn--primary" href={STATIC_ROUTES.now[lang]}>
-          {copy.home.craftLinkNow}
-        </a>
-        <a class="btn btn--secondary" href={STATIC_ROUTES.uses[lang]}>
-          {copy.home.craftLinkUses}
-        </a>
-      </div>
-    </div>
-
-    <div class="prose">
-      {copy.home.craftParagraphs.map((paragraph) => <p>{paragraph}</p>)}
-      <p>
-        <a href={STATIC_ROUTES.about[lang]}>{copy.nav.about}</a>
-      </p>
-    </div>
-  </div>
-</section>
-
-<section class="section section--tinted" aria-labelledby="faq-heading">
-  <div class="wrap faq-layout">
-    <div class="faq-layout__lead">
-      <h2 id="faq-heading">{copy.home.faqHeading}</h2>
-      <p>{copy.home.faqIntro}</p>
-    </div>
-
-    <div class="faq-list">
-      {
-        copy.home.faqItems.map((item, idx) => (
-          <details class="faq-item" open={idx === 0}>
-            <summary class="faq-item__q">{item.question}</summary>
-            <p class="faq-item__a">{item.answer}</p>
-          </details>
-        ))
-      }
-    </div>
-  </div>
-</section>
-
+<!-- BAND 4B: Journal Editorial Rows -->
 <section class="section" aria-labelledby="journal-heading">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head" data-reveal="up">
       <div class="section-head__copy">
         <h2 id="journal-heading">{copy.home.journalHeading}</h2>
         <p>{copy.home.journalIntro}</p>
@@ -382,20 +845,29 @@ const dossierItems = [
       </a>
     </div>
 
-    <div class="journal-list">
+    <div class="journal-list" data-stagger-group>
       {
         JOURNAL_ARTICLES.map((article) => (
-          <article class="journal-row">
+          <article class="journal-row" data-reveal="up">
             <time class="journal-row__date" datetime={article.publishedIso}>
               {article.publishedDisplay[lang]}
             </time>
             <div class="journal-row__body">
               <h3>
                 <a class="journal-row__link" href={getJournalUrl(article.id, lang)}>
-                  {article.title[lang]}
+                  <span>{article.title[lang]}</span>
+                  <svg class="journal-row__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
                 </a>
               </h3>
               <p>{article.excerpt[lang]}</p>
+              <ul class="tag-list">
+                {article.tags[lang].map((tag) => (
+                  <li class="tag">{tag}</li>
+                ))}
+              </ul>
             </div>
           </article>
         ))
@@ -404,319 +876,1532 @@ const dossierItems = [
   </div>
 </section>
 
-<section class="section section--tinted" aria-labelledby="contact-heading">
-  <div class="wrap contact-band">
-    <div class="contact-band__copy">
-      <h2 id="contact-heading">{copy.home.contactHeading}</h2>
-      <p>{copy.home.contactIntro}</p>
+<!-- BAND 4C: Verified FAQ -->
+<section class="section" aria-labelledby="faq-heading">
+  <div class="wrap faq-layout">
+    <div class="faq-layout__lead" data-reveal="up">
+      <h2 id="faq-heading">{copy.home.faqHeading}</h2>
+      <p>{copy.home.faqIntro}</p>
     </div>
-    <div class="btn-group">
-      <a class="btn btn--primary" href={`mailto:${SITE.publicEmail}`}>
-        {SITE.publicEmail}
-      </a>
-      <a class="btn btn--secondary" href={STATIC_ROUTES.contact[lang]}>
-        {copy.home.contactCta}
-      </a>
-      <a
-        class="btn btn--secondary"
-        href={SITE.githubUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        GitHub ({SITE.githubHandle})
-      </a>
+
+    <div class="faq-list" data-stagger-group>
+      {
+        copy.home.faqItems.map((item, idx) => (
+          <details class="faq-item" open={idx === 0} data-reveal="up">
+            <summary class="faq-item__q">
+              <span>{item.question}</span>
+              <span class="faq-item__icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 5v14" />
+                  <path d="M5 12h14" />
+                </svg>
+              </span>
+            </summary>
+            <p class="faq-item__a">{item.answer}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<!-- BAND 4D: Rounded Contact Gallery Chamber -->
+<section class="contact-section" aria-labelledby="contact-heading">
+  <div class="wrap">
+    <div class="contact-chamber" data-reveal="card">
+      <div class="contact-chamber__copy">
+        <h2 id="contact-heading">{copy.home.contactHeading}</h2>
+        <p>{copy.home.contactIntro}</p>
+      </div>
+
+      <div class="btn-group">
+        <a class="btn btn--primary" href={`mailto:${SITE.publicEmail}`}>
+          {SITE.publicEmail}
+        </a>
+        <button
+          type="button"
+          class="btn btn--secondary"
+          data-copy-email={SITE.publicEmail}
+          data-default-label={copy.home.copyEmailLabel}
+          data-copied-label={copy.home.copiedLabel}
+        >
+          {copy.home.copyEmailLabel}
+        </button>
+        <a class="btn btn--secondary" href={STATIC_ROUTES.contact[lang]}>
+          {copy.home.contactCta}
+        </a>
+        <a
+          class="btn btn--secondary"
+          href={SITE.githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub ({SITE.githubHandle})
+        </a>
+      </div>
     </div>
   </div>
 </section>
 
 <script is:inline>
   (function () {
-    var root = document.querySelector('[data-dossier]');
-    if (!root) return;
-    var tabs = root.querySelectorAll('[data-dossier-tab]');
-    var panels = root.querySelectorAll('[data-dossier-panel]');
+    // 1. Tactile Fanned Studio Deck + Floating Morphing Dock
+    var deckRoot = document.querySelector('[data-deck-root]');
+    if (deckRoot) {
+      var fan = deckRoot.querySelector('[data-deck-fan]');
+      var slots = Array.prototype.slice.call(deckRoot.querySelectorAll('[data-deck-slot]'));
+      var cards = Array.prototype.slice.call(deckRoot.querySelectorAll('[data-deck-card]'));
+      var pips = Array.prototype.slice.call(deckRoot.querySelectorAll('[data-dock-pip]'));
+      var dockDot = deckRoot.querySelector('[data-dock-dot]');
+      var dockCount = deckRoot.querySelector('[data-dock-count]');
+      var dockTitle = deckRoot.querySelector('[data-dock-title]');
+      var dockSummary = deckRoot.querySelector('[data-dock-summary]');
+      var dockCta = deckRoot.querySelector('[data-dock-cta]');
 
-    tabs.forEach(function (tab) {
-      tab.addEventListener('click', function () {
-        var target = tab.getAttribute('data-dossier-tab');
-        tabs.forEach(function (t) {
-          var active = t.getAttribute('data-dossier-tab') === target;
-          t.setAttribute('aria-selected', String(active));
-          t.classList.toggle('stage__tab--active', active);
+      var activeIdx = 0;
+      var liftedIdx = -1;
+
+      function syncDock(index) {
+        var slot = slots[index];
+        if (!slot) return;
+        activeIdx = index;
+        var num = slot.getAttribute('data-card-index') || '01';
+        var title = slot.getAttribute('data-card-title') || '';
+        var summary = slot.getAttribute('data-card-summary') || '';
+        var href = slot.getAttribute('data-card-href') || '#';
+        var dot = slot.getAttribute('data-card-dot') || '#2563EB';
+
+        if (dockDot) dockDot.style.backgroundColor = dot;
+        if (dockCount) dockCount.textContent = num + ' / 04';
+        if (dockTitle) dockTitle.textContent = title;
+        if (dockSummary) dockSummary.textContent = summary;
+        if (dockCta) dockCta.setAttribute('href', href);
+
+        pips.forEach(function (pip, i) {
+          var isCur = i === index;
+          pip.classList.toggle('is-active', isCur);
+          pip.setAttribute('aria-pressed', String(isCur));
         });
-        panels.forEach(function (p) {
-          var show = p.getAttribute('data-dossier-panel') === target;
-          p.hidden = !show;
-          if (show) {
-            p.classList.remove('stage__panel--animate');
-            void p.offsetWidth;
-            p.classList.add('stage__panel--animate');
+      }
+
+      function applyFanState(liftIndex) {
+        liftedIdx = liftIndex;
+        var hasLift = liftIndex >= 0;
+        if (fan) fan.classList.toggle('has-active', hasLift);
+
+        slots.forEach(function (slot, i) {
+          var isActive = i === liftIndex;
+          slot.classList.toggle('is-active', isActive);
+          if (!hasLift) {
+            slot.removeAttribute('data-part');
+          } else if (isActive) {
+            slot.setAttribute('data-part', '0');
+          } else {
+            var diff = i - liftIndex;
+            var clamped = Math.max(-2, Math.min(2, diff));
+            slot.setAttribute('data-part', String(clamped));
+          }
+        });
+      }
+
+      slots.forEach(function (slot, idx) {
+        slot.addEventListener('pointerenter', function (e) {
+          if (e.pointerType === 'touch') return;
+          applyFanState(idx);
+          syncDock(idx);
+        });
+      });
+
+      if (fan) {
+        fan.addEventListener('pointerleave', function (e) {
+          if (e.pointerType === 'touch') return;
+          var activeEl = document.activeElement;
+          var focusIdx = cards.indexOf(activeEl);
+          if (focusIdx === -1) {
+            applyFanState(-1);
+          }
+        });
+
+        // Mobile scroll-snap sync
+        var snapTicking = false;
+        fan.addEventListener(
+          'scroll',
+          function () {
+            if (window.innerWidth >= 860 || snapTicking) return;
+            snapTicking = true;
+            window.requestAnimationFrame(function () {
+              snapTicking = false;
+              var fanRect = fan.getBoundingClientRect();
+              var centerX = fanRect.left + fanRect.width / 2;
+              var bestIdx = activeIdx;
+              var bestDist = Infinity;
+              slots.forEach(function (slot, i) {
+                var r = slot.getBoundingClientRect();
+                var slotCenter = r.left + r.width / 2;
+                var d = Math.abs(slotCenter - centerX);
+                if (d < bestDist) {
+                  bestDist = d;
+                  bestIdx = i;
+                }
+              });
+              if (bestIdx !== activeIdx) {
+                syncDock(bestIdx);
+              }
+            });
+          },
+          { passive: true }
+        );
+      }
+
+      cards.forEach(function (card, idx) {
+        card.addEventListener('focus', function () {
+          applyFanState(idx);
+          syncDock(idx);
+        });
+
+        card.addEventListener('blur', function () {
+          window.requestAnimationFrame(function () {
+            if (cards.indexOf(document.activeElement) === -1) {
+              applyFanState(-1);
+            }
+          });
+        });
+
+        card.addEventListener('keydown', function (e) {
+          var nextIdx = null;
+          if (e.key === 'ArrowRight') nextIdx = (idx + 1) % cards.length;
+          else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + cards.length) % cards.length;
+          else if (e.key === 'Home') nextIdx = 0;
+          else if (e.key === 'End') nextIdx = cards.length - 1;
+
+          if (nextIdx !== null) {
+            e.preventDefault();
+            cards[nextIdx].focus();
+          }
+        });
+
+        // On touch devices, first tap selects card in dock; second tap navigates
+        card.addEventListener('click', function (e) {
+          if (window.matchMedia && window.matchMedia('(hover: none)').matches) {
+            if (activeIdx !== idx) {
+              e.preventDefault();
+              syncDock(idx);
+              if (slots[idx] && slots[idx].scrollIntoView) {
+                slots[idx].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+              }
+            }
           }
         });
       });
-    });
+
+      pips.forEach(function (pip, idx) {
+        pip.addEventListener('click', function () {
+          syncDock(idx);
+          if (window.innerWidth >= 860) {
+            applyFanState(idx);
+          } else if (slots[idx] && slots[idx].scrollIntoView) {
+            slots[idx].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          }
+        });
+      });
+
+      syncDock(0);
+    }
+
+    // 2. Inset Obsidian Sticky Scroll-Driven "About Elijas" Cinema Band
+    var storyRoot = document.querySelector('[data-story-root]');
+    if (storyRoot) {
+      var track = storyRoot.querySelector('[data-story-track]');
+      var stage = storyRoot.querySelector('.story-stage');
+      var storyGrid = storyRoot.querySelector('.story-grid');
+      var steps = Array.prototype.slice.call(storyRoot.querySelectorAll('[data-story-step]'));
+      var jumps = Array.prototype.slice.call(storyRoot.querySelectorAll('[data-story-jump]'));
+      var railFill = storyRoot.querySelector('[data-story-rail-fill]');
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var currentStep = 0;
+      var stickyTop = 80;
+
+      function getScrollableDistance() {
+        if (!track) return 0;
+        var stageH = stage ? stage.offsetHeight : window.innerHeight;
+        return Math.max(0, track.offsetHeight - stageH);
+      }
+
+      function setStoryStep(index) {
+        currentStep = index;
+        steps.forEach(function (step, i) {
+          var isCur = i === index;
+          step.classList.toggle('is-active', isCur);
+          if (window.innerWidth >= 960 && !reduced) {
+            step.setAttribute('aria-hidden', String(!isCur));
+          } else {
+            step.removeAttribute('aria-hidden');
+          }
+        });
+        jumps.forEach(function (btn, i) {
+          var isCur = i === index;
+          btn.classList.toggle('is-active', isCur);
+          btn.setAttribute('aria-selected', String(isCur));
+        });
+      }
+
+      function updateStoryOnScroll() {
+        if (!track || reduced || window.innerWidth < 960) {
+          if (railFill) railFill.style.transform = 'scaleY(1)';
+          return;
+        }
+        var rect = track.getBoundingClientRect();
+        var isOffscreen = rect.bottom < 0 || rect.top > window.innerHeight;
+        if (storyGrid) {
+          storyGrid.classList.toggle('is-offscreen', isOffscreen);
+        }
+        var scrollable = getScrollableDistance();
+        if (scrollable <= 1) return;
+        var raw = (stickyTop - rect.top) / scrollable;
+        var progress = Math.max(0, Math.min(1, raw));
+        if (railFill) {
+          railFill.style.transform = 'scaleY(' + Math.max(0.12, progress).toFixed(4) + ')';
+        }
+        var nextIdx = Math.min(steps.length - 1, Math.floor(progress * steps.length));
+        if (nextIdx !== currentStep) {
+          setStoryStep(nextIdx);
+        }
+      }
+
+      var storyTicking = false;
+      function onStoryScroll() {
+        if (!storyTicking) {
+          storyTicking = true;
+          window.requestAnimationFrame(function () {
+            storyTicking = false;
+            updateStoryOnScroll();
+          });
+        }
+      }
+
+      window.addEventListener('scroll', onStoryScroll, { passive: true });
+      window.addEventListener('resize', onStoryScroll, { passive: true });
+      updateStoryOnScroll();
+
+      jumps.forEach(function (btn, idx) {
+        btn.addEventListener('click', function () {
+          setStoryStep(idx);
+          if (track && !reduced && window.innerWidth >= 960) {
+            var trackTop = track.getBoundingClientRect().top + window.scrollY;
+            var scrollable = getScrollableDistance();
+            var targetY = Math.max(0, trackTop - stickyTop + scrollable * ((idx + 0.15) / steps.length));
+            window.scrollTo({ top: targetY, behavior: 'smooth' });
+          } else if (steps[idx] && steps[idx].scrollIntoView) {
+            steps[idx].scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+          }
+        });
+      });
+    }
   })();
 </script>
 
 <style>
-  .hero {
+  /* =====================================================================
+     BAND 1 — CENTERED GALLERY HERO + 4 FANNED STUDIO CARDS + FLOATING DOCK
+     ===================================================================== */
+  .hero-gallery {
     position: relative;
-    padding-block: clamp(2.25rem, 5vw, 4.25rem) clamp(3.25rem, 6vw, 5.25rem);
+    padding-block: clamp(1.4rem, 2.8vw, 2.25rem) clamp(2.25rem, 4vw, 3.5rem);
     background-image:
       linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
       linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-    background-size: 72px 72px;
+    background-size: 64px 64px;
     background-position: top center;
   }
 
-  .hero::before {
+  .hero-gallery::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, transparent 0%, var(--bg) 88%);
+    background: linear-gradient(180deg, transparent 0%, var(--bg) 82%);
     pointer-events: none;
   }
 
-  .hero > .wrap {
+  .hero-gallery > .wrap {
     position: relative;
     z-index: 1;
   }
 
-  .hero__grid {
+  .hero-head {
+    max-width: 780px;
+    margin-inline: auto;
+    text-align: center;
     display: grid;
-    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
-    gap: clamp(2rem, 4.5vw, 4rem);
-    align-items: center;
+    justify-items: center;
+    gap: 0.85rem;
   }
 
-  .hero__copy {
+  .hero-head__title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: var(--text-hero);
+    line-height: 0.99;
+    letter-spacing: -0.04em;
+    color: var(--ink);
     display: grid;
-    gap: 1.3rem;
+    gap: 0.16em;
+  }
+
+  .hero-head__dot {
+    color: var(--accent);
+  }
+
+  .hero-head__sub {
+    color: var(--ink-secondary);
+    font-weight: 700;
+    font-size: clamp(1.55rem, 1.1rem + 1.8vw, 2.75rem);
+    letter-spacing: -0.032em;
+  }
+
+  .hero-head__intro {
+    max-width: 62ch;
+    font-size: clamp(1rem, 0.94rem + 0.32vw, 1.125rem);
+    line-height: 1.54;
+    color: var(--ink-secondary);
+  }
+
+  .profile-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.35rem;
+  }
+
+  .profile-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 38px;
+    padding: 0.36rem 0.9rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: var(--shadow-subtle);
+  }
+
+  .profile-pill:hover {
+    background-color: var(--surface-subtle);
+    border-color: var(--border-strong);
+    color: var(--ink);
+  }
+
+  .profile-pill--email {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    color: var(--ink-secondary);
+  }
+
+  .profile-pill--email.is-copied {
+    background-color: var(--status-active-bg);
+    border-color: var(--status-active-ink);
+    color: var(--status-active-ink);
+  }
+
+  /* 4 Fanned Studio Cards ("Selection UI UP Animation") */
+  .deck-shell {
+    margin-top: clamp(1.1rem, 2vw, 1.75rem);
+    display: grid;
+    justify-items: center;
+    gap: 1.25rem;
+  }
+
+  .deck-fan {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding-top: 44px;
+    padding-bottom: 18px;
+    min-height: 364px;
+  }
+
+  /* Stationary hit target prevents bottom-edge hover jitter */
+  .deck-slot {
+    position: relative;
+    width: 274px;
+    flex: 0 0 auto;
+    margin-left: -42px;
+    padding-bottom: 44px;
+    margin-bottom: -44px;
+    z-index: 2;
+  }
+
+  .deck-slot--0 {
+    margin-left: 0;
+    --rest-rot: -7deg;
+    --rest-y: 20px;
+    z-index: 2;
+  }
+
+  .deck-slot--1 {
+    --rest-rot: -2.4deg;
+    --rest-y: 4px;
+    z-index: 3;
+  }
+
+  .deck-slot--2 {
+    --rest-rot: 2.4deg;
+    --rest-y: 4px;
+    z-index: 4;
+  }
+
+  .deck-slot--3 {
+    --rest-rot: 7deg;
+    --rest-y: 20px;
+    z-index: 5;
+  }
+
+  .deck-slot.is-active {
+    z-index: 25;
+  }
+
+  /* Neighbor parting physics — outer cards fan further out than inner neighbors */
+  .deck-slot[data-part='-1'] {
+    --shift-x: -38px;
+    --extra-rot: -2.2deg;
+  }
+
+  .deck-slot[data-part='-2'] {
+    --shift-x: -56px;
+    --extra-rot: -3.2deg;
+  }
+
+  .deck-slot[data-part='1'] {
+    --shift-x: 38px;
+    --extra-rot: 2.2deg;
+  }
+
+  .deck-slot[data-part='2'] {
+    --shift-x: 56px;
+    --extra-rot: 3.2deg;
+  }
+
+  .deck-card {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: 0.62rem;
+    padding: 1.05rem;
+    min-height: 294px;
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    transform-origin: center bottom;
+    transform: translate3d(var(--shift-x, 0px), var(--rest-y, 0px), 0)
+      rotate(calc(var(--rest-rot, 0deg) + var(--extra-rot, 0deg)));
+    transition:
+      transform var(--dur-base) var(--ease-part),
+      opacity var(--dur-base) var(--ease-ui),
+      box-shadow var(--dur-base) var(--ease-ui);
+  }
+
+  /* Subtle tactile studio dot-matrix texture */
+  .deck-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(currentColor 1px, transparent 1px);
+    background-size: 16px 16px;
+    opacity: 0.08;
+    pointer-events: none;
+  }
+
+  .deck-card > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .deck-fan.has-active .deck-slot:not(.is-active) .deck-card {
+    opacity: 0.84;
+  }
+
+  .deck-slot.is-active .deck-card {
+    transform: translate3d(0, -44px, 0) rotate(0deg) scale(1.06);
+    box-shadow: var(--shadow-lift);
+    opacity: 1;
+    transition:
+      transform var(--dur-deck-up) var(--ease-paper-up),
+      opacity var(--dur-fast) var(--ease-ui),
+      box-shadow var(--dur-deck-up) var(--ease-ui);
+  }
+
+  /* 4 Studio Card Solids (WCAG verified) */
+  .deck-card--cobalt {
+    background-color: var(--card-cobalt-bg);
+    color: var(--card-cobalt-ink);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+  }
+
+  .deck-card--cobalt .deck-card__title {
+    color: var(--card-cobalt-ink);
+  }
+
+  .deck-card--cobalt .deck-card__meta,
+  .deck-card--cobalt .deck-card__num {
+    color: var(--card-cobalt-sub);
+  }
+
+  .deck-card--coral {
+    background-color: var(--card-coral-bg);
+    color: var(--card-coral-ink);
+    border: 1px solid rgba(17, 19, 24, 0.16);
+  }
+
+  .deck-card--coral .deck-card__title {
+    color: var(--card-coral-ink);
+  }
+
+  .deck-card--coral .deck-card__meta,
+  .deck-card--coral .deck-card__num {
+    color: var(--card-coral-sub);
+  }
+
+  .deck-card--obsidian {
+    background-color: var(--card-obsidian-bg);
+    color: var(--card-obsidian-ink);
+    border: 1px solid var(--chamber-border);
+  }
+
+  .deck-card--obsidian .deck-card__title {
+    color: var(--card-obsidian-ink);
+  }
+
+  .deck-card--obsidian .deck-card__meta,
+  .deck-card--obsidian .deck-card__num {
+    color: var(--card-obsidian-sub);
+  }
+
+  .deck-card--ochre {
+    background-color: var(--card-ochre-bg);
+    color: var(--card-ochre-ink);
+    border: 1px solid rgba(17, 19, 24, 0.18);
+  }
+
+  .deck-card--ochre .deck-card__title {
+    color: var(--card-ochre-ink);
+  }
+
+  .deck-card--ochre .deck-card__meta,
+  .deck-card--ochre .deck-card__num {
+    color: var(--card-ochre-sub);
+  }
+
+  .deck-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .deck-card__num {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  .deck-card__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-pill);
+    background-color: rgba(17, 19, 24, 0.14);
+    transition: transform var(--dur-fast) var(--ease-ui);
+  }
+
+  .deck-card--obsidian .deck-card__arrow {
+    background-color: rgba(248, 250, 252, 0.12);
+  }
+
+  .deck-slot.is-active .deck-card__arrow {
+    transform: translate3d(2px, -2px, 0);
+  }
+
+  .deck-card__title {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+
+  .deck-card__media {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(17, 19, 24, 0.18);
+    background-color: #0E1117;
+    aspect-ratio: 16 / 10;
+  }
+
+  .deck-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  /* 2D PSX CRT telemetry plate for Oversight */
+  .psx-crt {
+    height: 100%;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 0.55rem 0.65rem;
+    background-color: #0B0E14;
+    background-image: repeating-linear-gradient(
+      0deg,
+      rgba(234, 179, 8, 0.05) 0px,
+      rgba(234, 179, 8, 0.05) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+    color: #FDE68A;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+  }
+
+  .psx-crt__top,
+  .psx-crt__foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    opacity: 0.88;
+  }
+
+  .psx-crt__svg {
+    width: 100%;
+    height: 100%;
+    max-height: 92px;
+  }
+
+  .deck-card__meta {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 500;
+  }
+
+  /* Floating Dark Morphing Dock */
+  .deck-dock {
+    width: min(760px, 100%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.25rem;
+    padding: 0.68rem 0.75rem 0.68rem 1.2rem;
+    border-radius: var(--radius-pill);
+    background-color: #111318;
+    color: #F8FAFC;
+    border: 1px solid #242C3D;
+    box-shadow: var(--shadow-dock);
+  }
+
+  .deck-dock__info {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .deck-dock__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: var(--radius-pill);
+    flex-shrink: 0;
+    transition: background-color var(--dur-dock) var(--ease-ui);
+  }
+
+  .deck-dock__count {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #94A3B8;
+    flex-shrink: 0;
+  }
+
+  .deck-dock__text {
+    display: grid;
+    gap: 0.08rem;
+    min-width: 0;
+  }
+
+  .deck-dock__title {
+    font-family: var(--font-display);
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: #F8FAFC;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .deck-dock__summary {
+    font-size: 0.8rem;
+    color: #CBD5E1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .deck-dock__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .deck-dock__dots {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .dock-pip {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: none;
+    border-radius: var(--radius-pill);
+    background-color: #36435A;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease-ui),
+      transform var(--dur-fast) var(--ease-ui);
+  }
+
+  .dock-pip:hover {
+    background-color: #94A3B8;
+  }
+
+  .dock-pip.is-active {
+    background-color: #F8FAFC;
+    transform: scale(1.28);
+  }
+
+  .deck-dock__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    min-height: 40px;
+    padding: 0.48rem 1.05rem;
+    border-radius: var(--radius-pill);
+    background-color: #FFFFFF;
+    color: #111318;
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .deck-dock__cta:hover {
+    background-color: #EFF5FF;
+    color: #1D4ED8;
+  }
+
+  /* Responsive mobile deck: clean horizontal scroll-snap */
+  @media (max-width: 1020px) {
+    .deck-slot {
+      width: 244px;
+      margin-left: -34px;
+    }
+  }
+
+  @media (max-width: 859px) {
+    .deck-fan {
+      justify-content: flex-start;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 1rem;
+      padding: 1rem 0.25rem 1.25rem;
+      min-height: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .deck-slot {
+      width: min(290px, 82vw);
+      margin-left: 0;
+      padding-bottom: 0;
+      margin-bottom: 0;
+      scroll-snap-align: center;
+    }
+
+    .deck-card,
+    .deck-slot.is-active .deck-card {
+      transform: none;
+      opacity: 1;
+    }
+
+    .deck-dock {
+      flex-direction: column;
+      align-items: stretch;
+      border-radius: var(--radius-lg);
+      padding: 1rem 1.1rem;
+    }
+
+    .deck-dock__summary {
+      white-space: normal;
+    }
+
+    .deck-dock__actions {
+      justify-content: space-between;
+      padding-top: 0.5rem;
+      border-top: 1px solid #242C3D;
+    }
+  }
+
+  /* =====================================================================
+     BAND 2 — INSET OBSIDIAN STICKY SCROLL-DRIVEN "ABOUT ELIJAS" CINEMA BAND
+     ===================================================================== */
+  .story-band {
+    padding-block: clamp(1rem, 2.5vw, 2rem) clamp(3.5rem, 6vw, 5.5rem);
+  }
+
+  .story-chamber {
+    position: relative;
+  }
+
+  .story-track {
+    position: relative;
+  }
+
+  .story-stage {
+    background-color: var(--chamber-bg);
+    color: var(--chamber-ink);
+    border: 1px solid var(--chamber-border);
+    border-radius: var(--radius-chamber);
+    box-shadow: var(--shadow-card);
+    overflow: clip;
+    padding: clamp(1.15rem, 1.9vw, 1.65rem) clamp(1.5rem, 3vw, 2.5rem);
+    display: grid;
+    gap: clamp(0.85rem, 1.4vw, 1.15rem);
+  }
+
+  .story-stage__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    padding-bottom: 0.95rem;
+    border-bottom: 1px solid var(--chamber-border);
+  }
+
+  .story-stage__titles {
+    display: grid;
+    gap: 0.45rem;
+    max-width: 52ch;
+  }
+
+  .story-stage__heading {
+    color: var(--chamber-ink);
+    font-size: clamp(1.55rem, 1.2rem + 1.25vw, 2.25rem);
+  }
+
+  .story-stage__sub {
+    color: var(--chamber-ink-muted);
+    font-size: var(--text-sm);
+  }
+
+  .story-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .story-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 36px;
+    padding: 0.32rem 0.85rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--chamber-border);
+    background-color: var(--chamber-surface);
+    color: var(--chamber-ink-secondary);
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease-ui),
+      border-color var(--dur-fast) var(--ease-ui),
+      color var(--dur-fast) var(--ease-ui);
+  }
+
+  .story-pill:hover {
+    background-color: var(--chamber-surface-2);
+    color: var(--chamber-ink);
+  }
+
+  .story-pill.is-active {
+    background-color: var(--chamber-accent);
+    border-color: var(--chamber-accent);
+    color: #080D14;
+  }
+
+  .story-pill__num {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    opacity: 0.82;
+  }
+
+  .story-body {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .story-rail {
+    display: none;
+  }
+
+  .story-grid {
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  .story-step {
+    display: grid;
+    gap: 1.25rem;
+    padding: 1.25rem;
+    border-radius: var(--radius-lg);
+    background-color: var(--chamber-surface);
+    border: 1px solid var(--chamber-border);
+  }
+
+  .story-step__copy {
+    display: grid;
+    gap: 0.9rem;
     align-content: start;
   }
 
-  .hero__identity {
-    display: grid;
-    gap: 0.7rem;
-  }
-
-  .hero__title {
-    font-size: var(--text-hero);
-    line-height: 1.02;
-    letter-spacing: -0.035em;
-  }
-
-  .hero__subline {
-    font-family: var(--font-display);
-    font-size: clamp(1.2rem, 1rem + 0.7vw, 1.55rem);
-    font-weight: 500;
-    line-height: 1.3;
-    color: var(--ink);
-    max-width: 34ch;
-  }
-
-  .hero__intro {
-    font-size: var(--text-base);
-    line-height: 1.65;
-    max-width: 54ch;
-  }
-
-  .email-copy-btn {
+  .story-step__index {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
     font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    color: var(--ink-muted);
-  }
-
-  .hero-facts {
-    margin: 0.5rem 0 0;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--border);
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem 1.25rem;
-  }
-
-  .hero-facts__item dt {
-    font-size: var(--text-xs);
-    color: var(--ink-muted);
-    margin-bottom: 0.2rem;
-  }
-
-  .hero-facts__item dd {
-    margin: 0;
-    font-size: var(--text-sm);
+    font-size: 0.8rem;
     font-weight: 600;
-    color: var(--ink);
+    color: var(--chamber-accent);
   }
 
-  .hero__stage {
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    background-color: var(--surface);
-    box-shadow: var(--shadow-frame);
-    overflow: hidden;
+  .story-step__sep {
+    color: var(--chamber-ink-muted);
   }
 
-  .stage__bar {
-    display: grid;
-    gap: 0.65rem;
-    padding: 0.9rem 1rem;
-    border-bottom: 1px solid var(--border);
-    background-color: var(--surface-subtle);
+  .story-step__title {
+    font-size: clamp(1.45rem, 1.15rem + 1vw, 2.05rem);
+    color: var(--chamber-ink);
+    line-height: 1.12;
   }
 
-  .stage__label {
-    font-family: var(--font-display);
-    font-size: var(--text-xs);
-    font-weight: 600;
-    color: var(--ink-muted);
+  .story-step__text {
+    font-size: var(--text-base);
+    line-height: 1.66;
+    color: var(--chamber-ink-secondary);
+    max-width: 48ch;
   }
 
-  .stage__tabs {
+  .story-step__chips {
+    list-style: none;
+    margin: 0.25rem 0 0;
+    padding: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem;
+    gap: 0.45rem;
   }
 
-  .stage__tab {
-    min-height: 36px;
-    padding: 0.25rem 0.58rem;
-    border: 1px solid transparent;
-    border-radius: var(--radius-sm);
-    background-color: transparent;
-    color: var(--ink-secondary);
-    font-family: var(--font-body);
-    font-size: var(--text-xs);
-    font-weight: 500;
-    cursor: pointer;
-    transition:
-      background-color var(--duration-fast) var(--ease-out),
-      color var(--duration-fast) var(--ease-out),
-      border-color var(--duration-fast) var(--ease-out),
-      transform var(--duration-fast) var(--ease-out);
+  .story-chip {
+    padding: 0.28rem 0.72rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--chamber-surface-2);
+    border: 1px solid var(--chamber-border);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--chamber-ink-secondary);
   }
 
-  .stage__tab:active {
-    transform: scale(0.98);
+  /* Custom 2D Visual Plates */
+  .plate-card {
+    background-color: #0B0E14;
+    border: 1px solid var(--chamber-border);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    display: grid;
+    gap: 1rem;
   }
 
-  .stage__tab:hover {
-    background-color: var(--surface);
-    color: var(--ink);
+  .plate-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--chamber-border);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
   }
 
-  .stage__tab--active {
-    background-color: var(--surface);
-    border-color: var(--border-strong);
-    color: var(--ink);
+  .plate-tag {
+    color: var(--chamber-ink);
     font-weight: 600;
   }
 
-  .stage__viewport {
-    padding: 1rem;
+  .plate-coords {
+    color: var(--chamber-ink-muted);
   }
 
-  .stage__panel--animate {
-    animation: panelFade 220ms var(--ease-out);
+  /* Plate 1: Identity Ledger */
+  .ledger-list {
+    margin: 0;
+    display: grid;
+    gap: 0.62rem;
   }
 
-  .stage__frame {
-    display: block;
+  .ledger-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px dashed rgba(148, 163, 184, 0.22);
+  }
+
+  .ledger-row:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .ledger-row dt {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--chamber-ink-muted);
+  }
+
+  .ledger-row dd {
+    margin: 0;
+    font-weight: 600;
+    font-size: var(--text-sm);
+    color: var(--chamber-ink);
+    text-align: right;
+  }
+
+  .plate-ledger__foot {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.65rem 0.85rem;
     border-radius: var(--radius-sm);
-    overflow: hidden;
-    border: 1px solid var(--border);
+    background-color: var(--chamber-surface);
+    font-size: 0.78rem;
+    color: var(--chamber-ink-secondary);
   }
 
-  .stage__frame img {
+  .ledger-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-pill);
+    background-color: #34D399;
+    flex-shrink: 0;
+  }
+
+  /* Plate 2: AI Workflow Split */
+  .workflow-split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .workflow-col {
+    padding: 0.85rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--chamber-surface);
+    border: 1px solid var(--chamber-border);
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+  }
+
+  .workflow-col--human {
+    border-color: #2563EB;
+  }
+
+  .workflow-col__title {
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--chamber-ink);
+  }
+
+  .workflow-col ul {
+    margin: 0;
+    padding-left: 1.05rem;
+    display: grid;
+    gap: 0.3rem;
+    font-size: 0.76rem;
+    color: var(--chamber-ink-secondary);
+  }
+
+  .workflow-strip {
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .workflow-strip img {
+    width: 100%;
+    aspect-ratio: 16 / 6;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 10px;
+    border: 1px solid var(--chamber-border);
+  }
+
+  .workflow-strip__cap {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--chamber-ink-muted);
+  }
+
+  /* Plate 3: Multi-Stack Ship Log */
+  .stack-bento {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .stack-tile {
+    display: grid;
+    gap: 0.5rem;
+    padding: 0.65rem;
+    border-radius: 12px;
+    background-color: var(--chamber-surface);
+    border: 1px solid var(--chamber-border);
+    text-decoration: none;
+    transition: border-color var(--dur-fast) var(--ease-ui);
+  }
+
+  .stack-tile:hover {
+    border-color: var(--chamber-accent);
+  }
+
+  .stack-tile img {
     width: 100%;
     aspect-ratio: 16 / 10;
     object-fit: cover;
     object-position: top;
-    transition: transform var(--duration-base) var(--ease-out);
+    border-radius: 8px;
   }
 
-  .stage__frame:hover img {
-    transform: scale(1.02);
+  .stack-tile__meta {
+    display: grid;
+    gap: 0.1rem;
   }
 
-  .stage__meta {
+  .stack-tile strong {
+    font-family: var(--font-display);
+    font-size: 0.86rem;
+    color: var(--chamber-ink);
+  }
+
+  .stack-tile span {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--chamber-ink-muted);
+  }
+
+  .stack-tile--psx {
+    grid-column: 1 / -1;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
-    padding-top: 0.85rem;
+    gap: 0.5rem 0.9rem;
+    padding: 0.8rem 0.95rem;
+    background-color: #1A1609;
+    border-color: #4A3D12;
+  }
+
+  .stack-psx-pill {
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--card-ochre-bg);
+    color: var(--card-ochre-ink);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+
+  /* Plate 4: Human Signals */
+  .human-box {
+    display: grid;
+    gap: 0.85rem;
+    padding: 1rem;
+    border-radius: 12px;
+    background-color: var(--chamber-surface);
+    border: 1px solid var(--chamber-border);
+    justify-items: start;
+  }
+
+  .human-box__title {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--chamber-ink);
+  }
+
+  .human-box__body {
     font-size: var(--text-sm);
-    color: var(--ink-muted);
+    color: var(--chamber-ink-secondary);
   }
 
-  .project-list {
-    display: grid;
-    gap: clamp(2.5rem, 5vw, 4.25rem);
+  .human-box__steam {
+    min-height: 40px;
+    padding: 0.5rem 1.05rem;
   }
 
-  .project-row {
+  .human-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .human-link-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.34rem 0.82rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--chamber-surface);
+    border: 1px solid var(--chamber-border);
+    color: var(--chamber-ink-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      border-color var(--dur-fast) var(--ease-ui),
+      color var(--dur-fast) var(--ease-ui);
+  }
+
+  .human-link-chip:hover {
+    border-color: var(--chamber-accent);
+    color: var(--chamber-ink);
+  }
+
+  .story-stage__foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--chamber-border);
+  }
+
+  /* Desktop sticky cinema mode (>= 960px & motion enabled) */
+  @media (min-width: 960px) and (prefers-reduced-motion: no-preference) {
+    .story-track {
+      min-height: 205vh;
+    }
+
+    .story-stage {
+      position: sticky;
+      top: 78px;
+      min-height: min(560px, calc(100vh - 102px));
+      grid-template-rows: auto 1fr auto;
+    }
+
+    .story-body {
+      grid-template-columns: 10px minmax(0, 1fr);
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .story-rail {
+      display: flex;
+      height: 100%;
+      max-height: 360px;
+      align-items: stretch;
+      justify-content: center;
+    }
+
+    .story-rail__track {
+      width: 3px;
+      border-radius: var(--radius-pill);
+      background-color: var(--chamber-border);
+      overflow: hidden;
+    }
+
+    .story-rail__fill {
+      width: 100%;
+      height: 100%;
+      background-color: var(--chamber-accent);
+      transform-origin: top center;
+      transform: scaleY(0.12);
+      transition: transform 80ms linear;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: center;
+    }
+
+    .story-step {
+      grid-column: 1;
+      grid-row: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+      gap: clamp(1.75rem, 3.5vw, 3.25rem);
+      align-items: center;
+      padding: 0;
+      border: none;
+      background: transparent;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate3d(0, -10px, 0);
+      transition:
+        opacity 110ms var(--ease-exit),
+        transform 110ms var(--ease-exit),
+        visibility 0ms linear 110ms;
+    }
+
+    .story-step.is-active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      z-index: 2;
+      transform: translate3d(0, 0, 0);
+      transition:
+        opacity 260ms var(--ease-enter) 95ms,
+        transform 300ms var(--ease-enter) 95ms,
+        visibility 0ms linear 0ms;
+    }
+
+    .story-grid.is-offscreen .story-step {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .story-stage {
+      border-radius: var(--radius-lg);
+    }
+
+    .workflow-split,
+    .stack-bento {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* =====================================================================
+     BAND 3 — COLOR-TINTED SELECTED BUILDS SPREADS
+     ===================================================================== */
+  .builds-section {
+    padding-top: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .build-list {
     display: grid;
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: clamp(1.75rem, 3.5vw, 2.5rem);
+  }
+
+  .build-spread {
+    display: grid;
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
     gap: clamp(1.5rem, 4vw, 3.25rem);
     align-items: center;
-    padding-top: clamp(2rem, 4vw, 3.25rem);
-    border-top: 1px solid var(--border);
+    padding: clamp(1.5rem, 3.5vw, 2.75rem);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
   }
 
-  .project-row:first-child {
-    padding-top: 0;
-    border-top: none;
+  .build-spread--cobalt {
+    background-color: var(--tint-cobalt-bg);
+    border: 1px solid var(--tint-cobalt-border);
   }
 
-  .project-row--reversed .project-row__media {
+  .build-spread--coral {
+    background-color: var(--tint-coral-bg);
+    border: 1px solid var(--tint-coral-border);
+  }
+
+  .build-spread--reversed .build-spread__media {
     order: 2;
   }
 
-  .project-row__media img {
+  .build-spread__media {
+    display: block;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+    box-shadow: var(--shadow-frame);
+  }
+
+  .build-spread__media img {
+    width: 100%;
     aspect-ratio: 16 / 10;
     object-fit: cover;
     object-position: top;
-    transition: transform var(--duration-base) var(--ease-out);
+    transition: transform var(--dur-media) var(--ease-enter);
   }
 
-  .project-row__media:hover img {
-    transform: scale(1.02);
+  .build-spread:hover .build-spread__media img {
+    transform: scale(1.025);
   }
 
-  .project-row__body {
+  .build-spread__body {
     display: grid;
     gap: 0.95rem;
     align-content: start;
   }
 
-  .project-row__top {
+  .build-spread__top {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
   }
 
-  .project-row__year {
+  .build-spread__year {
     font-family: var(--font-mono);
     font-size: var(--text-xs);
     color: var(--ink-muted);
   }
 
-  .project-row__title-link {
+  .build-spread__title a {
     color: var(--ink);
     text-decoration: none;
   }
 
-  .project-row__title-link:hover {
+  .build-spread__title a:hover {
     color: var(--accent);
     text-decoration: underline;
   }
 
-  .project-row__subtitle {
-    font-weight: 500;
+  .build-spread__subtitle {
+    font-weight: 600;
     color: var(--ink);
   }
 
+  .build-spread--cobalt .build-spread__summary {
+    color: var(--tint-cobalt-ink);
+  }
+
+  .build-spread--coral .build-spread__summary {
+    color: var(--tint-coral-ink);
+  }
+
+  /* =====================================================================
+     BAND 4 — EXPERIMENTS + JOURNAL + FAQ + ROUNDED CONTACT CHAMBER
+     ===================================================================== */
   .exp-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -727,30 +2412,34 @@ const dossierItems = [
     display: grid;
     background-color: var(--surface);
     border: 1px solid var(--border);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-lg);
     overflow: hidden;
-    transition:
-      transform var(--duration-base) var(--ease-out),
-      border-color var(--duration-fast) var(--ease-out);
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .exp-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--border-strong);
-    }
+    box-shadow: var(--shadow-card);
   }
 
   .exp-card--featured {
     grid-column: 1 / -1;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
     align-items: center;
+    background-color: var(--tint-slate-bg);
+    border-color: var(--tint-slate-border);
+  }
+
+  .exp-card--ochre {
+    background-color: var(--tint-ochre-bg);
+    border-color: var(--tint-ochre-border);
+  }
+
+  .exp-card--slate {
+    background-color: var(--surface);
+    border-color: var(--border);
   }
 
   .exp-card__media {
     display: block;
     height: 100%;
     border-right: 1px solid var(--border);
+    overflow: hidden;
   }
 
   .exp-card__media img {
@@ -759,10 +2448,15 @@ const dossierItems = [
     aspect-ratio: 16 / 10;
     object-fit: cover;
     object-position: top;
+    transition: transform var(--dur-media) var(--ease-enter);
+  }
+
+  .exp-card:hover .exp-card__media img {
+    transform: scale(1.025);
   }
 
   .exp-card__body {
-    padding: 1.65rem;
+    padding: clamp(1.35rem, 2.8vw, 2rem);
     display: grid;
     gap: 0.85rem;
     align-content: start;
@@ -791,85 +2485,16 @@ const dossierItems = [
     flex-wrap: wrap;
     gap: 0.75rem 1.25rem;
     font-size: var(--text-sm);
-    font-weight: 500;
-    padding-top: 0.25rem;
+    font-weight: 600;
+    padding-top: 0.2rem;
   }
 
   .exp-card__private {
     color: var(--ink-muted);
-    font-weight: 400;
+    font-weight: 500;
   }
 
-  .craft-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-    gap: 2rem 4rem;
-    align-items: start;
-  }
-
-  .craft-grid__lead {
-    display: grid;
-    gap: 1.15rem;
-    justify-items: start;
-  }
-
-  .faq-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
-    gap: 2rem 3.5rem;
-    align-items: start;
-  }
-
-  .faq-layout__lead {
-    display: grid;
-    gap: 0.75rem;
-  }
-
-  .faq-list {
-    display: grid;
-    border-top: 1px solid var(--border);
-  }
-
-  .faq-item {
-    border-bottom: 1px solid var(--border);
-    padding-block: 1.15rem;
-  }
-
-  .faq-item__q {
-    font-family: var(--font-display);
-    font-size: var(--text-lg);
-    font-weight: 600;
-    color: var(--ink);
-    cursor: pointer;
-    list-style: none;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-  }
-
-  .faq-item__q::-webkit-details-marker {
-    display: none;
-  }
-
-  .faq-item__q::after {
-    content: '+';
-    font-family: var(--font-mono);
-    font-size: 1.25rem;
-    color: var(--accent);
-    flex-shrink: 0;
-  }
-
-  .faq-item[open] .faq-item__q::after {
-    content: '−';
-  }
-
-  .faq-item__a {
-    margin-top: 0.75rem;
-    max-width: 62ch;
-    color: var(--ink-secondary);
-  }
-
+  /* Journal editorial rows */
   .journal-list {
     display: grid;
     border-top: 1px solid var(--border);
@@ -877,57 +2502,159 @@ const dossierItems = [
 
   .journal-row {
     display: grid;
-    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
-    gap: 1rem 2.5rem;
+    grid-template-columns: minmax(140px, 210px) minmax(0, 1fr);
+    gap: 1rem 2rem;
     padding-block: 1.75rem;
     border-bottom: 1px solid var(--border);
-    align-items: baseline;
   }
 
   .journal-row__date {
-    font-size: var(--text-sm);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
     color: var(--ink-muted);
+    padding-top: 0.3rem;
   }
 
   .journal-row__body {
     display: grid;
-    gap: 0.5rem;
+    gap: 0.65rem;
   }
 
   .journal-row__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
     color: var(--ink);
     text-decoration: none;
   }
 
   .journal-row__link:hover {
     color: var(--accent);
-    text-decoration: underline;
   }
 
-  .contact-band {
+  .journal-row__arrow {
+    flex-shrink: 0;
+    color: var(--ink-muted);
+    transition:
+      transform var(--dur-fast) var(--ease-ui),
+      color var(--dur-fast) var(--ease-ui);
+  }
+
+  .journal-row__link:hover .journal-row__arrow {
+    transform: translate3d(4px, 0, 0);
+    color: var(--accent);
+  }
+
+  /* FAQ */
+  .faq-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: start;
+  }
+
+  .faq-layout__lead {
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .faq-list {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .faq-item {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.15rem 1.3rem;
+    box-shadow: var(--shadow-subtle);
+    transition: border-color var(--dur-fast) var(--ease-ui);
+  }
+
+  .faq-item:hover {
+    border-color: var(--border-strong);
+  }
+
+  .faq-item__q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq-item__q::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-item__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-pill);
+    background-color: var(--surface-subtle);
+    color: var(--ink-secondary);
+    flex-shrink: 0;
+    transition: transform var(--dur-fast) var(--ease-ui);
+  }
+
+  .faq-item[open] .faq-item__icon {
+    transform: rotate(45deg);
+    background-color: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .faq-item__a {
+    margin-top: 0.8rem;
+    font-size: var(--text-sm);
+    line-height: 1.68;
+  }
+
+  /* Rounded Contact Gallery Chamber */
+  .contact-section {
+    padding-block: clamp(1rem, 3vw, 2.25rem) clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .contact-chamber {
+    background-color: var(--tint-cobalt-bg);
+    border: 1px solid var(--tint-cobalt-border);
+    border-radius: var(--radius-chamber);
+    padding: clamp(2rem, 4.5vw, 3.5rem);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 1.5rem 2.5rem;
+    gap: 1.75rem 2.5rem;
+    box-shadow: var(--shadow-card);
   }
 
-  .contact-band__copy {
+  .contact-chamber__copy {
     display: grid;
-    gap: 0.6rem;
-    max-width: 52ch;
+    gap: 0.65rem;
+    max-width: 54ch;
   }
 
-  @media (max-width: 980px) {
-    .hero__grid,
-    .project-row,
+  .contact-chamber__copy p {
+    color: var(--tint-cobalt-ink);
+  }
+
+  /* Responsive layouts */
+  @media (max-width: 960px) {
+    .build-spread,
     .exp-card--featured,
-    .craft-grid,
     .faq-layout {
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .project-row--reversed .project-row__media {
+    .build-spread--reversed .build-spread__media {
       order: 0;
     }
 
@@ -935,20 +2662,16 @@ const dossierItems = [
       border-right: none;
       border-bottom: 1px solid var(--border);
     }
-
-    .exp-grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
   }
 
-  @media (max-width: 680px) {
-    .hero-facts {
+  @media (max-width: 720px) {
+    .exp-grid,
+    .journal-row {
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .journal-row {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0.5rem;
+    .contact-chamber {
+      border-radius: var(--radius-lg);
     }
   }
 </style>

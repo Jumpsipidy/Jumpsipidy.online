@@ -9,27 +9,74 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   currentPath="/en/"
   noindex={true}
 >
-  <section class="section section--plain">
-    <div class="wrap not-found">
-      <h1>404</h1>
-      <p class="lead">
-        The page you requested could not be found. Return to the English or Lithuanian homepage.
-      </p>
-      <p>
-        Puslapis nerastas. Galite grįžti į anglišką arba lietuvišką svetainės pradžią.
-      </p>
-      <div class="btn-group">
-        <a class="btn btn--primary" href="/en/">Home (EN)</a>
-        <a class="btn btn--secondary" href="/lt/">Pradžia (LT)</a>
+  <section class="not-found-section">
+    <div class="not-found-chamber" data-reveal="scale">
+      <div class="not-found-inner">
+        <h1 class="not-found-code">404</h1>
+        <p class="lead not-found-en">
+          The page you requested could not be found. Return to the English or Lithuanian homepage.
+        </p>
+        <p class="not-found-lt">
+          Puslapis nerastas. Galite grįžti į anglišką arba lietuvišką svetainės pradžią.
+        </p>
+        <div class="btn-group not-found-actions">
+          <a class="btn btn--primary" href="/en/" data-magnetic>Home (EN)</a>
+          <a class="btn btn--secondary" href="/lt/">Pradžia (LT)</a>
+        </div>
       </div>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .not-found {
+  .not-found-section {
+    padding-block: clamp(1.5rem, 4vw, 3rem) clamp(3rem, 6vw, 5rem);
+  }
+
+  .not-found-chamber {
+    min-height: 54dvh;
+    margin-inline: clamp(0.75rem, 2vw, 1.5rem);
+    padding: clamp(2.5rem, 6vw, 4.5rem) var(--gutter);
+    background-color: var(--tint-cobalt-bg);
+    border: 1px solid var(--tint-cobalt-border);
+    border-radius: var(--radius-chamber);
+    box-shadow: var(--shadow-card);
+    display: grid;
+    place-items: center;
+  }
+
+  .not-found-inner {
     display: grid;
     gap: 1.15rem;
-    max-width: 56ch;
+    max-width: 54ch;
+    text-align: center;
+    justify-items: center;
+  }
+
+  .not-found-code {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(4.75rem, 13vw, 8.75rem);
+    line-height: 0.94;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--tint-cobalt-ink);
+  }
+
+  .not-found-en {
+    color: var(--tint-cobalt-ink);
+  }
+
+  .not-found-lt {
+    color: var(--ink-secondary);
+  }
+
+  .not-found-actions {
+    padding-top: 0.5rem;
+    justify-content: center;
+  }
+
+  .not-found-actions .btn {
+    border-radius: var(--radius-pill);
   }
 </style>
